@@ -3,15 +3,22 @@
 from __future__ import annotations
 
 import asyncio
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
 from designagent.config import Settings
+from designagent.context import TurnContext, current_turn
 from designagent.lake.store import DesignHistory
 from designagent.tasks.base import TaskSpec, TaskState, normalize_state
 from designagent.tasks.hpc.globus import GlobusComputeInterface
-from designagent.tasks.hpc.orbit import to_psij_spec
+from designagent.tasks.hpc.orbit import (
+    OrbitInterface,
+    choose_endpoint,
+    resolve_endpoint,
+    to_psij_spec,
+)
 from designagent.tasks.local import LocalTaskInterface, QueryTaskInterface
 from designagent.tasks.manager import TaskManager
 from designagent.tasks.registry import CATALOG
@@ -308,6 +315,228 @@ def test_to_psij_spec_forwards_a_working_directory():
     assert "directory" not in to_psij_spec({"executable": "/bin/true"})
 
 
+# --- Orbit identity and lifecycle (offline) -------------------------------
+
+
+@pytest.mark.parametrize(
+    "hint,expected",
+    [("amarel", "amarel-1"), ("missing", ""), ("", "other-cluster")],
+)
+def test_orbit_never_uses_an_unmatched_endpoint(hint, expected):
+    topology = {
+        "broker": {"role": "broker", "plugins": {"psij": {}}},
+        "other-cluster": {"role": "endpoint", "plugins": {"psij": {}}},
+        "amarel-1": {"role": "endpoint", "plugins": {"psij": {}}},
+    }
+    assert OrbitInterface(endpoint=hint)._pick_endpoint(topology) == expected
+
+
+def test_endpoint_mismatch_names_alternatives_and_does_not_substitute():
+    topology = {
+        "broker": {"role": "broker", "plugins": {"psij": {}}},
+        "other-cluster": {"role": "endpoint", "plugins": {"psij": {}}},
+        "amarel-1": {"role": "endpoint", "plugins": {"rhapsody": {}}},
+    }
+    choice = choose_endpoint("amarel3", topology)
+    assert choice.name == ""
+    assert choice.waiting is False
+    assert "amarel3" in choice.notice
+    assert "other-cluster" in choice.notice and "amarel-1" in choice.notice
+    assert "No other endpoint was selected" in choice.notice
+    # A hint that is present, and no hint at all, still select as before.
+    assert choose_endpoint("amarel", topology).name == "amarel-1"
+    assert choose_endpoint("", topology).name == "other-cluster"
+    pending = choose_endpoint("amarel3", {})
+    assert pending.waiting and pending.name == "" and pending.notice == ""
+
+
+async def test_a_known_endpoint_mismatch_does_not_wait_or_substitute():
+    sleeps: list[float] = []
+
+    async def read():
+        return {"other-cluster": {"role": "endpoint", "plugins": {"psij": {}}}}
+
+    async def sleep(seconds):
+        sleeps.append(seconds)
+
+    with pytest.raises(RuntimeError, match="amarel3") as raised:
+        await resolve_endpoint(
+            "amarel3", read, timeout=30, clock=lambda: 0.0, sleep=sleep
+        )
+    assert sleeps == []
+    text = str(raised.value)
+    assert "other-cluster" in text
+    assert "No other endpoint was selected" in text
+
+
+async def test_endpoint_resolution_waits_only_while_nothing_is_registered():
+    calls = {"n": 0}
+
+    async def read():
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return {}
+        return {"amarel-1": {"role": "endpoint", "plugins": {"psij": {}}}}
+
+    now = {"t": 0.0}
+
+    def clock():
+        return now["t"]
+
+    async def sleep(seconds):
+        now["t"] += seconds
+
+    name, _topology = await resolve_endpoint(
+        "amarel", read, timeout=30, clock=clock, sleep=sleep
+    )
+    assert name == "amarel-1"
+    assert calls["n"] == 2
+
+
+async def test_a_missing_endpoint_times_out_naming_what_was_configured():
+    ticks = iter([0.0, 0.0, 30.0])
+
+    async def read():
+        return {"broker": {"role": "broker"}}
+
+    async def sleep(_seconds):
+        return None
+
+    with pytest.raises(RuntimeError, match="amarel3") as raised:
+        await resolve_endpoint(
+            "amarel3",
+            read,
+            timeout=30,
+            clock=lambda: next(ticks),
+            sleep=sleep,
+        )
+    assert "did not register" in str(raised.value)
+    assert "No other endpoint was selected" in str(raised.value)
+
+
+async def test_unconnected_orbit_refuses_a_job_instead_of_picking_an_endpoint():
+    iface = OrbitInterface(endpoint="amarel3")
+    assert iface.connected is False
+    with pytest.raises(RuntimeError, match="not connected"):
+        await iface.submit(TaskSpec(name="proteinmpnn", kind="job", params={}))
+
+
+async def test_hpc_failure_leaves_local_work_running(deps):
+    """A refused endpoint fails only the job that needed it.
+
+    The interface is attached but not connected, which is the state after a
+    mismatch: the manager must settle that submission as FAILED and still run
+    a later local task. Nothing here selects `other-cluster`.
+    """
+    deps.tasks.attach_hpc(OrbitInterface(endpoint="amarel3"))
+    deps.tasks.hpc_notice = choose_endpoint(
+        "amarel3",
+        {"other-cluster": {"role": "endpoint", "plugins": {"psij": {}}}},
+    ).notice
+    records = await deps.tasks.run_many(
+        [
+            TaskSpec(name="proteinmpnn", params={"sequence": "ACDEFGHIK", "_interface": "hpc"}),
+            TaskSpec(
+                name="propose_variants",
+                params={"sequence": "ACDEFGHIK", "n": 1, "_interface": "local"},
+            ),
+        ]
+    )
+    assert records[0]["ok"] is False
+    assert "not connected" in records[0]["error"]
+    assert records[0]["interface"] == "hpc"
+    assert records[1]["ok"] is True
+    assert records[1]["interface"] == "local"
+    assert records[1]["result"]["variants"]
+    assert "other-cluster" in deps.tasks.remote_block_reason()
+
+
+def test_a_users_own_endpoint_does_not_inherit_the_operator_notice(deps):
+    deps.tasks.hpc_notice = "Configured HPC endpoint 'amarel3' is not available."
+    user = TurnContext(
+        user_id="u",
+        username="ada",
+        role="user",
+        settings=deps.settings,
+        hpc_error="Configured HPC endpoint 'ada-queue' is not available.",
+    )
+    token = current_turn.set(user)
+    try:
+        assert "ada-queue" in deps.tasks.remote_block_reason()
+        assert "amarel3" not in deps.tasks.remote_block_reason()
+    finally:
+        current_turn.reset(token)
+    assert "amarel3" in deps.tasks.remote_block_reason()
+
+
+@pytest.mark.parametrize("terminal", [TaskState.DONE, TaskState.FAILED, TaskState.CANCELED])
+@pytest.mark.parametrize("later", [TaskState.RUNNING, TaskState.DONE, TaskState.FAILED])
+async def test_remote_settlement_keeps_the_first_terminal_outcome(terminal, later):
+    iface = OrbitInterface()
+    future = asyncio.get_running_loop().create_future()
+    handle = iface._handle(TaskSpec(name="proteinmpnn"), future)
+    error = "" if terminal is TaskState.DONE else "original"
+    iface._settle(handle, terminal, {"sequence": "MKV"}, error)
+    first_snapshot = handle.snapshot()
+    finished_at = handle.finished_at
+
+    iface._settle(handle, later, {"sequence": "WRONG"}, "late error")
+
+    assert handle.snapshot() == first_snapshot
+    assert handle.finished_at == finished_at
+    if terminal is TaskState.DONE:
+        assert await future == {"sequence": "MKV"}
+    elif terminal is TaskState.FAILED:
+        with pytest.raises(RuntimeError, match="original"):
+            await future
+    else:
+        assert future.cancelled()
+
+
+@pytest.mark.parametrize("plugin,id_key", [("task", "uid"), ("job", "job_id")])
+@pytest.mark.parametrize("later", ["RUNNING", "DONE", "FAILED"])
+async def test_orbit_late_events_cannot_reopen_a_completed_handle(plugin, id_key, later):
+    iface = OrbitInterface()
+    future = asyncio.get_running_loop().create_future()
+    handle = iface._track(iface._handle(TaskSpec(name="proteinmpnn"), future, task_id="one"))
+    iface._settle(handle, TaskState.DONE, {"sequence": "MKV"})
+
+    getattr(iface, f"_apply_{plugin}_status")({id_key: "one", "state": later})
+    await asyncio.sleep(0)
+
+    assert handle.state is TaskState.DONE
+    assert handle.error == ""
+    assert await future == {"sequence": "MKV"}
+
+
+@pytest.mark.parametrize("plugin", ["task", "job"])
+async def test_orbit_poll_response_cannot_reopen_a_handle_finished_while_reading(
+    monkeypatch, plugin
+):
+    iface = OrbitInterface(poll_interval=0)
+    future = asyncio.get_running_loop().create_future()
+    handle = iface._handle(TaskSpec(name="proteinmpnn"), future)
+
+    class Client:
+        def get_task(self, task_id):
+            return None
+
+        def get_job_status(self, job_id, stdout_offset, stderr_offset):
+            return None
+
+    iface._rhapsody = iface._psij = Client()
+
+    async def reply_after_completion(*args):
+        iface._settle(handle, TaskState.DONE, {"sequence": "MKV"})
+        return {"state": "RUNNING"}
+
+    monkeypatch.setattr("designagent.tasks.hpc.orbit.asyncio.to_thread", reply_after_completion)
+    await getattr(iface, f"_poll_{plugin}")(handle)
+
+    assert handle.state is TaskState.DONE
+    assert await future == {"sequence": "MKV"}
+
+
 # --- Globus adapter (offline, injected executor) --------------------------
 
 
@@ -318,7 +547,9 @@ async def test_globus_interface_runs_with_injected_executor():
     spec = TaskSpec(
         name="fold_sequence_hpc",
         kind="job",
-        params={"job_spec": {"executable": "/bin/echo", "arguments": ["hello"]}},
+        params={
+            "job_spec": {"executable": sys.executable, "arguments": ["-c", "print('hello')"]}
+        },
     )
     handle = await iface.submit(spec)
     result = await handle.future
@@ -333,7 +564,10 @@ async def test_globus_capabilities_are_honest():
     assert not iface.capabilities.supports_push_events
     await iface.connect()
     handle = await iface.submit(
-        TaskSpec(name="x", kind="job", params={"job_spec": {"executable": "/bin/true"}})
+        TaskSpec(
+            name="x", kind="job",
+            params={"job_spec": {"executable": sys.executable, "arguments": ["-c", "pass"]}},
+        )
     )
     chunk = await iface.logs(handle)
     assert chunk.text == ""
@@ -349,12 +583,16 @@ async def test_globus_argv_is_not_shell_interpreted():
         TaskSpec(
             name="x",
             kind="job",
-            params={"job_spec": {"executable": "/bin/echo", "arguments": ["a; echo pwned"]}},
+            params={
+                "job_spec": {
+                    "executable": sys.executable,
+                    "arguments": ["-c", "import sys; print(sys.argv[1])", "a; echo pwned"],
+                }
+            },
         )
     )
     result = await handle.future
-    assert "pwned" in result["stdout"]  # echoed as text ...
-    assert result["stdout"].count("\n") == 1  # ... on one line, not two commands
+    assert result["stdout"] == "a; echo pwned\n"
     await iface.close()
 
 

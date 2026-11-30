@@ -15,13 +15,12 @@ from __future__ import annotations
 
 import asyncio
 import logging
-import time
 from pathlib import Path
 from typing import Any, Awaitable, Callable, Iterable
 
 from ..context import current_turn
 from ..lake.store import DesignHistory
-from .base import TaskHandle, TaskInterface, TaskSpec, TaskState
+from .base import TaskHandle, TaskInterface, TaskSpec, TaskState, new_task_id
 from .hpc.base import drain_logs
 from .local import LocalTaskInterface, QueryTaskInterface
 from .registry import CATALOG
@@ -54,6 +53,10 @@ class TaskManager:
         # `hpc` handles belong to two different interfaces, so the name on the
         # handle is not enough to cancel or tail one.
         self._owners: dict[str, TaskInterface] = {}
+        # Why the shared HPC interface is absent. Set when connect refuses an
+        # endpoint; empty when HPC is simply not configured. Shown once on a
+        # round that needed the cluster, not on every chat turn.
+        self.hpc_notice: str = ""
         self._sinks: dict[str, list[EventSink]] = {}
         self._log_drains: list[asyncio.Task] = []
 
@@ -115,6 +118,23 @@ class TaskManager:
         iface = self._hpc()
         return iface is not None and getattr(iface, "connected", True)
 
+    def remote_block_reason(self) -> str:
+        """Why this turn cannot submit HPC, or "" when there is nothing to say.
+
+        A signed-in user's own endpoint wins over the process-wide notice, and
+        a user who never configured one does not inherit the operator's mismatch.
+        """
+        turn = current_turn.get()
+        if turn is not None:
+            own = turn.hpc
+            if own is not None and getattr(own, "connected", True):
+                return ""
+            if turn.hpc_error:
+                return turn.hpc_error
+            if not turn.use_shared_hpc:
+                return ""
+        return self.hpc_notice
+
     def attach_hpc(self, interface: TaskInterface) -> None:
         """Register a remote interface on a running manager.
 
@@ -133,6 +153,11 @@ class TaskManager:
     ) -> TaskHandle:
         name, interface = self.interface_for(spec)
         try:
+            from ..graph.approval import submission_permission
+
+            permission = submission_permission.get()
+            if name == "hpc" and permission is not None and not permission(spec):
+                raise PermissionError("HPC submission requires approval of the current workflow")
             handle = await interface.submit(spec)
         except Exception as exc:
             log.warning("submitting %s failed: %s", spec.name, exc)
@@ -142,7 +167,7 @@ class TaskManager:
             future: asyncio.Future = loop.create_future()
             future.set_exception(exc)
             handle = TaskHandle(
-                id=f"{spec.name}-rejected-{int(time.time() * 1000)}",
+                id=new_task_id(f"{spec.name}-rejected"),
                 interface=name,
                 spec=spec,
                 future=future,

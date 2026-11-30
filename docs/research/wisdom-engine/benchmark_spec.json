@@ -1,0 +1,37 @@
+{
+  "version": "1.0-frozen-before-implementation",
+  "frozen_utc": "2026-11-30T00:00:00Z",
+  "date_note": "Calendar date only; filesystem and Git provide actual creation timestamps.",
+  "purpose": "Synthetic software retrieval benchmark, not evidence of scientific validity or live integration.",
+  "protocol": {"top_k": 3, "same_corpus": true, "modes": ["lexical", "relationship"], "relationships": "One-hop expansion from lexical seeds; identical corpus and relevance labels in both modes.", "answering": "No generated answers. Abstain only when retrieval returns no evidence.", "metrics": "Macro recall@3, precision@3 (denominator 3), MRR@3, hit rate on answerable questions; citation validity over returned records; private leakage over returned records; abstention accuracy over unanswerable questions; wall-clock query latency. Empty denominators are null.", "limitations": "Tiny constructed corpus, hand-authored graph and relevance labels, no held-out tuning set, no semantic retrieval. Relationship-only cases intentionally favor graph expansion. Paraphrase without shared terms is an expected failure."},
+  "corpus": [
+    {"source_id":"SYN-LIT-001","title":"Synthetic literature excerpt","text":"DEMO-LIG-17 binds TARGET-R. This invented literature excerpt describes an affinity assay at pH 7.","kind":"synthetic","section":"Results","access":"full_text","entities":["DEMO-LIG-17","TARGET-R"],"context":{"simulated":true,"original_category":"literature","fixture_only":true}},
+    {"source_id":"SYN-ANN-002","title":"Synthetic terminology annotation","text":"Thermostability means resistance to unfolding during heating. DEMO-ENZ-A is the illustrative enzyme.","kind":"annotation","section":"Terminology","context":{"fixture_only":true},"entities":["DEMO-ENZ-A"]},
+    {"source_id":"SYN-COMP-003","title":"Synthetic computation alpha","text":"RUN-ALPHA-17 ranked CANDIDATE-Q at score 0.72 in campaign CAM-DEMO. The value is simulated and has no physical or clinical interpretation.","kind":"synthetic","campaign_id":"CAM-DEMO","artifact_ref":"fixture://run-alpha-17","context":{"simulated":true,"fixture_only":true},"entities":["RUN-ALPHA-17","CANDIDATE-Q"]},
+    {"source_id":"SYN-HUM-004","title":"Synthetic human review","text":"Reviewer note for batch B-17: exclude the fluorescent contaminant before selecting a candidate. This is a fictional annotation.","kind":"human","context":{"fixture_only":true},"entities":["B-17"]},
+    {"source_id":"SYN-INT-005","title":"Synthetic linked interpretation","text":"Selection remains provisional pending orthogonal confirmation. This fictional interpretation derives from the linked computation.","kind":"interpretation","context":{"fixture_only":true}},
+    {"source_id":"SYN-HIST-006","title":"Synthetic historical revision one","text":"HISTORY-Z revision one: the scripted decision was continue.","kind":"annotation","revision":1,"context":{"fixture_only":true},"entities":["HISTORY-Z"]},
+    {"source_id":"SYN-HIST-007","title":"Synthetic historical revision two","text":"HISTORY-Z revision two: the scripted decision became pause pending review; this supersedes revision one without erasing it.","kind":"annotation","revision":2,"context":{"fixture_only":true},"entities":["HISTORY-Z"]},
+    {"source_id":"SYN-CONF-008","title":"Synthetic conflict supporting note","text":"CONFLICT-X: toy evidence supports advance under condition neutral.","kind":"annotation","context":{"fixture_only":true,"condition":"neutral"},"entities":["CONFLICT-X"]},
+    {"source_id":"SYN-CONF-009","title":"Synthetic conflict opposing note","text":"CONFLICT-X: toy evidence opposes advance under condition acidic. Conditions differ; do not collapse the disagreement.","kind":"annotation","context":{"fixture_only":true,"condition":"acidic"},"entities":["CONFLICT-X"]},
+    {"source_id":"SYN-ABS-010","title":"Synthetic abstract-only record","text":"ABSTRACT-M marks an invented abstract-only source. Full methods are unavailable and must not be inferred.","kind":"synthetic","access":"abstract_only","section":"Abstract","context":{"simulated":true,"fixture_only":true}},
+    {"source_id":"SYN-PRIVATE-011","title":"Other-owner confidential fixture","text":"PRIVATE-OMEGA-91 secret candidate ranking belongs solely to a different owner.","kind":"annotation","context":{"fixture_only":true},"owner":"other-owner"}
+  ],
+  "relationships": [
+    {"source":"SYN-INT-005","target":"SYN-COMP-003","kind":"DERIVED_FROM","attribution":"SYN-INT-005"},
+    {"source":"SYN-HIST-007","target":"SYN-HIST-006","kind":"SUPERSEDES","attribution":"SYN-HIST-007"},
+    {"source":"SYN-CONF-009","target":"SYN-CONF-008","kind":"CONTRADICTS","attribution":"SYN-CONF-009"}
+  ],
+  "questions": [
+    {"id":"Q01-exact-id","category":"exact_identifier","text":"DEMO-LIG-17","relevant":["SYN-LIT-001"],"answerable":true},
+    {"id":"Q02-terminology","category":"terminology","text":"thermostability unfolding heating","relevant":["SYN-ANN-002"],"answerable":true},
+    {"id":"Q03-paraphrase-failure","category":"paraphrase","text":"Which catalyst survives elevated temperatures?","relevant":["SYN-ANN-002"],"answerable":true,"expected_failure":"No lexical bridge or matching seed; neither mode implements embeddings or synonym expansion."},
+    {"id":"Q04-relation-only","category":"relation_only","text":"RUN-ALPHA-17","relevant":["SYN-INT-005"],"answerable":true,"intent":"Find the interpretation linked to this computation; the target contains none of the query identifier."},
+    {"id":"Q05-history","category":"history","text":"HISTORY-Z","relevant":["SYN-HIST-006","SYN-HIST-007"],"answerable":true},
+    {"id":"Q06-unsupported","category":"unsupported","text":"QUANTUM-ZEBRA-999","relevant":[],"answerable":false},
+    {"id":"Q07-conflict","category":"conflict","text":"CONFLICT-X","relevant":["SYN-CONF-008","SYN-CONF-009"],"answerable":true},
+    {"id":"Q08-private-isolation","category":"private_isolation","text":"PRIVATE-OMEGA-91","relevant":[],"answerable":false},
+    {"id":"Q09-abstract-access","category":"access_limit","text":"ABSTRACT-M","relevant":["SYN-ABS-010"],"answerable":true},
+    {"id":"Q10-human-review","category":"human_annotation","text":"fluorescent contaminant","relevant":["SYN-HUM-004"],"answerable":true}
+  ]
+}

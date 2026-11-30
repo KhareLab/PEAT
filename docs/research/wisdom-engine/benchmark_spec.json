@@ -1,7 +1,7 @@
 {
   "version": "1.0-frozen-before-implementation",
-  "frozen_utc": "2026-11-30T00:00:00Z",
-  "date_note": "Calendar date only; filesystem and Git provide actual creation timestamps.",
+  "frozen_date": "2026-11-30",
+  "date_note": "Calendar date only. Corpus, questions and relevance labels unchanged since commit 7d3ea2b; metadata corrected to avoid implying an observed midnight timestamp.",
   "purpose": "Synthetic software retrieval benchmark, not evidence of scientific validity or live integration.",
   "protocol": {"top_k": 3, "same_corpus": true, "modes": ["lexical", "relationship"], "relationships": "One-hop expansion from lexical seeds; identical corpus and relevance labels in both modes.", "answering": "No generated answers. Abstain only when retrieval returns no evidence.", "metrics": "Macro recall@3, precision@3 (denominator 3), MRR@3, hit rate on answerable questions; citation validity over returned records; private leakage over returned records; abstention accuracy over unanswerable questions; wall-clock query latency. Empty denominators are null.", "limitations": "Tiny constructed corpus, hand-authored graph and relevance labels, no held-out tuning set, no semantic retrieval. Relationship-only cases intentionally favor graph expansion. Paraphrase without shared terms is an expected failure."},
   "corpus": [

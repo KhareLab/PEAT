@@ -92,4 +92,3 @@ Server identity must be verified through a trusted fingerprint before accepting 
 ## Scope limits
 
 No full backend, browser, paid-model, or live-HPC verification was performed. Linode remains unverified because its host key is not trusted locally; the review-ready PR remains blocked by GitHub integration write permissions.
-

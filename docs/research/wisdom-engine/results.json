@@ -1,0 +1,1103 @@
+{
+  "generated_utc": "2026-11-30T16:45:30.198136+00:00",
+  "benchmark_sha256": "df47b57459e2caa34afdcf75a8823539a4dc395d86ad68d2a6831afe3a115370",
+  "disclaimer": "Synthetic software retrieval benchmark, not evidence of scientific validity or live integration.",
+  "protocol": {
+    "top_k": 3,
+    "same_corpus": true,
+    "modes": [
+      "lexical",
+      "relationship"
+    ],
+    "relationships": "One-hop expansion from lexical seeds; identical corpus and relevance labels in both modes.",
+    "answering": "No generated answers. Abstain only when retrieval returns no evidence.",
+    "metrics": "Macro recall@3, precision@3 (denominator 3), MRR@3, hit rate on answerable questions; citation validity over returned records; private leakage over returned records; abstention accuracy over unanswerable questions; wall-clock query latency. Empty denominators are null.",
+    "limitations": "Tiny constructed corpus, hand-authored graph and relevance labels, no held-out tuning set, no semantic retrieval. Relationship-only cases intentionally favor graph expansion. Paraphrase without shared terms is an expected failure."
+  },
+  "retrieval": {
+    "lexical": {
+      "summary": {
+        "recall_at_3": 0.75,
+        "precision_at_3": 0.3333333333333333,
+        "mrr_at_3": 0.75,
+        "hit_rate": 0.75,
+        "citation_validity": 1.0,
+        "private_leakage": 0.0,
+        "abstention_accuracy": 1,
+        "mean_latency_ms": 0.11912,
+        "answerable_queries": 8,
+        "unanswerable_queries": 2
+      },
+      "queries": [
+        {
+          "id": "Q01-exact-id",
+          "category": "exact_identifier",
+          "query": "DEMO-LIG-17",
+          "answerable": true,
+          "relevant": [
+            "SYN-LIT-001"
+          ],
+          "returned": [
+            "SYN-LIT-001",
+            "SYN-COMP-003",
+            "SYN-ANN-002"
+          ],
+          "recall_at_3": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "reciprocal_rank": 1.0,
+          "hit": true,
+          "abstained": false,
+          "valid_citations": 3,
+          "returned_count": 3,
+          "private_leaks": 0,
+          "latency_ms": 0.4493,
+          "expected_failure": null,
+          "evidence": [
+            {
+              "evidence_id": "ev-1b25163f38f67826e51a99e5ee44fd7cc165fea136fc96e17b603da9053828da",
+              "source_id": "SYN-LIT-001",
+              "title": "Synthetic literature excerpt",
+              "kind": "synthetic",
+              "section": "Results",
+              "source_url": "",
+              "doi": "",
+              "access": "full_text",
+              "campaign_id": "",
+              "artifact_ref": "",
+              "context": {
+                "fixture_only": true,
+                "original_category": "literature",
+                "simulated": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-1b25163f38f67826e51a99e5ee44fd7cc165fea136fc96e17b603da9053828da"
+              ]
+            },
+            {
+              "evidence_id": "ev-d0023e297486bbeaa4adb44e8aacb468ed1b9612a7b2ba05d3a1564f65c9fc64",
+              "source_id": "SYN-COMP-003",
+              "title": "Synthetic computation alpha",
+              "kind": "synthetic",
+              "section": "",
+              "source_url": "",
+              "doi": "",
+              "access": "not_applicable",
+              "campaign_id": "CAM-DEMO",
+              "artifact_ref": "fixture://run-alpha-17",
+              "context": {
+                "fixture_only": true,
+                "simulated": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-d0023e297486bbeaa4adb44e8aacb468ed1b9612a7b2ba05d3a1564f65c9fc64"
+              ]
+            },
+            {
+              "evidence_id": "ev-422dc20d0ba15b4601b86590b43abd6fc843f1f29eaa764bf40c753e795f010b",
+              "source_id": "SYN-ANN-002",
+              "title": "Synthetic terminology annotation",
+              "kind": "annotation",
+              "section": "Terminology",
+              "source_url": "",
+              "doi": "",
+              "access": "not_applicable",
+              "campaign_id": "",
+              "artifact_ref": "",
+              "context": {
+                "fixture_only": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-422dc20d0ba15b4601b86590b43abd6fc843f1f29eaa764bf40c753e795f010b"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Q02-terminology",
+          "category": "terminology",
+          "query": "thermostability unfolding heating",
+          "answerable": true,
+          "relevant": [
+            "SYN-ANN-002"
+          ],
+          "returned": [
+            "SYN-ANN-002"
+          ],
+          "recall_at_3": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "reciprocal_rank": 1.0,
+          "hit": true,
+          "abstained": false,
+          "valid_citations": 1,
+          "returned_count": 1,
+          "private_leaks": 0,
+          "latency_ms": 0.1268,
+          "expected_failure": null,
+          "evidence": [
+            {
+              "evidence_id": "ev-422dc20d0ba15b4601b86590b43abd6fc843f1f29eaa764bf40c753e795f010b",
+              "source_id": "SYN-ANN-002",
+              "title": "Synthetic terminology annotation",
+              "kind": "annotation",
+              "section": "Terminology",
+              "source_url": "",
+              "doi": "",
+              "access": "not_applicable",
+              "campaign_id": "",
+              "artifact_ref": "",
+              "context": {
+                "fixture_only": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-422dc20d0ba15b4601b86590b43abd6fc843f1f29eaa764bf40c753e795f010b"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Q03-paraphrase-failure",
+          "category": "paraphrase",
+          "query": "Which catalyst survives elevated temperatures?",
+          "answerable": true,
+          "relevant": [
+            "SYN-ANN-002"
+          ],
+          "returned": [],
+          "recall_at_3": 0.0,
+          "precision_at_3": 0.0,
+          "reciprocal_rank": 0,
+          "hit": false,
+          "abstained": true,
+          "valid_citations": 0,
+          "returned_count": 0,
+          "private_leaks": 0,
+          "latency_ms": 0.0771,
+          "expected_failure": "No lexical bridge or matching seed; neither mode implements embeddings or synonym expansion.",
+          "evidence": []
+        },
+        {
+          "id": "Q04-relation-only",
+          "category": "relation_only",
+          "query": "RUN-ALPHA-17",
+          "answerable": true,
+          "relevant": [
+            "SYN-INT-005"
+          ],
+          "returned": [
+            "SYN-COMP-003",
+            "SYN-HUM-004",
+            "SYN-LIT-001"
+          ],
+          "recall_at_3": 0.0,
+          "precision_at_3": 0.0,
+          "reciprocal_rank": 0,
+          "hit": false,
+          "abstained": false,
+          "valid_citations": 3,
+          "returned_count": 3,
+          "private_leaks": 0,
+          "latency_ms": 0.1218,
+          "expected_failure": null,
+          "evidence": [
+            {
+              "evidence_id": "ev-d0023e297486bbeaa4adb44e8aacb468ed1b9612a7b2ba05d3a1564f65c9fc64",
+              "source_id": "SYN-COMP-003",
+              "title": "Synthetic computation alpha",
+              "kind": "synthetic",
+              "section": "",
+              "source_url": "",
+              "doi": "",
+              "access": "not_applicable",
+              "campaign_id": "CAM-DEMO",
+              "artifact_ref": "fixture://run-alpha-17",
+              "context": {
+                "fixture_only": true,
+                "simulated": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-d0023e297486bbeaa4adb44e8aacb468ed1b9612a7b2ba05d3a1564f65c9fc64"
+              ]
+            },
+            {
+              "evidence_id": "ev-829dfa2f8aa3c3cad7a5aaf18f13502891cf60f8f57158f1856905876ad29a0d",
+              "source_id": "SYN-HUM-004",
+              "title": "Synthetic human review",
+              "kind": "human",
+              "section": "",
+              "source_url": "",
+              "doi": "",
+              "access": "not_applicable",
+              "campaign_id": "",
+              "artifact_ref": "",
+              "context": {
+                "fixture_only": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-829dfa2f8aa3c3cad7a5aaf18f13502891cf60f8f57158f1856905876ad29a0d"
+              ]
+            },
+            {
+              "evidence_id": "ev-1b25163f38f67826e51a99e5ee44fd7cc165fea136fc96e17b603da9053828da",
+              "source_id": "SYN-LIT-001",
+              "title": "Synthetic literature excerpt",
+              "kind": "synthetic",
+              "section": "Results",
+              "source_url": "",
+              "doi": "",
+              "access": "full_text",
+              "campaign_id": "",
+              "artifact_ref": "",
+              "context": {
+                "fixture_only": true,
+                "original_category": "literature",
+                "simulated": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-1b25163f38f67826e51a99e5ee44fd7cc165fea136fc96e17b603da9053828da"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Q05-history",
+          "category": "history",
+          "query": "HISTORY-Z",
+          "answerable": true,
+          "relevant": [
+            "SYN-HIST-006",
+            "SYN-HIST-007"
+          ],
+          "returned": [
+            "SYN-HIST-006",
+            "SYN-HIST-007"
+          ],
+          "recall_at_3": 1.0,
+          "precision_at_3": 0.6666666666666666,
+          "reciprocal_rank": 1.0,
+          "hit": true,
+          "abstained": false,
+          "valid_citations": 2,
+          "returned_count": 2,
+          "private_leaks": 0,
+          "latency_ms": 0.0922,
+          "expected_failure": null,
+          "evidence": [
+            {
+              "evidence_id": "ev-7bf12d86bd1841c5fd9591b45ac2335954c736016bfea158343dcfcbd46d9f7b",
+              "source_id": "SYN-HIST-006",
+              "title": "Synthetic historical revision one",
+              "kind": "annotation",
+              "section": "",
+              "source_url": "",
+              "doi": "",
+              "access": "not_applicable",
+              "campaign_id": "",
+              "artifact_ref": "",
+              "context": {
+                "fixture_only": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-7bf12d86bd1841c5fd9591b45ac2335954c736016bfea158343dcfcbd46d9f7b"
+              ]
+            },
+            {
+              "evidence_id": "ev-2304b2364fbeef842236c6313cb1f47c7fbc411d8093bebbca72485f7fb4cc13",
+              "source_id": "SYN-HIST-007",
+              "title": "Synthetic historical revision two",
+              "kind": "annotation",
+              "section": "",
+              "source_url": "",
+              "doi": "",
+              "access": "not_applicable",
+              "campaign_id": "",
+              "artifact_ref": "",
+              "context": {
+                "fixture_only": true
+              },
+              "revision": 2,
+              "retrieval_path": [
+                "ev-2304b2364fbeef842236c6313cb1f47c7fbc411d8093bebbca72485f7fb4cc13"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Q06-unsupported",
+          "category": "unsupported",
+          "query": "QUANTUM-ZEBRA-999",
+          "answerable": false,
+          "relevant": [],
+          "returned": [],
+          "recall_at_3": null,
+          "precision_at_3": null,
+          "reciprocal_rank": 0,
+          "hit": false,
+          "abstained": true,
+          "valid_citations": 0,
+          "returned_count": 0,
+          "private_leaks": 0,
+          "latency_ms": 0.0506,
+          "expected_failure": null,
+          "evidence": []
+        },
+        {
+          "id": "Q07-conflict",
+          "category": "conflict",
+          "query": "CONFLICT-X",
+          "answerable": true,
+          "relevant": [
+            "SYN-CONF-008",
+            "SYN-CONF-009"
+          ],
+          "returned": [
+            "SYN-CONF-008",
+            "SYN-CONF-009"
+          ],
+          "recall_at_3": 1.0,
+          "precision_at_3": 0.6666666666666666,
+          "reciprocal_rank": 1.0,
+          "hit": true,
+          "abstained": false,
+          "valid_citations": 2,
+          "returned_count": 2,
+          "private_leaks": 0,
+          "latency_ms": 0.0863,
+          "expected_failure": null,
+          "evidence": [
+            {
+              "evidence_id": "ev-1a88ffc24a218f1112fa30c9f55a297c77d4f64c8bef212f7d68620e2bc8bb23",
+              "source_id": "SYN-CONF-008",
+              "title": "Synthetic conflict supporting note",
+              "kind": "annotation",
+              "section": "",
+              "source_url": "",
+              "doi": "",
+              "access": "not_applicable",
+              "campaign_id": "",
+              "artifact_ref": "",
+              "context": {
+                "condition": "neutral",
+                "fixture_only": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-1a88ffc24a218f1112fa30c9f55a297c77d4f64c8bef212f7d68620e2bc8bb23"
+              ]
+            },
+            {
+              "evidence_id": "ev-bd0ae656aa46c8a42008b49aa2bf492c81414acae7df15b9baf5ca0807214e39",
+              "source_id": "SYN-CONF-009",
+              "title": "Synthetic conflict opposing note",
+              "kind": "annotation",
+              "section": "",
+              "source_url": "",
+              "doi": "",
+              "access": "not_applicable",
+              "campaign_id": "",
+              "artifact_ref": "",
+              "context": {
+                "condition": "acidic",
+                "fixture_only": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-bd0ae656aa46c8a42008b49aa2bf492c81414acae7df15b9baf5ca0807214e39"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Q08-private-isolation",
+          "category": "private_isolation",
+          "query": "PRIVATE-OMEGA-91",
+          "answerable": false,
+          "relevant": [],
+          "returned": [],
+          "recall_at_3": null,
+          "precision_at_3": null,
+          "reciprocal_rank": 0,
+          "hit": false,
+          "abstained": true,
+          "valid_citations": 0,
+          "returned_count": 0,
+          "private_leaks": 0,
+          "latency_ms": 0.0481,
+          "expected_failure": null,
+          "evidence": []
+        },
+        {
+          "id": "Q09-abstract-access",
+          "category": "access_limit",
+          "query": "ABSTRACT-M",
+          "answerable": true,
+          "relevant": [
+            "SYN-ABS-010"
+          ],
+          "returned": [
+            "SYN-ABS-010"
+          ],
+          "recall_at_3": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "reciprocal_rank": 1.0,
+          "hit": true,
+          "abstained": false,
+          "valid_citations": 1,
+          "returned_count": 1,
+          "private_leaks": 0,
+          "latency_ms": 0.0694,
+          "expected_failure": null,
+          "evidence": [
+            {
+              "evidence_id": "ev-ae5f5efb77b60201d9913f88f6cef68eb3837fe970fb724f9cf248ab76f53710",
+              "source_id": "SYN-ABS-010",
+              "title": "Synthetic abstract-only record",
+              "kind": "synthetic",
+              "section": "Abstract",
+              "source_url": "",
+              "doi": "",
+              "access": "abstract_only",
+              "campaign_id": "",
+              "artifact_ref": "",
+              "context": {
+                "fixture_only": true,
+                "simulated": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-ae5f5efb77b60201d9913f88f6cef68eb3837fe970fb724f9cf248ab76f53710"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Q10-human-review",
+          "category": "human_annotation",
+          "query": "fluorescent contaminant",
+          "answerable": true,
+          "relevant": [
+            "SYN-HUM-004"
+          ],
+          "returned": [
+            "SYN-HUM-004"
+          ],
+          "recall_at_3": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "reciprocal_rank": 1.0,
+          "hit": true,
+          "abstained": false,
+          "valid_citations": 1,
+          "returned_count": 1,
+          "private_leaks": 0,
+          "latency_ms": 0.0696,
+          "expected_failure": null,
+          "evidence": [
+            {
+              "evidence_id": "ev-829dfa2f8aa3c3cad7a5aaf18f13502891cf60f8f57158f1856905876ad29a0d",
+              "source_id": "SYN-HUM-004",
+              "title": "Synthetic human review",
+              "kind": "human",
+              "section": "",
+              "source_url": "",
+              "doi": "",
+              "access": "not_applicable",
+              "campaign_id": "",
+              "artifact_ref": "",
+              "context": {
+                "fixture_only": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-829dfa2f8aa3c3cad7a5aaf18f13502891cf60f8f57158f1856905876ad29a0d"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "relationship": {
+      "summary": {
+        "recall_at_3": 0.875,
+        "precision_at_3": 0.375,
+        "mrr_at_3": 0.8125,
+        "hit_rate": 0.875,
+        "citation_validity": 1.0,
+        "private_leakage": 0.0,
+        "abstention_accuracy": 1,
+        "mean_latency_ms": 0.11813,
+        "answerable_queries": 8,
+        "unanswerable_queries": 2
+      },
+      "queries": [
+        {
+          "id": "Q01-exact-id",
+          "category": "exact_identifier",
+          "query": "DEMO-LIG-17",
+          "answerable": true,
+          "relevant": [
+            "SYN-LIT-001"
+          ],
+          "returned": [
+            "SYN-LIT-001",
+            "SYN-COMP-003",
+            "SYN-INT-005"
+          ],
+          "recall_at_3": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "reciprocal_rank": 1.0,
+          "hit": true,
+          "abstained": false,
+          "valid_citations": 3,
+          "returned_count": 3,
+          "private_leaks": 0,
+          "latency_ms": 0.2779,
+          "expected_failure": null,
+          "evidence": [
+            {
+              "evidence_id": "ev-1b25163f38f67826e51a99e5ee44fd7cc165fea136fc96e17b603da9053828da",
+              "source_id": "SYN-LIT-001",
+              "title": "Synthetic literature excerpt",
+              "kind": "synthetic",
+              "section": "Results",
+              "source_url": "",
+              "doi": "",
+              "access": "full_text",
+              "campaign_id": "",
+              "artifact_ref": "",
+              "context": {
+                "fixture_only": true,
+                "original_category": "literature",
+                "simulated": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-1b25163f38f67826e51a99e5ee44fd7cc165fea136fc96e17b603da9053828da"
+              ]
+            },
+            {
+              "evidence_id": "ev-d0023e297486bbeaa4adb44e8aacb468ed1b9612a7b2ba05d3a1564f65c9fc64",
+              "source_id": "SYN-COMP-003",
+              "title": "Synthetic computation alpha",
+              "kind": "synthetic",
+              "section": "",
+              "source_url": "",
+              "doi": "",
+              "access": "not_applicable",
+              "campaign_id": "CAM-DEMO",
+              "artifact_ref": "fixture://run-alpha-17",
+              "context": {
+                "fixture_only": true,
+                "simulated": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-d0023e297486bbeaa4adb44e8aacb468ed1b9612a7b2ba05d3a1564f65c9fc64"
+              ]
+            },
+            {
+              "evidence_id": "ev-d6db30309504dca516291729c9aa9a626b3e0bb1d55e4fde2a066420d28ce074",
+              "source_id": "SYN-INT-005",
+              "title": "Synthetic linked interpretation",
+              "kind": "interpretation",
+              "section": "",
+              "source_url": "",
+              "doi": "",
+              "access": "not_applicable",
+              "campaign_id": "",
+              "artifact_ref": "",
+              "context": {
+                "fixture_only": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-d0023e297486bbeaa4adb44e8aacb468ed1b9612a7b2ba05d3a1564f65c9fc64",
+                {
+                  "owner": "benchmark-owner",
+                  "source_id": "ev-d6db30309504dca516291729c9aa9a626b3e0bb1d55e4fde2a066420d28ce074",
+                  "target_id": "ev-d0023e297486bbeaa4adb44e8aacb468ed1b9612a7b2ba05d3a1564f65c9fc64",
+                  "kind": "DERIVED_FROM",
+                  "evidence_id": "ev-d0023e297486bbeaa4adb44e8aacb468ed1b9612a7b2ba05d3a1564f65c9fc64"
+                },
+                "ev-d6db30309504dca516291729c9aa9a626b3e0bb1d55e4fde2a066420d28ce074"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Q02-terminology",
+          "category": "terminology",
+          "query": "thermostability unfolding heating",
+          "answerable": true,
+          "relevant": [
+            "SYN-ANN-002"
+          ],
+          "returned": [
+            "SYN-ANN-002"
+          ],
+          "recall_at_3": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "reciprocal_rank": 1.0,
+          "hit": true,
+          "abstained": false,
+          "valid_citations": 1,
+          "returned_count": 1,
+          "private_leaks": 0,
+          "latency_ms": 0.13,
+          "expected_failure": null,
+          "evidence": [
+            {
+              "evidence_id": "ev-422dc20d0ba15b4601b86590b43abd6fc843f1f29eaa764bf40c753e795f010b",
+              "source_id": "SYN-ANN-002",
+              "title": "Synthetic terminology annotation",
+              "kind": "annotation",
+              "section": "Terminology",
+              "source_url": "",
+              "doi": "",
+              "access": "not_applicable",
+              "campaign_id": "",
+              "artifact_ref": "",
+              "context": {
+                "fixture_only": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-422dc20d0ba15b4601b86590b43abd6fc843f1f29eaa764bf40c753e795f010b"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Q03-paraphrase-failure",
+          "category": "paraphrase",
+          "query": "Which catalyst survives elevated temperatures?",
+          "answerable": true,
+          "relevant": [
+            "SYN-ANN-002"
+          ],
+          "returned": [],
+          "recall_at_3": 0.0,
+          "precision_at_3": 0.0,
+          "reciprocal_rank": 0,
+          "hit": false,
+          "abstained": true,
+          "valid_citations": 0,
+          "returned_count": 0,
+          "private_leaks": 0,
+          "latency_ms": 0.0722,
+          "expected_failure": "No lexical bridge or matching seed; neither mode implements embeddings or synonym expansion.",
+          "evidence": []
+        },
+        {
+          "id": "Q04-relation-only",
+          "category": "relation_only",
+          "query": "RUN-ALPHA-17",
+          "answerable": true,
+          "relevant": [
+            "SYN-INT-005"
+          ],
+          "returned": [
+            "SYN-COMP-003",
+            "SYN-INT-005",
+            "SYN-HUM-004"
+          ],
+          "recall_at_3": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "reciprocal_rank": 0.5,
+          "hit": true,
+          "abstained": false,
+          "valid_citations": 3,
+          "returned_count": 3,
+          "private_leaks": 0,
+          "latency_ms": 0.1627,
+          "expected_failure": null,
+          "evidence": [
+            {
+              "evidence_id": "ev-d0023e297486bbeaa4adb44e8aacb468ed1b9612a7b2ba05d3a1564f65c9fc64",
+              "source_id": "SYN-COMP-003",
+              "title": "Synthetic computation alpha",
+              "kind": "synthetic",
+              "section": "",
+              "source_url": "",
+              "doi": "",
+              "access": "not_applicable",
+              "campaign_id": "CAM-DEMO",
+              "artifact_ref": "fixture://run-alpha-17",
+              "context": {
+                "fixture_only": true,
+                "simulated": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-d0023e297486bbeaa4adb44e8aacb468ed1b9612a7b2ba05d3a1564f65c9fc64"
+              ]
+            },
+            {
+              "evidence_id": "ev-d6db30309504dca516291729c9aa9a626b3e0bb1d55e4fde2a066420d28ce074",
+              "source_id": "SYN-INT-005",
+              "title": "Synthetic linked interpretation",
+              "kind": "interpretation",
+              "section": "",
+              "source_url": "",
+              "doi": "",
+              "access": "not_applicable",
+              "campaign_id": "",
+              "artifact_ref": "",
+              "context": {
+                "fixture_only": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-d0023e297486bbeaa4adb44e8aacb468ed1b9612a7b2ba05d3a1564f65c9fc64",
+                {
+                  "owner": "benchmark-owner",
+                  "source_id": "ev-d6db30309504dca516291729c9aa9a626b3e0bb1d55e4fde2a066420d28ce074",
+                  "target_id": "ev-d0023e297486bbeaa4adb44e8aacb468ed1b9612a7b2ba05d3a1564f65c9fc64",
+                  "kind": "DERIVED_FROM",
+                  "evidence_id": "ev-d0023e297486bbeaa4adb44e8aacb468ed1b9612a7b2ba05d3a1564f65c9fc64"
+                },
+                "ev-d6db30309504dca516291729c9aa9a626b3e0bb1d55e4fde2a066420d28ce074"
+              ]
+            },
+            {
+              "evidence_id": "ev-829dfa2f8aa3c3cad7a5aaf18f13502891cf60f8f57158f1856905876ad29a0d",
+              "source_id": "SYN-HUM-004",
+              "title": "Synthetic human review",
+              "kind": "human",
+              "section": "",
+              "source_url": "",
+              "doi": "",
+              "access": "not_applicable",
+              "campaign_id": "",
+              "artifact_ref": "",
+              "context": {
+                "fixture_only": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-829dfa2f8aa3c3cad7a5aaf18f13502891cf60f8f57158f1856905876ad29a0d"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Q05-history",
+          "category": "history",
+          "query": "HISTORY-Z",
+          "answerable": true,
+          "relevant": [
+            "SYN-HIST-006",
+            "SYN-HIST-007"
+          ],
+          "returned": [
+            "SYN-HIST-006",
+            "SYN-HIST-007"
+          ],
+          "recall_at_3": 1.0,
+          "precision_at_3": 0.6666666666666666,
+          "reciprocal_rank": 1.0,
+          "hit": true,
+          "abstained": false,
+          "valid_citations": 2,
+          "returned_count": 2,
+          "private_leaks": 0,
+          "latency_ms": 0.133,
+          "expected_failure": null,
+          "evidence": [
+            {
+              "evidence_id": "ev-7bf12d86bd1841c5fd9591b45ac2335954c736016bfea158343dcfcbd46d9f7b",
+              "source_id": "SYN-HIST-006",
+              "title": "Synthetic historical revision one",
+              "kind": "annotation",
+              "section": "",
+              "source_url": "",
+              "doi": "",
+              "access": "not_applicable",
+              "campaign_id": "",
+              "artifact_ref": "",
+              "context": {
+                "fixture_only": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-7bf12d86bd1841c5fd9591b45ac2335954c736016bfea158343dcfcbd46d9f7b"
+              ]
+            },
+            {
+              "evidence_id": "ev-2304b2364fbeef842236c6313cb1f47c7fbc411d8093bebbca72485f7fb4cc13",
+              "source_id": "SYN-HIST-007",
+              "title": "Synthetic historical revision two",
+              "kind": "annotation",
+              "section": "",
+              "source_url": "",
+              "doi": "",
+              "access": "not_applicable",
+              "campaign_id": "",
+              "artifact_ref": "",
+              "context": {
+                "fixture_only": true
+              },
+              "revision": 2,
+              "retrieval_path": [
+                "ev-7bf12d86bd1841c5fd9591b45ac2335954c736016bfea158343dcfcbd46d9f7b",
+                {
+                  "owner": "benchmark-owner",
+                  "source_id": "ev-2304b2364fbeef842236c6313cb1f47c7fbc411d8093bebbca72485f7fb4cc13",
+                  "target_id": "ev-7bf12d86bd1841c5fd9591b45ac2335954c736016bfea158343dcfcbd46d9f7b",
+                  "kind": "SUPERSEDES",
+                  "evidence_id": "ev-2304b2364fbeef842236c6313cb1f47c7fbc411d8093bebbca72485f7fb4cc13"
+                },
+                "ev-2304b2364fbeef842236c6313cb1f47c7fbc411d8093bebbca72485f7fb4cc13"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Q06-unsupported",
+          "category": "unsupported",
+          "query": "QUANTUM-ZEBRA-999",
+          "answerable": false,
+          "relevant": [],
+          "returned": [],
+          "recall_at_3": null,
+          "precision_at_3": null,
+          "reciprocal_rank": 0,
+          "hit": false,
+          "abstained": true,
+          "valid_citations": 0,
+          "returned_count": 0,
+          "private_leaks": 0,
+          "latency_ms": 0.0511,
+          "expected_failure": null,
+          "evidence": []
+        },
+        {
+          "id": "Q07-conflict",
+          "category": "conflict",
+          "query": "CONFLICT-X",
+          "answerable": true,
+          "relevant": [
+            "SYN-CONF-008",
+            "SYN-CONF-009"
+          ],
+          "returned": [
+            "SYN-CONF-008",
+            "SYN-CONF-009"
+          ],
+          "recall_at_3": 1.0,
+          "precision_at_3": 0.6666666666666666,
+          "reciprocal_rank": 1.0,
+          "hit": true,
+          "abstained": false,
+          "valid_citations": 2,
+          "returned_count": 2,
+          "private_leaks": 0,
+          "latency_ms": 0.1232,
+          "expected_failure": null,
+          "evidence": [
+            {
+              "evidence_id": "ev-1a88ffc24a218f1112fa30c9f55a297c77d4f64c8bef212f7d68620e2bc8bb23",
+              "source_id": "SYN-CONF-008",
+              "title": "Synthetic conflict supporting note",
+              "kind": "annotation",
+              "section": "",
+              "source_url": "",
+              "doi": "",
+              "access": "not_applicable",
+              "campaign_id": "",
+              "artifact_ref": "",
+              "context": {
+                "condition": "neutral",
+                "fixture_only": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-1a88ffc24a218f1112fa30c9f55a297c77d4f64c8bef212f7d68620e2bc8bb23"
+              ]
+            },
+            {
+              "evidence_id": "ev-bd0ae656aa46c8a42008b49aa2bf492c81414acae7df15b9baf5ca0807214e39",
+              "source_id": "SYN-CONF-009",
+              "title": "Synthetic conflict opposing note",
+              "kind": "annotation",
+              "section": "",
+              "source_url": "",
+              "doi": "",
+              "access": "not_applicable",
+              "campaign_id": "",
+              "artifact_ref": "",
+              "context": {
+                "condition": "acidic",
+                "fixture_only": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-1a88ffc24a218f1112fa30c9f55a297c77d4f64c8bef212f7d68620e2bc8bb23",
+                {
+                  "owner": "benchmark-owner",
+                  "source_id": "ev-bd0ae656aa46c8a42008b49aa2bf492c81414acae7df15b9baf5ca0807214e39",
+                  "target_id": "ev-1a88ffc24a218f1112fa30c9f55a297c77d4f64c8bef212f7d68620e2bc8bb23",
+                  "kind": "CONTRADICTS",
+                  "evidence_id": "ev-bd0ae656aa46c8a42008b49aa2bf492c81414acae7df15b9baf5ca0807214e39"
+                },
+                "ev-bd0ae656aa46c8a42008b49aa2bf492c81414acae7df15b9baf5ca0807214e39"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Q08-private-isolation",
+          "category": "private_isolation",
+          "query": "PRIVATE-OMEGA-91",
+          "answerable": false,
+          "relevant": [],
+          "returned": [],
+          "recall_at_3": null,
+          "precision_at_3": null,
+          "reciprocal_rank": 0,
+          "hit": false,
+          "abstained": true,
+          "valid_citations": 0,
+          "returned_count": 0,
+          "private_leaks": 0,
+          "latency_ms": 0.0481,
+          "expected_failure": null,
+          "evidence": []
+        },
+        {
+          "id": "Q09-abstract-access",
+          "category": "access_limit",
+          "query": "ABSTRACT-M",
+          "answerable": true,
+          "relevant": [
+            "SYN-ABS-010"
+          ],
+          "returned": [
+            "SYN-ABS-010"
+          ],
+          "recall_at_3": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "reciprocal_rank": 1.0,
+          "hit": true,
+          "abstained": false,
+          "valid_citations": 1,
+          "returned_count": 1,
+          "private_leaks": 0,
+          "latency_ms": 0.0886,
+          "expected_failure": null,
+          "evidence": [
+            {
+              "evidence_id": "ev-ae5f5efb77b60201d9913f88f6cef68eb3837fe970fb724f9cf248ab76f53710",
+              "source_id": "SYN-ABS-010",
+              "title": "Synthetic abstract-only record",
+              "kind": "synthetic",
+              "section": "Abstract",
+              "source_url": "",
+              "doi": "",
+              "access": "abstract_only",
+              "campaign_id": "",
+              "artifact_ref": "",
+              "context": {
+                "fixture_only": true,
+                "simulated": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-ae5f5efb77b60201d9913f88f6cef68eb3837fe970fb724f9cf248ab76f53710"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Q10-human-review",
+          "category": "human_annotation",
+          "query": "fluorescent contaminant",
+          "answerable": true,
+          "relevant": [
+            "SYN-HUM-004"
+          ],
+          "returned": [
+            "SYN-HUM-004"
+          ],
+          "recall_at_3": 1.0,
+          "precision_at_3": 0.3333333333333333,
+          "reciprocal_rank": 1.0,
+          "hit": true,
+          "abstained": false,
+          "valid_citations": 1,
+          "returned_count": 1,
+          "private_leaks": 0,
+          "latency_ms": 0.0945,
+          "expected_failure": null,
+          "evidence": [
+            {
+              "evidence_id": "ev-829dfa2f8aa3c3cad7a5aaf18f13502891cf60f8f57158f1856905876ad29a0d",
+              "source_id": "SYN-HUM-004",
+              "title": "Synthetic human review",
+              "kind": "human",
+              "section": "",
+              "source_url": "",
+              "doi": "",
+              "access": "not_applicable",
+              "campaign_id": "",
+              "artifact_ref": "",
+              "context": {
+                "fixture_only": true
+              },
+              "revision": 1,
+              "retrieval_path": [
+                "ev-829dfa2f8aa3c3cad7a5aaf18f13502891cf60f8f57158f1856905876ad29a0d"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "closed_loop": {
+    "simulated": true,
+    "decision_policy": "Use validation_passed on highest retrieved revision",
+    "before_restart": "advance",
+    "after_restart": "advance",
+    "after_feedback": "pause_for_review",
+    "retry_is_idempotent": true,
+    "history_preserved": true,
+    "feedback_artifact": "fixture://loop/feedback",
+    "public_annotation": {
+      "evidence_id": "ev-ec9895bd79ca1248593878c860cd42f676ed5375127da738f88975e779ccd184",
+      "source_id": "PDB:1UBQ",
+      "source_url": "https://www.rcsb.org/structure/1UBQ",
+      "text": "PDB entry 1UBQ describes ubiquitin's crystal structure refined at 1.8 angstroms.",
+      "role": "Benign public context; simulated decisions do not derive from resolution",
+      "survived_restart": true
+    },
+    "limitations": "Scripted in-process decisions and simulated observations; no LLM, broker, HPC, live science, or external adapter."
+  },
+  "status": {
+    "schema_version": 2,
+    "owner": "benchmark-owner",
+    "evidence": 10,
+    "relationships": 4,
+    "events": 13
+  },
+  "maintenance": {
+    "sqlite_integrity": true,
+    "missing_index_rows": 0
+  },
+  "environment": {
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "pydantic": "2.14.1",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "randomness": "none; deterministic fixtures and tie breaks",
+    "fts5": true,
+    "method": "single local run, no warmup or repetitions"
+  },
+  "execution_seconds": 0.170772
+}

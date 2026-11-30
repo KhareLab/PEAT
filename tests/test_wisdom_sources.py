@@ -28,6 +28,29 @@ def test_restricted_content_is_not_ingested():
         parse_pmc(xml("https://publisher.invalid/copyright"), "PMC123")
 
 
+def test_unrelated_cc_reference_does_not_authorize_restricted_license():
+    document = xml("https://creativecommons.org/licenses/by-nc/4.0/").replace(
+        b"</permissions>",
+        b'<copyright-holder xlink:href="https://creativecommons.org/licenses/by/4.0/"/>'
+        b"</permissions>",
+    )
+    with pytest.raises(ValueError, match="restricted"):
+        parse_pmc(document, "PMC123")
+
+
+@pytest.mark.parametrize(
+    "license_url",
+    [
+        "https://creativecommons.org/licenses/by/4.0/unrelated",
+        "https://creativecommons.org/licenses/by/garbage",
+        "https://creativecommons.org/licenses/by/4.0/?redirect=elsewhere",
+    ],
+)
+def test_license_must_be_an_exact_supported_url(license_url):
+    with pytest.raises(ValueError, match="restricted"):
+        parse_pmc(xml(license_url), "PMC123")
+
+
 @pytest.mark.parametrize("pmcid", ["../../etc/passwd", "http://localhost", "PMC1/evil"])
 def test_source_identifier_cannot_be_a_url_or_path(pmcid):
     with pytest.raises(ValueError, match="PMCID"):

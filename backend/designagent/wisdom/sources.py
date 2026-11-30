@@ -14,11 +14,6 @@ from pathlib import Path
 from .engine import Engine, Evidence
 
 MAX_BYTES = 20_000_000
-LICENSES = (
-    "https://creativecommons.org/licenses/by/",
-    "https://creativecommons.org/licenses/by-sa/",
-    "https://creativecommons.org/publicdomain/zero/",
-)
 
 
 def parse_pmc(xml: bytes, pmcid: str) -> tuple[list[Evidence], dict]:
@@ -35,9 +30,20 @@ def parse_pmc(xml: bytes, pmcid: str) -> tuple[list[Evidence], dict]:
     permissions = root.find(".//article-meta/permissions")
     licenses = []
     if permissions is not None:
-        for node in permissions.iter():
-            licenses.extend(str(v).replace("http://", "https://") for v in node.attrib.values())
-    license_url = next((url for url in licenses if url.startswith(LICENSES)), None)
+        for node in permissions.findall("license"):
+            href = node.get("{http://www.w3.org/1999/xlink}href", "")
+            licenses.append(href.replace("http://", "https://"))
+    license_url = next(
+        (
+            url
+            for url in licenses
+            if re.fullmatch(
+                r"https://creativecommons\.org/(?:licenses/(?:by|by-sa)/[1-4]\.0|publicdomain/zero/1\.0)/?",
+                url,
+            )
+        ),
+        None,
+    )
     if license_url is None:
         raise ValueError("restricted: no explicit supported CC BY, CC BY-SA or CC0 license URL")
     title = " ".join(root.findtext(".//article-title", default=pmcid).split())

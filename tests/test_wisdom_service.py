@@ -66,3 +66,7 @@ def test_update_retry_and_collision(client):
 def test_rejects_unprovisioned_service():
     with pytest.raises(ValueError):
         create_app("unused.db", {"weak": "alice"})
+
+
+def test_non_ascii_bearer_is_rejected_without_server_error(client):
+    assert client.get("/status", headers={b"authorization": b"Bearer \xff"}).status_code == 401

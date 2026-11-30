@@ -43,7 +43,7 @@ def create_app(db_path: str | Path, tokens: Mapping[str, str]) -> FastAPI:
         owner = None
         if auth is not None:
             for token, candidate in credentials.items():
-                if secrets.compare_digest(token, auth.credentials):
+                if secrets.compare_digest(token.encode("utf-8"), auth.credentials.encode("utf-8")):
                     owner = candidate
         if owner is None:
             raise HTTPException(401, "valid bearer credential required")

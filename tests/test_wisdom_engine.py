@@ -1,8 +1,10 @@
 """Focused persistence, provenance, rollback, isolation and benchmark checks."""
 
 import json
+import sqlite3
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 
 from designagent.wisdom import Engine, Evidence
@@ -98,6 +100,41 @@ class WisdomTests(unittest.TestCase):
         self.assertIsNone(self.engine.get_evidence(private["evidence_id"]))
         self.assertEqual(self.engine.get_status()["evidence"], 1)
 
+    def test_other_owner_cannot_change_scores_or_order(self):
+        self.engine.ingest_evidence(fixture("alice-a", "privacyalpha privacybeta"))
+        self.engine.ingest_evidence(fixture("alice-b", "privacyalpha " * 5 + "other words"))
+        self.engine.ingest_evidence(fixture("alice-c", "privacybeta additional context"))
+        before = self.engine.query("privacyalpha privacybeta", top_k=3)
+        self.assertEqual(len(before), 3)
+        with Engine(self.path, owner="bob") as other:
+            for index in range(40):
+                other.ingest_evidence(
+                    fixture(
+                        f"bob-{index}", "privacyalpha " * (index + 1) + "private hidden material"
+                    )
+                )
+        after = self.engine.query("privacyalpha privacybeta", top_k=3)
+        self.assertEqual(before, after)
+        self.assertTrue(all(row["owner"] == "alice" for row in after))
+
+    def test_v1_evidence_rebuilds_missing_owner_index(self):
+        first = self.engine.ingest_evidence(fixture("legacy", "migrationmarker"))
+        index_name = self.engine._index
+        self.engine.close()
+        with closing(sqlite3.connect(self.path)) as database:
+            database.execute(f"DROP TABLE {index_name}")
+            database.execute("PRAGMA user_version=1")
+            database.commit()
+        self.engine = Engine(self.path, owner="alice")
+        self.assertEqual(first, self.engine.get_evidence(first["evidence_id"]))
+        self.assertEqual(
+            [first["evidence_id"]],
+            [row["evidence_id"] for row in self.engine.query("migrationmarker")],
+        )
+        self.assertEqual(self.engine.get_status()["schema_version"], 2)
+        self.assertEqual(self.engine.maintenance()["missing_index_rows"], 0)
+        self.assertEqual(first, self.engine.ingest_evidence(fixture("legacy", "migrationmarker")))
+
     def test_interpretation_requires_existing_scoped_support_and_preserves_context(self):
         with self.assertRaises(ValidationError):
             Evidence(source_id="i", title="Interpretation", text="A claim", kind="interpretation")
@@ -185,6 +222,13 @@ class WisdomTests(unittest.TestCase):
         self.assertEqual(
             self.engine.maintenance(), {"sqlite_integrity": True, "missing_index_rows": 0}
         )
+
+    def test_doi_presence_is_separate_from_access_status(self):
+        record = self.engine.ingest_evidence(fixture(doi="10.1234/example"))
+        self.assertEqual(record["doi_status"], "present")
+        self.assertEqual(record["access"], "not_applicable")
+        with self.assertRaises(ValidationError):
+            fixture(doi="10.1234/example", access="no_doi")
 
     def test_frozen_benchmark_failure_and_isolation_are_visible(self):
         spec = json.loads(SPEC.read_text(encoding="utf-8-sig"))

@@ -30,9 +30,9 @@ class Evidence(BaseModel):
     section: str = Field(default="", max_length=1000)
     source_url: str = Field(default="", max_length=2000)
     doi: str = Field(default="", max_length=256)
-    access: Literal["full_text", "abstract_only", "no_doi", "retrieval_failure", "restricted"] = (
-        "no_doi"
-    )
+    access: Literal[
+        "full_text", "abstract_only", "no_doi", "retrieval_failure", "restricted", "not_applicable"
+    ] = "not_applicable"
     campaign_id: str = Field(default="", max_length=256)
     artifact_ref: str = Field(default="", max_length=2000)
     context: dict[str, Any] = Field(default_factory=dict)
@@ -46,6 +46,8 @@ class Evidence(BaseModel):
             raise ValueError("source_id, title and text must contain non-whitespace text")
         if self.kind == "interpretation" and not self.supports:
             raise ValueError("interpretations require supporting evidence identifiers")
+        if self.doi and self.access == "no_doi":
+            raise ValueError("no_doi access status cannot accompany a DOI")
         if self.source_url and not self.source_url.startswith(("https://", "http://")):
             raise ValueError("source_url must be an HTTP(S) reference, never an executable URI")
         if len(self.entities) > 100 or any(not e.strip() or len(e) > 256 for e in self.entities):
@@ -81,10 +83,6 @@ CREATE TABLE IF NOT EXISTS evidence (
     content_hash TEXT NOT NULL, created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS evidence_owner ON evidence(owner);
-CREATE VIRTUAL TABLE IF NOT EXISTS passages USING fts5(
-    evidence_id UNINDEXED, owner UNINDEXED, title, text, entities, campaign,
-    tokenize='unicode61'
-);
 CREATE TABLE IF NOT EXISTS relationships (
     owner TEXT NOT NULL, source_id TEXT NOT NULL REFERENCES evidence(evidence_id),
     target_id TEXT NOT NULL REFERENCES evidence(evidence_id), kind TEXT NOT NULL,
@@ -119,12 +117,38 @@ class Engine:
         self._db.execute("PRAGMA foreign_keys=ON")
         self._db.execute("PRAGMA journal_mode=WAL")
         version = self._db.execute("PRAGMA user_version").fetchone()[0]
-        if version not in (0, 1):
+        if version not in (0, 1, 2):
             self._db.close()
             raise ValueError(f"unsupported Wisdom schema version {version}")
         self._db.executescript(_SCHEMA)
-        self._db.execute("PRAGMA user_version=1")
-        self._db.commit()
+        # A generated identifier, never caller SQL. Per-owner FTS also isolates BM25 statistics.
+        self._index = "passages_" + _hash(owner)
+        with self._db:
+            self._db.execute("BEGIN IMMEDIATE")
+            exists = self._db.execute(
+                "SELECT 1 FROM sqlite_master WHERE name=?", (self._index,)
+            ).fetchone()
+            self._db.execute(f"""CREATE VIRTUAL TABLE IF NOT EXISTS {self._index} USING fts5(
+                evidence_id UNINDEXED, owner UNINDEXED, title, text, entities, campaign,
+                tokenize='unicode61')""")
+            if exists is None:
+                # Preserve evidence from the v1 prototype when opening its new owner index.
+                for row in self._db.execute(
+                    "SELECT evidence_id,payload FROM evidence WHERE owner=?", (owner,)
+                ).fetchall():
+                    data = json.loads(row["payload"])
+                    self._db.execute(
+                        f"INSERT INTO {self._index} VALUES(?,?,?,?,?,?)",
+                        (
+                            row["evidence_id"],
+                            owner,
+                            data["title"],
+                            data["text"],
+                            " ".join(data["entities"]),
+                            data["campaign_id"],
+                        ),
+                    )
+            self._db.execute("PRAGMA user_version=2")
 
     def close(self) -> None:
         with self._lock:
@@ -143,8 +167,10 @@ class Engine:
         ).fetchone()
         if row is None:
             return None
+        payload = json.loads(row["payload"])
         return {
-            **json.loads(row["payload"]),
+            **payload,
+            "doi_status": "present" if payload["doi"] else "missing",
             **{key: row[key] for key in ("evidence_id", "owner", "content_hash", "created_at")},
         }
 
@@ -170,7 +196,7 @@ class Engine:
         )
         # FTS and evidence commit in the SAME SQLite transaction, never separate databases.
         self._db.execute(
-            "INSERT INTO passages VALUES(?,?,?,?,?,?)",
+            f"INSERT INTO {self._index} VALUES(?,?,?,?,?,?)",
             (
                 eid,
                 self.owner,
@@ -264,8 +290,8 @@ class Engine:
         match = " OR ".join('"' + token + '"' for token in tokens)
         with self._lock:
             rows = self._db.execute(
-                "SELECT evidence_id,bm25(passages) AS rank FROM passages "
-                "WHERE passages MATCH ? AND owner=? ORDER BY rank,evidence_id LIMIT ?",
+                f"SELECT evidence_id,bm25({self._index}) AS rank FROM {self._index} "
+                f"WHERE {self._index} MATCH ? AND owner=? ORDER BY rank,evidence_id LIMIT ?",
                 (match, self.owner, top_k),
             ).fetchall()
             hits = []
@@ -297,7 +323,7 @@ class Engine:
     def get_status(self) -> dict:
         with self._lock:
             return {
-                "schema_version": 1,
+                "schema_version": 2,
                 "owner": self.owner,
                 **{
                     table: self._db.execute(
@@ -312,7 +338,7 @@ class Engine:
         with self._lock:
             valid = self._db.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
             missing = self._db.execute(
-                "SELECT count(*) FROM evidence e LEFT JOIN passages p "
+                f"SELECT count(*) FROM evidence e LEFT JOIN {self._index} p "
                 "ON e.evidence_id=p.evidence_id WHERE e.owner=? AND p.evidence_id IS NULL",
                 (self.owner,),
             ).fetchone()[0]

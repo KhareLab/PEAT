@@ -6,11 +6,15 @@ scientific experiments are contacted; every result is a software fixture.
 
 import hashlib
 import json
+import platform
+import sqlite3
 import statistics
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from time import perf_counter
+
+import pydantic
 
 from . import Engine, Evidence
 
@@ -262,6 +266,7 @@ def chart(report):
 
 
 def main():
+    started = perf_counter()
     spec_bytes = SPEC.read_bytes()
     spec = json.loads(spec_bytes.decode("utf-8-sig"))
     scratch = ROOT / ".tmp"
@@ -285,6 +290,16 @@ def main():
             "closed_loop": closed_loop(Path(directory) / "loop.sqlite3"),
             "status": status,
             "maintenance": maintenance,
+            "environment": {
+                "python": platform.python_version(),
+                "sqlite": sqlite3.sqlite_version,
+                "pydantic": pydantic.__version__,
+                "platform": platform.platform(),
+                "randomness": "none; deterministic fixtures and tie breaks",
+                "fts5": True,
+                "method": "single local run, no warmup or repetitions",
+            },
+            "execution_seconds": round(perf_counter() - started, 6),
         }
     OUTPUT.mkdir(parents=True, exist_ok=True)
     (OUTPUT / "results.json").write_text(json.dumps(result, indent=2), encoding="utf-8")

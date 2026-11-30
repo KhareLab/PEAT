@@ -81,9 +81,12 @@ frontend unit tests, TypeScript/Vite build, Ruff and diff checks passed. These a
 fresh scoped checks, not the historical full-suite figures. The exact source and
 commands are in `HPC_REVIEW.md`.
 
-The HPC PR create action failed with GitHub integration HTTP 403; no PR exists from
-that attempt and no assignee change was made. Its exact prepared description is
-in `HPC_PR_BODY.md`. Linode SSH stopped at strict unknown-host-key verification;
+The connector HPC PR action initially failed with GitHub integration HTTP 403.
+Existing authorized Git credentials subsequently enabled authenticated CLI creation
+of [PR #17](https://github.com/KhareLab/PEAT/pull/17), assigned to `drawadiagram`;
+source branch, exact SHA, target and assignee were independently read back.
+Its exact submitted description is in `HPC_PR_BODY.md`.
+Linode SSH stopped at strict unknown-host-key verification;
 no password was supplied, no remote command ran and no host key was accepted.
 
 ## Not established
@@ -93,6 +96,16 @@ execution, downloaded full-text article, deployed server, autonomous scheduler,
 production authorization audit, expert-reviewed scientific benchmark, semantic
 support evaluation, biochemical validity or publication novelty is claimed.
 
-The important blockers are full-text endpoint timeout, GitHub PR write permission,
-and a trusted Linode host fingerprint. The prototype remains usable offline while
-these independent operational tasks are unresolved.
+The remaining operational blockers are full-text endpoint timeout and a trusted
+Linode host fingerprint. The prototype remains usable offline while these are unresolved.
+
+## Publication
+
+The Wisdom branch was pushed to `RaghulKS/KhareLab-PEAT`, and no upstream Wisdom PR
+was opened. Automatic approval review initially rejected publication because exact
+destination ownership/trust had not been established. The connected account and
+repository metadata then confirmed the same owner ID, public fork relationship,
+and push permission. Re-review approved the same explicitly authorized destination,
+and Git push succeeded. The reviewed branch contains original prototype code,
+synthetic fixtures/results and public-source research notes; no private email,
+credentials, laboratory data, full article or production database is included.

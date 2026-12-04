@@ -1,0 +1,12 @@
+{
+  "event_id": "approved-local-fixture-1",
+  "evidence": {
+    "source_id": "local-software-fixture",
+    "title": "Synthetic demonstration only",
+    "text": "This observation exercises persistence; it is not a biological result.",
+    "kind": "synthetic",
+    "campaign_id": "queue-demonstration",
+    "context": {"simulated": true}
+  },
+  "relationships": []
+}

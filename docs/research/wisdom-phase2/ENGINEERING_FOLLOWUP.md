@@ -1,0 +1,9 @@
+# Separate engineering follow-up, 2026-12-04
+
+PR [KhareLab/PEAT #17](https://github.com/KhareLab/PEAT/pull/17), **Fix HPC endpoint routing, approval scope, and result delivery**, is open, not a draft, and unmerged. GitHub reports it mergeable at the time checked. It still targets upstream `main` at `9deec6d5e59b917eb838e0941aa9a74e572e1490` from `RaghulKS/KhareLab-PEAT:feat/peat-v2-agent-hpc-integration` at `e749c8411bed3cf5fa597929ee906450d8a0786b`.
+
+The PR remains assigned to `drawadiagram`. The GitHub review collection and combined discussion/comments collection were both empty during this check. There is no review correction to act on. No duplicate PR, merge, HPC code change, or remote branch mutation was made. The earlier 194 backend / 49 frontend test figures in that PR are historical November 30 checks; they were not rerun or represented as December 4 results.
+
+For Linode, the existing authorized host was checked with `ssh-keygen -F` against the configured primary known-host file; there is no matching trusted entry. The secondary user known-host file and the two standard Windows global known-host files do not exist, and no SSH configuration file supplying an independently trusted host key exists. The local effective SSH configuration was inspected without connecting. No independently trusted fingerprint was available in these configured locations.
+
+Following mission section 43, no unknown host key was accepted, host verification was not disabled, and no connection or password attempt was made. Credentials were not retrieved or copied during this check. Linode remains blocked on independently verifying and provisioning the host fingerprint. No server command, deployment, restart, permission change, dependency installation, data copy, or database replacement occurred. The local service/worker configuration is documented separately in [JOBS.md](JOBS.md).

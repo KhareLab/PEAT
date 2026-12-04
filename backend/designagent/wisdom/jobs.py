@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import sqlite3
 import threading
 import time
 import uuid
@@ -14,7 +13,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from .engine import Engine, Evidence, Relationship
+from .engine import Engine, Evidence, Relationship, connect_wisdom
 
 
 class Update(BaseModel):
@@ -57,11 +56,8 @@ class JobQueue:
         if not isinstance(owner, str) or not owner.strip() or len(owner) > 256:
             raise ValueError("a trusted nonempty owner scope is required")
         self.path, self.owner, self.clock = Path(db_path), owner, clock
-        self.path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.RLock()
-        self._db = sqlite3.connect(str(self.path), timeout=10, check_same_thread=False)
-        self._db.row_factory = sqlite3.Row
-        self._db.execute("PRAGMA journal_mode=WAL")
+        self._db = connect_wisdom(self.path)
         self._db.executescript(_SCHEMA)
 
     def close(self):

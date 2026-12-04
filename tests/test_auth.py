@@ -198,6 +198,40 @@ def test_a_session_id_cannot_be_claimed_by_naming_it(app_client, stub_tools):
     assert response.status_code == 404
 
 
+def test_wisdom_commands_use_the_signed_in_owner_and_selected_session(app_client, tmp_path):
+    from designagent.wisdom.engine import Engine
+
+    runtime = app_client.runtime
+    path = tmp_path / "research.sqlite"
+    runtime.deps.base_settings.wisdom_db = path
+    client = app_client.as_user("alice")
+    first = client.post("/api/sessions").json()["session_id"]
+    second = client.post("/api/sessions").json()["session_id"]
+    receipt = runtime.artifacts.add(
+        "table", "Archiveaudit", content="excluded private artifact contents", session_id=first
+    )
+
+    def chat(session, message):
+        response = client.post("/api/chat", json={"session_id": session, "message": message})
+        assert response.status_code == 200
+        assert _frames(response)[-1]["type"] == "done"
+        return response.text
+
+    command = "/index-artifact " + receipt["id"]
+    assert "unavailable in this session" in chat(second, command)
+    assert "Saved the artifact catalogue receipt" in chat(first, command)
+    assert "Archiveaudit" in chat(second, "/evidence Archiveaudit")
+    with Engine(path, client.accounts["alice"].id) as engine:
+        row, = engine.query("Archiveaudit")
+        assert row["artifact_ref"] == receipt["url"]
+        assert "excluded private" not in repr(row)
+        assert str(runtime.settings.data_dir) not in repr(row)
+    client.as_user("bob")
+    other = client.post("/api/sessions").json()["session_id"]
+    assert "No matching research evidence" in chat(other, "/evidence Archiveaudit")
+    assert "unavailable in this session" in chat(other, command)
+
+
 def test_the_operators_settings_are_an_admins(app_client):
     alice = app_client.as_user("alice")
     assert alice.get("/api/settings").status_code == 403
@@ -331,6 +365,8 @@ def test_no_user_secret_is_persisted_by_a_turn(app_client, stub_tools, recorded_
     tasks = json.dumps(app_client.runtime.manager.snapshot(), default=str)
     assert ALICE_KEY not in tasks
     data_dir = app_client.runtime.settings.data_dir
+    # Flush the graph and release Kuzu's exclusive file handle before reading its bytes.
+    app_client.runtime.history.graph.close()
     for path in data_dir.rglob("*"):
         if path.is_file() and path.name != "auth.sqlite":
             assert ALICE_KEY.encode() not in path.read_bytes(), path

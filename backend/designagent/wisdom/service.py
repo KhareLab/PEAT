@@ -16,6 +16,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import Field
 
 from .engine import Engine, Evidence
+from .grounding import SourceQuestion, answer
 from .jobs import JobConflict, JobQueue, Update
 
 
@@ -101,6 +102,10 @@ def create_app(db_path: str | Path, tokens: Mapping[str, str]) -> FastAPI:
         if result is None:
             raise HTTPException(404, "job not found")
         return result
+
+    @app.post("/answers")
+    def source_answer(body: SourceQuestion, engine: Annotated[Engine, Depends(scoped_engine)]):
+        return answer(engine, body)
 
     @app.get("/query")
     def query(

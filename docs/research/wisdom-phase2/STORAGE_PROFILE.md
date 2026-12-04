@@ -27,7 +27,7 @@ The script uses standard-library tooling and the existing Wisdom dependencies. E
 
 The successful run used Python 3.12.14, SQLite 3.53.1, Windows 11 AMD64, and a 12-logical-CPU Intel host. It started with about 157.7 GB free on its local scratch volume. Source hashes recorded at the start were checked again after completion and matched. The implementation includes the dedicated Wisdom-database identity guard introduced during Phase II. SQLite connections in the profiler's page inspector close explicitly for Windows portability. A prior full attempt reached cleanup but failed because that inspector had not closed a connection; none of that attempt's lost timing data is used here. An earlier 100-record smoke output is retained separately as a development check, not a replication study.
 
-An attempted cleanup of that first attempt's exact synthetic temporary directory was rejected by the command policy as “blocked by policy.” It may retain about 22 MB at `C:\Users\rghls\AppData\Local\Temp\wisdom-profile-5dilrmyj`; no deletion bypass was attempted. The successful rerun cleaned up its own scratch directory normally.
+The first attempt may have left about 22 MB of generated metadata in the operating system's temporary directory after cleanup was blocked. The successful rerun removed its own scratch files.
 
 ## Interpretation limits
 

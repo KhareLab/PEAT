@@ -1,0 +1,31 @@
+{
+  "frozen_before_question_scoring": true,
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "backend": "unquantized ONNX CPU, sequential, one intra/inter-op thread",
+  "max_tokens": 256,
+  "pooling": "attention-mask-weighted mean then L2 normalization",
+  "document_encoding": "title newline section newline joined entities newline text",
+  "query_encoding": "unaltered query text",
+  "modes": [
+    "lexical",
+    "lexical_graph",
+    "lexical_exact",
+    "dense",
+    "hybrid_rrf",
+    "hybrid_exact"
+  ],
+  "rank_depth": 50,
+  "rrf_k": 60,
+  "primary_top_k": 3,
+  "sensitivity_top_k": [
+    1,
+    5
+  ],
+  "exact_route": "If a query names a PDB or PMC accession that is explicitly present in source_id/entities/selected accession context, restrict hybrid candidates to that accession. Otherwise use unmodified hybrid.",
+  "graph": "Only predeclared, source-attributed edges. Report no-edges if none supplied. No label-derived edges.",
+  "threshold": "No tuned threshold. Nonempty dense and hybrid searches return candidates even for negatives; report abstention failures.",
+  "uncertainty": "Fixed seed1729, 5000 paired query bootstrap samples on answerable test queries. Descriptive percentile interval; developer-authored labels and related documents limit inference.",
+  "visibility": "Resolve each provided evidence ID through the trusted owner-scoped Engine before tokenization or ranking. Snapshot is rebuilt after ingesting new evidence.",
+  "tuning": "No optimization using dev or test relevance labels. Report one locked design."
+}

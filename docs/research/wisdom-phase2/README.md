@@ -78,7 +78,15 @@ From the repository root in an activated PEAT environment, set `PYTHONPATH=backe
 
 ### 17. Git status
 
-The Phase II branch is `feat/wisdom-engine-scientific-validation`, based on fork prototype `79245683fa2e41259346be38bed51d085c8b81ac`. Upstream base `9deec6d5e59b917eb838e0941aa9a74e572e1490` was verified before branching. No upstream Wisdom PR was opened. To check a particular checkout or remote tip, use the two commands in the ledger. [Fork branch](https://github.com/RaghulKS/KhareLab-PEAT/tree/feat/wisdom-engine-scientific-validation)
+`KhareLab/PEAT` is the canonical repository and review destination. `RaghulKS/KhareLab-PEAT` supplies the PR heads. Both repositories carry the same named feature branches. The benchmark used prototype revision `79245683fa2e41259346be38bed51d085c8b81ac`, built on upstream `9deec6d5e59b917eb838e0941aa9a74e572e1490`.
+
+| Change | Fork head and corresponding official branch | Official PR base |
+|---|---|---|
+| [HPC integration, #17](https://github.com/KhareLab/PEAT/pull/17) | `feat/peat-v2-agent-hpc-integration` | `main` |
+| [Wisdom prototype, #18](https://github.com/KhareLab/PEAT/pull/18) | `feat/wisdom-engine-prototype` | `main` |
+| [Wisdom scientific validation, #19](https://github.com/KhareLab/PEAT/pull/19) | `feat/wisdom-engine-scientific-validation` | `feat/wisdom-engine-prototype` |
+
+Review #18 before #19. After #18 lands, confirm #19 targets `main` and inspect its remaining diff. The HPC integration has an independent review **#17**.
 
 ### 18. Prior engineering obligations
 

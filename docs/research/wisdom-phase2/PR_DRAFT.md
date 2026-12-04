@@ -1,5 +1,7 @@
 # Experimental Wisdom service for source-linked archive review
 
+The published review is [KhareLab/PEAT #19](https://github.com/KhareLab/PEAT/pull/19), stacked on [the prototype in #18](https://github.com/KhareLab/PEAT/pull/18). The text below records the original proposal.
+
 ## Motivation and scope
 
 A PEAT session can retrieve results and create artifacts. The open architectural question is how a later authorized session can recover the evidence for an earlier conclusion, including a later challenge. This branch implements a bounded metadata-review experiment and a query-level retrieval study. A standalone HTTP adapter and an opt-in PEAT chat bridge share an evidence core with owner-scoped data. The development branch extends the Phase I prototype. The review target and deployment decision are open.

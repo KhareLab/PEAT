@@ -1,0 +1,108 @@
+[
+  {
+    "source": "PDB:1UBQ",
+    "url": "https://data.rcsb.org/rest/v1/core/entry/1UBQ",
+    "retrieved_at": "2026-12-04T19:39:30.790422+00:00",
+    "http_status": 200,
+    "transport": "HTTPS GET",
+    "response_sha256": "ae6dffdc03b6e2b7873f76409fe1727970b25640c367ec62e3de4e9b8a158f1f",
+    "rights": "CC0-1.0; wwPDB archive usage policy",
+    "status": "included",
+    "passage_count": 5
+  },
+  {
+    "source": "PDB:1D3Z",
+    "url": "https://data.rcsb.org/rest/v1/core/entry/1D3Z",
+    "retrieved_at": "2026-12-04T19:39:30.885807+00:00",
+    "http_status": 200,
+    "transport": "HTTPS GET",
+    "response_sha256": "b7cbea751162966d06e63c6df271ad046291ad777b9b924891429f8e79c809bd",
+    "rights": "CC0-1.0; wwPDB archive usage policy",
+    "status": "included",
+    "passage_count": 5
+  },
+  {
+    "source": "PDB:1EMA",
+    "url": "https://data.rcsb.org/rest/v1/core/entry/1EMA",
+    "retrieved_at": "2026-12-04T19:39:30.983984+00:00",
+    "http_status": 200,
+    "transport": "HTTPS GET",
+    "response_sha256": "45bf2db086b46db059faf756b0133de96525f595197fa159de8f6763a2868fff",
+    "rights": "CC0-1.0; wwPDB archive usage policy",
+    "status": "included",
+    "passage_count": 5
+  },
+  {
+    "source": "PDB:1GFL",
+    "url": "https://data.rcsb.org/rest/v1/core/entry/1GFL",
+    "retrieved_at": "2026-12-04T19:39:31.084033+00:00",
+    "http_status": 200,
+    "transport": "HTTPS GET",
+    "response_sha256": "273833bd2ee89bf631973d40ac96273ab5195bee79bba9205552d44aab408d2f",
+    "rights": "CC0-1.0; wwPDB archive usage policy",
+    "status": "included",
+    "passage_count": 5
+  },
+  {
+    "source": "PDB:2Y0G",
+    "url": "https://data.rcsb.org/rest/v1/core/entry/2Y0G",
+    "retrieved_at": "2026-12-04T19:39:31.176256+00:00",
+    "http_status": 200,
+    "transport": "HTTPS GET",
+    "response_sha256": "451bb0d46dcc8d156b90c4fd8c2c2d09b06e993327f046793108516df1898f37",
+    "rights": "CC0-1.0; wwPDB archive usage policy",
+    "status": "included",
+    "passage_count": 5
+  },
+  {
+    "source": "PDB:2H5Q",
+    "url": "https://data.rcsb.org/rest/v1/core/entry/2H5Q",
+    "retrieved_at": "2026-12-04T19:39:31.282691+00:00",
+    "http_status": 200,
+    "transport": "HTTPS GET",
+    "response_sha256": "f3348b945b49920d54cc43eb278f8b62e03e8055cdee4b3d34b6a481554787f4",
+    "rights": "CC0-1.0; wwPDB archive usage policy",
+    "status": "included",
+    "passage_count": 5
+  },
+  {
+    "source": "PMC2803126",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2803126/fullTextXML?format=xml",
+    "retrieved_at": "2026-12-04T19:39:31.372070+00:00",
+    "transport": "local acquisition cache from earlier live request in this mission",
+    "response_sha256": "6728a0bea9720d097bad43ff4136089066274accca1844bb13f11911193b0120",
+    "rights": "CC-BY (version not stated in XML)",
+    "license_url": "",
+    "rights_declaration": "© Chen et al. 2010This is an open-access article distributed under the terms of the Creative Commons Attribution Licence, which permits unrestricted use, distribution, and reproduction in any medium, provided the original authors and source are cited.",
+    "doi": "10.1107/S0907444909042073",
+    "title": "MolProbity: all-atom structure validation for macromolecular crystallography",
+    "selected_paragraphs": [
+      11,
+      23,
+      36
+    ],
+    "status": "included",
+    "passage_count": 3,
+    "authors": []
+  },
+  {
+    "source": "PMC9825554",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9825554/fullTextXML?format=xml",
+    "retrieved_at": "2026-12-04T19:39:31.376095+00:00",
+    "transport": "local acquisition cache from earlier live request in this mission",
+    "response_sha256": "cd7d2ad18f320a9779b7dfa997dc176a4b5c12d668fb522b071fd7c394aabfef",
+    "rights": "CC-BY",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "rights_declaration": "© The Author(s) 2022. Published by Oxford University Press on behalf of Nucleic Acids Research.This is an Open Access article distributed under the terms of the Creative Commons Attribution License (https://creativecommons.org/licenses/by/4.0/), which permits unrestricted reuse, distribution, and reproduction in any medium, provided the original work is properly cited.",
+    "doi": "10.1093/nar/gkac1077",
+    "title": "RCSB Protein Data Bank (RCSB.org): delivery of experimentally-determined PDB structures alongside one million computed structure models of proteins from artificial intelligence/machine learning",
+    "selected_paragraphs": [
+      25,
+      36,
+      56
+    ],
+    "status": "included",
+    "passage_count": 3,
+    "authors": []
+  }
+]

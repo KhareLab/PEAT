@@ -1,0 +1,146 @@
+[
+  {
+    "source_id": "PDB:1UBQ:method",
+    "target_id": "PDB:1UBQ:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:1UBQ:method"
+  },
+  {
+    "source_id": "PDB:1UBQ:contents",
+    "target_id": "PDB:1UBQ:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:1UBQ:contents"
+  },
+  {
+    "source_id": "PDB:1UBQ:history",
+    "target_id": "PDB:1UBQ:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:1UBQ:history"
+  },
+  {
+    "source_id": "PDB:1UBQ:citation",
+    "target_id": "PDB:1UBQ:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:1UBQ:citation"
+  },
+  {
+    "source_id": "PDB:1D3Z:method",
+    "target_id": "PDB:1D3Z:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:1D3Z:method"
+  },
+  {
+    "source_id": "PDB:1D3Z:contents",
+    "target_id": "PDB:1D3Z:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:1D3Z:contents"
+  },
+  {
+    "source_id": "PDB:1D3Z:history",
+    "target_id": "PDB:1D3Z:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:1D3Z:history"
+  },
+  {
+    "source_id": "PDB:1D3Z:citation",
+    "target_id": "PDB:1D3Z:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:1D3Z:citation"
+  },
+  {
+    "source_id": "PDB:1EMA:method",
+    "target_id": "PDB:1EMA:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:1EMA:method"
+  },
+  {
+    "source_id": "PDB:1EMA:contents",
+    "target_id": "PDB:1EMA:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:1EMA:contents"
+  },
+  {
+    "source_id": "PDB:1EMA:history",
+    "target_id": "PDB:1EMA:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:1EMA:history"
+  },
+  {
+    "source_id": "PDB:1EMA:citation",
+    "target_id": "PDB:1EMA:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:1EMA:citation"
+  },
+  {
+    "source_id": "PDB:1GFL:method",
+    "target_id": "PDB:1GFL:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:1GFL:method"
+  },
+  {
+    "source_id": "PDB:1GFL:contents",
+    "target_id": "PDB:1GFL:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:1GFL:contents"
+  },
+  {
+    "source_id": "PDB:1GFL:history",
+    "target_id": "PDB:1GFL:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:1GFL:history"
+  },
+  {
+    "source_id": "PDB:1GFL:citation",
+    "target_id": "PDB:1GFL:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:1GFL:citation"
+  },
+  {
+    "source_id": "PDB:2Y0G:method",
+    "target_id": "PDB:2Y0G:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:2Y0G:method"
+  },
+  {
+    "source_id": "PDB:2Y0G:contents",
+    "target_id": "PDB:2Y0G:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:2Y0G:contents"
+  },
+  {
+    "source_id": "PDB:2Y0G:history",
+    "target_id": "PDB:2Y0G:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:2Y0G:history"
+  },
+  {
+    "source_id": "PDB:2Y0G:citation",
+    "target_id": "PDB:2Y0G:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:2Y0G:citation"
+  },
+  {
+    "source_id": "PDB:2H5Q:method",
+    "target_id": "PDB:2H5Q:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:2H5Q:method"
+  },
+  {
+    "source_id": "PDB:2H5Q:contents",
+    "target_id": "PDB:2H5Q:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:2H5Q:contents"
+  },
+  {
+    "source_id": "PDB:2H5Q:history",
+    "target_id": "PDB:2H5Q:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:2H5Q:history"
+  },
+  {
+    "source_id": "PDB:2H5Q:citation",
+    "target_id": "PDB:2H5Q:summary",
+    "kind": "REFERENCES",
+    "evidence_id": "PDB:2H5Q:citation"
+  }
+]

@@ -116,6 +116,8 @@ def test_tampered_local_model_fails_before_download(tmp_path):
 
 
 def test_actual_pinned_onnx_is_deterministic_and_normalized():
+    pytest.importorskip("onnxruntime", reason="install the Phase II neural research extra")
+    pytest.importorskip("tokenizers", reason="install the Phase II neural research extra")
     path = Path(__file__).resolve().parents[1] / ".tmp/models/all-MiniLM-L6-v2"
     if not (path / "onnx/model.onnx").exists():
         pytest.skip("explicitly provision pinned model first; tests never download weights")

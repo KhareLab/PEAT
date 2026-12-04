@@ -1,6 +1,6 @@
 # The protocol hashes the acquired bytes. Preserve their original line endings on every OS.
-corpus.json -text
-questions.json -text
-relationships.json -text
-retrieval_design.json -text
+corpus.json -text whitespace=cr-at-eol
+questions.json -text whitespace=cr-at-eol
+relationships.json -text whitespace=cr-at-eol
+retrieval_design.json -text whitespace=cr-at-eol
 embedding_snapshot.npz binary

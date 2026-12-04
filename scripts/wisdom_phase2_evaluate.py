@@ -13,11 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from time import perf_counter
 
-import matplotlib
 import numpy as np
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 from designagent.wisdom import Engine, Evidence
 from designagent.wisdom.retrieval import (
     MODES,
@@ -110,6 +106,11 @@ def paired_interval(baseline, comparison):
 
 
 def plot_report(report, output):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
     plt.rcParams.update({"font.size": 10, "svg.fonttype": "none"})
     fig, axes = plt.subplots(1, 2, figsize=(11.4, 4.4), constrained_layout=True)
     colors = ["#64748b", "#94a3b8", "#0284c7", "#7c3aed", "#0f766e", "#d97706"]
@@ -129,7 +130,10 @@ def plot_report(report, output):
         for index, value in enumerate(values):
             axis.text(index, value + 0.025, f"{value:.3f}", ha="center", fontsize=9)
     fig.suptitle("Phase II: structural archive metadata retrieval", fontsize=14)
-    fig.savefig(output / "retrieval_comparison.svg", metadata={"Date": None})
+    svg = output / "retrieval_comparison.svg"
+    fig.savefig(svg, metadata={"Date": None})
+    lines = svg.read_text(encoding="utf-8").splitlines()
+    svg.write_text("\n".join(line.rstrip() for line in lines) + "\n", encoding="utf-8")
     fig.savefig(output / "retrieval_comparison.png", dpi=180)
     plt.close(fig)
 
@@ -302,7 +306,11 @@ def main():
             "processor": platform.processor(),
             "packages": {
                 name: importlib.metadata.version(name)
-                for name in ("numpy", "onnxruntime", "tokenizers", "matplotlib", "pydantic")
+                for name in (
+                    ("numpy", "matplotlib", "pydantic")
+                    if args.snapshot
+                    else ("numpy", "onnxruntime", "tokenizers", "matplotlib", "pydantic")
+                )
             },
         },
         "limitations": [

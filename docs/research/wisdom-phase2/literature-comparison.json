@@ -1,0 +1,41 @@
+{
+  "utc": "2026-12-04T19:42:05.767196+00:00",
+  "query": "MolProbity",
+  "existing_peat_europe_pmc": {
+    "seconds": 14.9282,
+    "returned": 3,
+    "refs": [
+      {
+        "id": "PMC13580131",
+        "doi": "10.1021/acs.jcim.6c01218",
+        "title": "Which Metrics Best Capture Protein Structural Changes in Molecular Dynamics Simulations? Evaluating Score Combinations and Force-Field Effects",
+        "year": "2026",
+        "excerpt_chars": 478
+      },
+      {
+        "id": "PMC13653374",
+        "doi": "10.1093/gpbjnl/qzag026",
+        "title": "Evaluating AlphaFold Tools and Related Scoring Functions for Protein-peptide Complex Prediction",
+        "year": "2026",
+        "excerpt_chars": 206
+      },
+      {
+        "id": "PMC13823030",
+        "doi": "10.1371/journal.pone.0362661",
+        "title": "Functional analysis of nonsynonymous SNPs in the human FGF1 gene using computational approaches",
+        "year": "2026",
+        "excerpt_chars": 849
+      }
+    ]
+  },
+  "frozen_bm25": {
+    "seconds": 0.0005,
+    "source_ids": [
+      "PMC2803126:body:36",
+      "PMC2803126:body:23",
+      "PMC2803126:body:11"
+    ],
+    "corpus_sha256": "1561fd7a3bdece07d20ce0e698653e55f50e8081ab715872da23f6b6b174afbb"
+  },
+  "comparison": "Different source populations. Descriptive only."
+}

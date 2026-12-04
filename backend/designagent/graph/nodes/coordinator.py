@@ -272,6 +272,12 @@ def make_coordinator(deps: Deps):
                 goto="protocol",
                 update={"intent": "protocol", "status": "Continuing the protocol…"},
             )
+        research_reply = await deps.wisdom_reply(text, state.get("session_id", ""))
+        if research_reply is not None:
+            return Command(goto="__end__", update={
+                "intent": "chat", "status": "", "reply_source": "coordinator:wisdom",
+                "messages": [{"role": "assistant", "content": research_reply}],
+            })
         if _wants_protocol(text, protocol):
             return Command(
                 goto="protocol",

@@ -1,0 +1,91 @@
+{
+  "created_at": "2026-12-04T19:51:54.318161+00:00",
+  "environment": {
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "logical_cpus": 12,
+    "scratch_disk_free_bytes": 157754970112,
+    "scratch_filesystem": "C:\\"
+  },
+  "method": "Fresh DB per size and path; one local serial writer; generated benign synthetic records; no network or embeddings; 50 warm query samples each; full per-record transactions, checkpoint before file size; queue batches100.",
+  "limits": "One run per size, warm filesystem/cache, shared workstation load; not concurrency, scientific retrieval, memory, cold-start, durability-under-power-loss, or production capacity validation. Batch deadline is cooperative.",
+  "measurements": [
+    {
+      "records": 100,
+      "fixture_text_bytes": 489,
+      "direct": {
+        "ingest_seconds": 0.1615333000663668,
+        "records_per_second": 619.0673994706632,
+        "counts": {
+          "schema_version": 2,
+          "owner": "profile-owner",
+          "evidence": 100,
+          "relationships": 0,
+          "events": 100
+        },
+        "exact_token_fts": {
+          "samples": 50,
+          "median_ms": 0.059850048273801804,
+          "p95_ms": 0.09609991684556007,
+          "max_ms": 0.3581000491976738
+        },
+        "common_terms_fts": {
+          "samples": 50,
+          "median_ms": 0.3519000019878149,
+          "p95_ms": 0.43969997204840183,
+          "max_ms": 0.45980000868439674
+        },
+        "storage": {
+          "database_bytes": 368640,
+          "pages": 90,
+          "page_size": 4096,
+          "page_bytes_by_group": {
+            "evidence_events_other": 229376,
+            "fts": 139264
+          },
+          "wal_bytes_after_checkpoint": 0
+        }
+      },
+      "queue": {
+        "enqueue_seconds": 0.09628599998541176,
+        "worker_seconds": 1.062635799869895,
+        "combined_records_per_second": 86.28709893323705,
+        "batch_size": 100,
+        "processed": 100,
+        "counts": {
+          "schema_version": 2,
+          "owner": "profile-owner",
+          "evidence": 100,
+          "relationships": 0,
+          "events": 100
+        },
+        "exact_token_fts": {
+          "samples": 50,
+          "median_ms": 0.051449984312057495,
+          "p95_ms": 0.08030002936720848,
+          "max_ms": 0.26599992997944355
+        },
+        "common_terms_fts": {
+          "samples": 50,
+          "median_ms": 0.3619000781327486,
+          "p95_ms": 0.3898001741617918,
+          "max_ms": 0.6044998299330473
+        },
+        "storage": {
+          "database_bytes": 557056,
+          "pages": 136,
+          "page_size": 4096,
+          "page_bytes_by_group": {
+            "evidence_events_other": 212992,
+            "fts": 139264,
+            "jobs_audit": 204800
+          },
+          "wal_bytes_after_checkpoint": 0
+        }
+      }
+    }
+  ]
+}

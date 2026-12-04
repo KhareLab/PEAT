@@ -19,3 +19,6 @@ frontend/playwright-report/
 frontend/blob-report/
 # mkdocs build output (docs/ holds the sources; CI publishes to gh-pages).
 site/
+# Local acquisition scratch; frozen source selections are committed separately.
+docs/research/wisdom-phase2/acquisition-cache/
+docs/research/wisdom-phase2/acquired-v1/

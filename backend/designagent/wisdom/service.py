@@ -13,16 +13,11 @@ from typing import Annotated
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import Field
 
-from .engine import Engine, Evidence, Relationship
-
-
-class Update(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    event_id: str = Field(min_length=1, max_length=512)
-    evidence: Evidence
-    relationships: list[Relationship] = Field(default_factory=list, max_length=100)
+from .engine import Engine, Evidence
+from .grounding import SourceQuestion, answer
+from .jobs import JobConflict, JobQueue, Update
 
 
 def create_app(db_path: str | Path, tokens: Mapping[str, str]) -> FastAPI:
@@ -37,9 +32,9 @@ def create_app(db_path: str | Path, tokens: Mapping[str, str]) -> FastAPI:
     app = FastAPI(title="PEAT Wisdom Engine experiment")
     bearer = HTTPBearer(auto_error=False)
 
-    def scoped_engine(
+    def scoped_owner(
         auth: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
-    ) -> Iterator[Engine]:
+    ) -> str:
         owner = None
         if auth is not None:
             for token, candidate in credentials.items():
@@ -47,8 +42,19 @@ def create_app(db_path: str | Path, tokens: Mapping[str, str]) -> FastAPI:
                     owner = candidate
         if owner is None:
             raise HTTPException(401, "valid bearer credential required")
+        return owner
+
+    def scoped_engine(owner: Annotated[str, Depends(scoped_owner)]) -> Iterator[Engine]:
         with Engine(db_path, owner) as engine:
             yield engine
+
+    def scoped_queue(owner: Annotated[str, Depends(scoped_owner)]) -> Iterator[JobQueue]:
+        with JobQueue(db_path, owner) as queue:
+            yield queue
+
+    @app.exception_handler(JobConflict)
+    async def conflicting_job(request, exc):
+        return JSONResponse(status_code=409, content={"detail": str(exc)})
 
     @app.exception_handler(ValueError)
     async def bad_update(request, exc):
@@ -67,6 +73,39 @@ def create_app(db_path: str | Path, tokens: Mapping[str, str]) -> FastAPI:
         return engine.apply_update(
             body.event_id, body.evidence, [edge.model_dump() for edge in body.relationships]
         )
+
+    @app.post("/jobs", status_code=202)
+    def enqueue(body: Update, queue: Annotated[JobQueue, Depends(scoped_queue)]):
+        return queue.enqueue(body)
+
+    @app.get("/jobs/status")
+    def jobs_status(queue: Annotated[JobQueue, Depends(scoped_queue)]):
+        return queue.status()
+
+    @app.get("/jobs")
+    def jobs(
+        queue: Annotated[JobQueue, Depends(scoped_queue)],
+        limit: Annotated[int, Field(ge=1, le=100)] = 50,
+    ):
+        return queue.list(limit)
+
+    @app.get("/jobs/{job_id}")
+    def job(job_id: str, queue: Annotated[JobQueue, Depends(scoped_queue)]):
+        result = queue.get(job_id)
+        if result is None:
+            raise HTTPException(404, "job not found")
+        return result
+
+    @app.post("/jobs/{job_id}/cancel")
+    def cancel_job(job_id: str, queue: Annotated[JobQueue, Depends(scoped_queue)]):
+        result = queue.cancel(job_id)
+        if result is None:
+            raise HTTPException(404, "job not found")
+        return result
+
+    @app.post("/answers")
+    def source_answer(body: SourceQuestion, engine: Annotated[Engine, Depends(scoped_engine)]):
+        return answer(engine, body)
 
     @app.get("/query")
     def query(

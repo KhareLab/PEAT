@@ -6,7 +6,9 @@ test can build a graph against a temp data dir and fake interfaces.
 
 from __future__ import annotations
 
+import asyncio
 import logging
+import sqlite3
 from collections.abc import Callable
 from typing import Any
 
@@ -79,6 +81,25 @@ class Deps:
     def campaign_id(self, state: dict) -> str:
         """One campaign per chat session, so history groups naturally."""
         return state.get("session_id") or "default"
+
+    async def wisdom_reply(self, text: str, session_id: str) -> str | None:
+        path = self.base_settings.wisdom_db
+        verb, _, argument = text.strip().partition(" ")
+        if path is None or verb.casefold() not in {"/evidence", "/index-artifact"}:
+            return None
+        turn = current_turn.get()
+        if turn is None or not turn.user_id or not session_id:
+            return "Sign in and open a PEAT session to access research evidence."
+        from ..wisdom.bridge import evidence_command
+
+        try:
+            return await asyncio.to_thread(
+                evidence_command, path, turn.user_id, session_id, self.artifacts,
+                verb.casefold(), argument.strip(),
+            )
+        except (OSError, sqlite3.Error, ValueError):
+            log.warning("Wisdom research store unavailable or request invalid")
+            return "Research evidence request unavailable. Check the query or research store."
 
     def note_llm_fallback(self, reason: str) -> None:
         """Record a fallback reason. Having no key at all is not an error."""

@@ -55,6 +55,8 @@ class Settings(BaseSettings):
 
     # --- storage ---
     data_dir: Path = Path("./data")
+    # Operator-selected development store. Unset leaves evidence commands disabled.
+    wisdom_db: Path | None = None
     # Kuzu's buffer pool, in MiB. 0 keeps Kuzu's default, which is ~80% of the
     # host's RAM: fine on a workstation, most of a small VM. Environment-only,
     # like data_dir.

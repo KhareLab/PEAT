@@ -126,6 +126,26 @@ test("a turn renders, and says how it was made", async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
+test("long evidence citations fit a narrow chat without changing the ID", async ({ page }) => {
+  const problems = guard(page);
+  const id = "ev-" + "a".repeat(64);
+  const content = `Matching research evidence\n\n    Sample archive\n    Citation ${id}`;
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route("**/api/**", (route) =>
+    route.fulfill({
+      json: route.request().url().includes("/api/sessions/")
+        ? { messages: [{ role: "assistant", content }], state: {}, tasks: [] }
+        : { auth: false },
+    }),
+  );
+
+  await page.goto("/");
+  const block = page.locator(".msg-assistant pre");
+  await expect(block).toContainText(id);
+  expect(await block.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  expect(problems).toEqual([]);
+});
+
 test("the settings panel opens and shows no secret", async ({ page }) => {
   const problems = guard(page);
 

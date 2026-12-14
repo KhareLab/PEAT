@@ -63,6 +63,7 @@ class GraphStore:
         self._db = kuzu.Database(str(self._path), buffer_pool_size=buffer_pool_mb << 20)
         self._conn = kuzu.Connection(self._db)
         self._lock = threading.RLock()
+        self._receipt_schema_ready = False
         self._init_schema()
 
     def _init_schema(self) -> None:
@@ -92,6 +93,36 @@ class GraphStore:
             self._db = None
 
     # --- writes -------------------------------------------------------
+    def link_evidence_receipt(self, evidence_id: str, campaign_id: str) -> bool:
+        """Link an owner-bound SQLite receipt to its authorized session's campaign.
+
+        Only the opaque receipt ID crosses into Kuzu. A session can have artifacts
+        before it has a campaign, so MATCH the campaign before creating anything.
+        """
+        with self._lock:
+            if self._conn is None:
+                # A settings rebuild can retire this runtime after SQLite commits.
+                raise RuntimeError("Graph store closed")
+            # Keep the optional schema out of deployments that never index artifacts.
+            if not self._receipt_schema_ready:
+                self.execute(
+                    "CREATE NODE TABLE IF NOT EXISTS EvidenceReceipt("
+                    "id STRING, PRIMARY KEY(id))"
+                )
+                self.execute(
+                    "CREATE REL TABLE IF NOT EXISTS CATALOGUED_IN("
+                    "FROM EvidenceReceipt TO Campaign, MANY_ONE)"
+                )
+                self._receipt_schema_ready = True
+            rows = self.query(
+                """MATCH (c:Campaign {id: $cid})
+                   MERGE (r:EvidenceReceipt {id: $eid})
+                   MERGE (r)-[:CATALOGUED_IN]->(c)
+                   RETURN r.id""",
+                {"cid": campaign_id, "eid": evidence_id},
+            )
+            return bool(rows)
+
     def upsert_campaign(self, campaign_id: str, goal: str, created_at: str) -> None:
         self.execute(
             """MERGE (c:Campaign {id: $id})

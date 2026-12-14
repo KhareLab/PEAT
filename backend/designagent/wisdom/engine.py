@@ -98,6 +98,33 @@ CREATE TABLE IF NOT EXISTS events (
 """
 
 
+def connect_wisdom(path: Path) -> sqlite3.Connection:
+    """Reject a misconfigured PEAT lake or auth path before changing any database settings."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    db = sqlite3.connect(str(path), timeout=10, check_same_thread=False)
+    db.row_factory = sqlite3.Row
+    try:
+        app_id = db.execute("PRAGMA application_id").fetchone()[0]
+        version = db.execute("PRAGMA user_version").fetchone()[0]
+        if version not in (0, 1, 2):
+            raise ValueError(f"unsupported Wisdom schema version {version}")
+        if app_id not in (0, 0x50454157):
+            raise ValueError("expected a dedicated Wisdom database")
+        if not app_id:
+            tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            legacy = {"evidence", "relationships", "events"} <= tables
+            queue_only = tables == {"wisdom_jobs", "wisdom_job_audit"}
+            if tables and not (legacy or queue_only):
+                raise ValueError("expected a dedicated Wisdom database")
+            db.execute("PRAGMA application_id=0x50454157")
+        db.execute("PRAGMA foreign_keys=ON")
+        db.execute("PRAGMA journal_mode=WAL")
+        return db
+    except BaseException:
+        db.close()
+        raise
+
+
 class Engine:
     """Synchronous service core. Call through asyncio.to_thread from async PEAT nodes.
 
@@ -110,16 +137,8 @@ class Engine:
             raise ValueError("a trusted nonempty owner scope is required")
         self.owner = owner
         path = Path(db_path)
-        path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.RLock()
-        self._db = sqlite3.connect(str(path), timeout=10, check_same_thread=False)
-        self._db.row_factory = sqlite3.Row
-        self._db.execute("PRAGMA foreign_keys=ON")
-        self._db.execute("PRAGMA journal_mode=WAL")
-        version = self._db.execute("PRAGMA user_version").fetchone()[0]
-        if version not in (0, 1, 2):
-            self._db.close()
-            raise ValueError(f"unsupported Wisdom schema version {version}")
+        self._db = connect_wisdom(path)
         self._db.executescript(_SCHEMA)
         # A generated identifier, never caller SQL. Per-owner FTS also isolates BM25 statistics.
         self._index = "passages_" + _hash(owner)
@@ -272,6 +291,25 @@ class Engine:
                     "SELECT * FROM relationships WHERE owner=? AND (source_id=? OR target_id=?) "
                     "ORDER BY kind,source_id,target_id,evidence_id LIMIT 100",
                     (self.owner, evidence_id, evidence_id),
+                )
+            ]
+
+    def review_edges(self, evidence_id: str) -> list[dict]:
+        """Return explicit challenges to a record or its immediate supporting records."""
+        with self._lock:
+            row = self._get(evidence_id)
+            if row is None:
+                return []
+            identifiers = [evidence_id, *row["supports"]]
+            params = ",".join("?" for _ in identifiers)
+            return [
+                dict(edge)
+                for edge in self._db.execute(
+                    f"SELECT * FROM relationships WHERE owner=? AND ((kind='CONTRADICTS' "
+                    f"AND source_id IN ({params})) OR (kind IN ('CONTRADICTS','SUPERSEDES') "
+                    f"AND target_id IN ({params}))) ORDER BY kind,source_id,target_id,evidence_id "
+                    "LIMIT 100",
+                    (self.owner, *identifiers, *identifiers),
                 )
             ]
 

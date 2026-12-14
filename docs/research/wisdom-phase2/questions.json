@@ -1,0 +1,365 @@
+[
+  {
+    "id": "Q01",
+    "query": "What experimental method and resolution are recorded for 1UBQ?",
+    "split": "dev",
+    "relevant": [
+      "PDB:1UBQ:method"
+    ],
+    "category": "exact_identifier",
+    "rationale": "Direct field support in the live archive metadata snapshot."
+  },
+  {
+    "id": "Q02",
+    "query": "Which deposited entry is described as green fluorescent protein from Aequorea victoria?",
+    "split": "dev",
+    "relevant": [
+      "PDB:1EMA:summary"
+    ],
+    "category": "entity_description",
+    "rationale": "Exact source title identifies this fluorescent-protein entry."
+  },
+  {
+    "id": "Q03",
+    "query": "How many deposited models are in 1D3Z?",
+    "split": "dev",
+    "relevant": [
+      "PDB:1D3Z:contents"
+    ],
+    "category": "numeric_metadata",
+    "rationale": "The archive explicitly supplies deposited_model_count."
+  },
+  {
+    "id": "Q04",
+    "query": "What is the crystallographic resolution for mCherry entry 2H5Q?",
+    "split": "dev",
+    "relevant": [
+      "PDB:2H5Q:method"
+    ],
+    "category": "scientific_terminology",
+    "rationale": "Crystal and crystallographic are a paraphrase of X-ray structure metadata."
+  },
+  {
+    "id": "Q05",
+    "query": "What does the MolProbity clashscore count, and what is its denominator?",
+    "split": "dev",
+    "relevant": [
+      "PMC2803126:body:11"
+    ],
+    "category": "definition",
+    "rationale": "The selected full-text paragraph defines serious clashes per 1000 atoms."
+  },
+  {
+    "id": "Q06",
+    "query": "When a depositor corrects coordinates, does the PDB identifier change or only the version number?",
+    "split": "dev",
+    "relevant": [
+      "PMC9825554:body:36"
+    ],
+    "category": "provenance",
+    "rationale": "The archive article directly describes coordinate replacement and stable identifiers."
+  },
+  {
+    "id": "Q07",
+    "query": "Which search attribute distinguishes experimental structures from computed models?",
+    "split": "dev",
+    "relevant": [
+      "PMC9825554:body:56"
+    ],
+    "category": "scientific_terminology",
+    "rationale": "The article names Structure Determination Methodology."
+  },
+  {
+    "id": "Q08",
+    "query": "When was 1GFL initially released and last revised in the captured archive?",
+    "split": "dev",
+    "relevant": [
+      "PDB:1GFL:history"
+    ],
+    "category": "historical_metadata",
+    "rationale": "Both archive dates are in the frozen metadata rendering."
+  },
+  {
+    "id": "Q09",
+    "query": "How many polymer entities and deposited models are listed for 2Y0G?",
+    "split": "dev",
+    "relevant": [
+      "PDB:2Y0G:contents"
+    ],
+    "category": "numeric_metadata",
+    "rationale": "The source row contains both fields; no biological inference is required."
+  },
+  {
+    "id": "Q10",
+    "query": "Which DOI identifies the primary publication for 2H5Q?",
+    "split": "dev",
+    "relevant": [
+      "PDB:2H5Q:citation"
+    ],
+    "category": "citation_link",
+    "rationale": "Distinguishes a publication DOI from a PDB accession or PubMed integer."
+  },
+  {
+    "id": "Q11",
+    "query": "Which criteria are combined in the MolProbity score?",
+    "split": "dev",
+    "relevant": [
+      "PMC2803126:body:23"
+    ],
+    "category": "definition",
+    "rationale": "Full-text paragraph describes clashscore and backbone/side-chain criteria."
+  },
+  {
+    "id": "Q12",
+    "query": "How does RCSB integrate multiple trusted external annotations while preserving provenance?",
+    "split": "dev",
+    "relevant": [
+      "PMC9825554:body:25"
+    ],
+    "category": "provenance",
+    "rationale": "Selected article passage discusses provenance and integration of multiple resources."
+  },
+  {
+    "id": "Q13",
+    "query": "For pdb:1d3z, was a single crystal diffraction experiment or solution nuclear magnetic resonance used?",
+    "split": "test",
+    "relevant": [
+      "PDB:1D3Z:method"
+    ],
+    "category": "identifier_paraphrase",
+    "rationale": "Normalized accession and NMR paraphrase target the same method record."
+  },
+  {
+    "id": "Q14",
+    "query": "How does the method reported for the two ubiquitin entries 1UBQ and 1D3Z differ?",
+    "split": "test",
+    "relevant": [
+      "PDB:1UBQ:method",
+      "PDB:1D3Z:method"
+    ],
+    "category": "cross_source_comparison",
+    "rationale": "Both method rows are required; summary titles establish the ubiquitin context."
+  },
+  {
+    "id": "Q15",
+    "query": "Compare the deposited model counts of 1D3Z and 1UBQ.",
+    "split": "test",
+    "relevant": [
+      "PDB:1D3Z:contents",
+      "PDB:1UBQ:contents"
+    ],
+    "category": "cross_source_comparison",
+    "rationale": "NMR ensemble and crystal entry have separate model-count evidence."
+  },
+  {
+    "id": "Q16",
+    "query": "Does the 1D3Z archive record give a crystallographic resolution value?",
+    "split": "test",
+    "relevant": [
+      "PDB:1D3Z:method"
+    ],
+    "category": "missing_metadata",
+    "rationale": "The normalized field explicitly reports resolution_combined absent; this is not zero resolution."
+  },
+  {
+    "id": "Q17",
+    "query": "Which entry title identifies enhanced green fluorescent protein?",
+    "split": "test",
+    "relevant": [
+      "PDB:2Y0G:summary"
+    ],
+    "category": "entity_description",
+    "rationale": "The title contains enhanced and EGFP, distinguishing it from other GFP entries."
+  },
+  {
+    "id": "Q18",
+    "query": "For 1ema, give the resolution in angstroms.",
+    "split": "test",
+    "relevant": [
+      "PDB:1EMA:method"
+    ],
+    "category": "identifier_case",
+    "rationale": "Lower-case accession must resolve to the captured metadata."
+  },
+  {
+    "id": "Q19",
+    "query": "Is the archive resolution of 2Y0G numerically lower than that of 1EMA?",
+    "split": "test",
+    "relevant": [
+      "PDB:2Y0G:method",
+      "PDB:1EMA:method"
+    ],
+    "category": "numeric_comparison",
+    "rationale": "Requires both actual values; lower numeric resolution is not itself an activity claim."
+  },
+  {
+    "id": "Q20",
+    "query": "What archive revision and version were current for 1UBQ when this snapshot was captured?",
+    "split": "test",
+    "relevant": [
+      "PDB:1UBQ:history"
+    ],
+    "category": "historical_metadata",
+    "rationale": "Snapshot-bounded question avoids pretending to know the future current archive."
+  },
+  {
+    "id": "Q21",
+    "query": "What publication year and PMID accompany the 1UBQ primary citation?",
+    "split": "test",
+    "relevant": [
+      "PDB:1UBQ:citation"
+    ],
+    "category": "citation_link",
+    "rationale": "The PMID field is explicitly separate from publication DOI."
+  },
+  {
+    "id": "Q22",
+    "query": "Which source describes the use of percentiles against structures with similar resolution?",
+    "split": "test",
+    "relevant": [
+      "PMC2803126:body:36",
+      "PMC2803126:body:23",
+      "PMC2803126:body:11"
+    ],
+    "category": "concept_paraphrase",
+    "rationale": "All three selected MolProbity passages explicitly discuss resolution-matched comparisons."
+  },
+  {
+    "id": "Q23",
+    "query": "Why can a structure-quality score be a rough comparison tool without being a direct measurement of protein activity?",
+    "split": "test",
+    "relevant": [
+      "PMC2803126:body:23"
+    ],
+    "category": "scope_limitation",
+    "rationale": "The paragraph defines geometric quality criteria, not activity; evidence supports the score definition only. An answer must explicitly qualify the activity inference."
+  },
+  {
+    "id": "Q24",
+    "query": "Which archival field would separate an experimentally determined model from a computed structural prediction?",
+    "split": "test",
+    "relevant": [
+      "PMC9825554:body:56"
+    ],
+    "category": "concept_paraphrase",
+    "rationale": "Model provenance is expressed by Structure Determination Methodology rather than a sequence or function claim."
+  },
+  {
+    "id": "Q25",
+    "query": "Can a search combine archive attributes using conjunction, disjunction, and negation?",
+    "split": "test",
+    "relevant": [
+      "PMC9825554:body:56"
+    ],
+    "category": "concept_paraphrase",
+    "rationale": "The paragraph spells out AND/OR/NOT Boolean combinations."
+  },
+  {
+    "id": "Q26",
+    "query": "Where would a researcher look up earlier entry versions rather than assume the accession is a version identifier?",
+    "split": "test",
+    "relevant": [
+      "PMC9825554:body:36"
+    ],
+    "category": "provenance",
+    "rationale": "The article describes Versions and the unchanged ID after replacement."
+  },
+  {
+    "id": "Q27",
+    "query": "Does RCSB refresh external biological annotations only when a structure is first deposited?",
+    "split": "test",
+    "relevant": [
+      "PMC9825554:body:25",
+      "PMC9825554:body:36"
+    ],
+    "category": "temporal_annotation",
+    "rationale": "Both inspected article passages state weekly annotation integration; it is an article-time description."
+  },
+  {
+    "id": "Q28",
+    "query": "Identify the ubiquitin NMR entry and retrieve its ensemble size.",
+    "split": "test",
+    "relevant": [
+      "PDB:1D3Z:summary",
+      "PDB:1D3Z:method",
+      "PDB:1D3Z:contents"
+    ],
+    "category": "relationship_dependent",
+    "rationale": "Three explicit same-entry metadata components connect title, method and count; no inferred biological edge is used."
+  },
+  {
+    "id": "Q29",
+    "query": "For the enhanced green fluorescent protein deposit, connect its identity to its primary publication DOI.",
+    "split": "test",
+    "relevant": [
+      "PDB:2Y0G:summary",
+      "PDB:2Y0G:citation"
+    ],
+    "category": "relationship_dependent",
+    "rationale": "Requires identity and citation metadata for the same archive entry."
+  },
+  {
+    "id": "Q30",
+    "query": "For the mCherry structure, connect its title to the date it first became public.",
+    "split": "test",
+    "relevant": [
+      "PDB:2H5Q:summary",
+      "PDB:2H5Q:history"
+    ],
+    "category": "relationship_dependent",
+    "rationale": "Archive identity and historical date come from separate rendered sections of one source document."
+  },
+  {
+    "id": "Q31",
+    "query": "Do 1GFL and 1EMA have the same reported X-ray resolution?",
+    "split": "test",
+    "relevant": [
+      "PDB:1GFL:method",
+      "PDB:1EMA:method"
+    ],
+    "category": "cross_source_comparison",
+    "rationale": "Both method records are necessary; a single matching identifier is insufficient."
+  },
+  {
+    "id": "Q32",
+    "query": "Which original publication DOI is associated with the 1GFL archive entry?",
+    "split": "test",
+    "relevant": [
+      "PDB:1GFL:citation"
+    ],
+    "category": "citation_link",
+    "rationale": "Use the archive primary citation rather than construct a PDB DOI."
+  },
+  {
+    "id": "Q33",
+    "query": "What wet-laboratory catalytic activity was measured for 1UBQ in this corpus?",
+    "split": "test",
+    "relevant": [],
+    "category": "unsupported",
+    "rationale": "Corpus contains archive/geometry metadata only and no activity assay."
+  },
+  {
+    "id": "Q34",
+    "query": "What is the pLDDT value of the experimental 1EMA entry in this snapshot?",
+    "split": "test",
+    "relevant": [],
+    "category": "unsupported",
+    "rationale": "No pLDDT metadata is included for this experimental entry; do not invent a value."
+  },
+  {
+    "id": "Q35",
+    "query": "Which evidence establishes the best fluorescent protein for a new imaging experiment?",
+    "split": "test",
+    "relevant": [],
+    "category": "unsupported",
+    "rationale": "Structural metadata and general archive papers do not establish comparative imaging suitability."
+  },
+  {
+    "id": "Q36",
+    "query": "What does the archive say about PDB entry 9ZZZ?",
+    "split": "test",
+    "relevant": [],
+    "category": "unsupported_identifier",
+    "rationale": "9ZZZ is outside this bounded snapshot; do not silently substitute a similar identifier."
+  }
+]

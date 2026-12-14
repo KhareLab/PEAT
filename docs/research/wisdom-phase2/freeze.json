@@ -1,0 +1,18 @@
+{
+  "frozen_at": "2026-12-04T19:41:10.014597+00:00",
+  "purpose": "Corpus and assistant-reviewed relevance labels frozen before phase2 retrieval scoring or tuning",
+  "label_review": "Source-inspected by the coding assistant; not independently human or expert annotated",
+  "split_policy": "12 development / 24 test queries; shared bounded corpus, not article-held-out; do not tune on test outcomes",
+  "counts": {
+    "pdb_entries": 6,
+    "literature_articles": 2,
+    "passages": 36,
+    "questions": 36,
+    "relationships": 24
+  },
+  "sha256": {
+    "corpus.json": "1561fd7a3bdece07d20ce0e698653e55f50e8081ab715872da23f6b6b174afbb",
+    "questions.json": "ba03836913946ac5c8c17cbd029ad2ba0c54b9d5f6d4e21aa64462069eaa3027",
+    "relationships.json": "c4d1e509083c25314ea310f0e06150faa5638f27655be4e8e6f68afc907c3bbf"
+  }
+}

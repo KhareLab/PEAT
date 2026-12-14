@@ -1,0 +1,956 @@
+[
+  {
+    "source_id": "PDB:1UBQ:summary",
+    "title": "STRUCTURE OF UBIQUITIN REFINED AT 1.8 ANGSTROMS RESOLUTION",
+    "text": "PDB entry 1UBQ: STRUCTURE OF UBIQUITIN REFINED AT 1.8 ANGSTROMS RESOLUTION. Archive structure determination methodology: experimental.",
+    "kind": "annotation",
+    "section": "summary",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/1UBQ",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "ubiquitin",
+      "accession": "1UBQ",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "1UBQ",
+      "PDB:1UBQ"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:1UBQ:method",
+    "title": "STRUCTURE OF UBIQUITIN REFINED AT 1.8 ANGSTROMS RESOLUTION",
+    "text": "PDB 1UBQ experimental method: X-RAY DIFFRACTION. Reported resolution: 1.8 angstrom.",
+    "kind": "annotation",
+    "section": "method",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/1UBQ",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "ubiquitin",
+      "accession": "1UBQ",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "1UBQ",
+      "PDB:1UBQ"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:1UBQ:contents",
+    "title": "STRUCTURE OF UBIQUITIN REFINED AT 1.8 ANGSTROMS RESOLUTION",
+    "text": "PDB 1UBQ deposited model count: 1. Polymer entity count: 1. Deposited polymer entity instance count: 1.",
+    "kind": "annotation",
+    "section": "contents",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/1UBQ",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "ubiquitin",
+      "accession": "1UBQ",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "1UBQ",
+      "PDB:1UBQ"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:1UBQ:history",
+    "title": "STRUCTURE OF UBIQUITIN REFINED AT 1.8 ANGSTROMS RESOLUTION",
+    "text": "PDB 1UBQ initial release: 1987-04-16. Latest archive revision: 2024-02-14. Entry version: 1.3.",
+    "kind": "annotation",
+    "section": "history",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/1UBQ",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "ubiquitin",
+      "accession": "1UBQ",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "1UBQ",
+      "PDB:1UBQ"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:1UBQ:citation",
+    "title": "STRUCTURE OF UBIQUITIN REFINED AT 1.8 ANGSTROMS RESOLUTION",
+    "text": "PDB 1UBQ primary citation PubMed identifier: 3041007; publication DOI: 10.1016/0022-2836(87)90679-6; publication year: 1987.",
+    "kind": "annotation",
+    "section": "citation",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/1UBQ",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "ubiquitin",
+      "accession": "1UBQ",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "1UBQ",
+      "PDB:1UBQ"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:1D3Z:summary",
+    "title": "UBIQUITIN NMR STRUCTURE",
+    "text": "PDB entry 1D3Z: UBIQUITIN NMR STRUCTURE. Archive structure determination methodology: experimental.",
+    "kind": "annotation",
+    "section": "summary",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/1D3Z",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "ubiquitin",
+      "accession": "1D3Z",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "1D3Z",
+      "PDB:1D3Z"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:1D3Z:method",
+    "title": "UBIQUITIN NMR STRUCTURE",
+    "text": "PDB 1D3Z experimental method: SOLUTION NMR. Reported resolution: not reported in resolution_combined.",
+    "kind": "annotation",
+    "section": "method",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/1D3Z",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "ubiquitin",
+      "accession": "1D3Z",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "1D3Z",
+      "PDB:1D3Z"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:1D3Z:contents",
+    "title": "UBIQUITIN NMR STRUCTURE",
+    "text": "PDB 1D3Z deposited model count: 10. Polymer entity count: 1. Deposited polymer entity instance count: 1.",
+    "kind": "annotation",
+    "section": "contents",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/1D3Z",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "ubiquitin",
+      "accession": "1D3Z",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "1D3Z",
+      "PDB:1D3Z"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:1D3Z:history",
+    "title": "UBIQUITIN NMR STRUCTURE",
+    "text": "PDB 1D3Z initial release: 1999-10-14. Latest archive revision: 2024-05-22. Entry version: 1.4.",
+    "kind": "annotation",
+    "section": "history",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/1D3Z",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "ubiquitin",
+      "accession": "1D3Z",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "1D3Z",
+      "PDB:1D3Z"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:1D3Z:citation",
+    "title": "UBIQUITIN NMR STRUCTURE",
+    "text": "PDB 1D3Z primary citation PubMed identifier: -1; publication DOI: 10.1021/ja9812610; publication year: 1998.",
+    "kind": "annotation",
+    "section": "citation",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/1D3Z",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "ubiquitin",
+      "accession": "1D3Z",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "1D3Z",
+      "PDB:1D3Z"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:1EMA:summary",
+    "title": "GREEN FLUORESCENT PROTEIN FROM AEQUOREA VICTORIA",
+    "text": "PDB entry 1EMA: GREEN FLUORESCENT PROTEIN FROM AEQUOREA VICTORIA. Archive structure determination methodology: experimental.",
+    "kind": "annotation",
+    "section": "summary",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/1EMA",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "fluorescent_protein",
+      "accession": "1EMA",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "1EMA",
+      "PDB:1EMA"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:1EMA:method",
+    "title": "GREEN FLUORESCENT PROTEIN FROM AEQUOREA VICTORIA",
+    "text": "PDB 1EMA experimental method: X-RAY DIFFRACTION. Reported resolution: 1.9 angstrom.",
+    "kind": "annotation",
+    "section": "method",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/1EMA",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "fluorescent_protein",
+      "accession": "1EMA",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "1EMA",
+      "PDB:1EMA"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:1EMA:contents",
+    "title": "GREEN FLUORESCENT PROTEIN FROM AEQUOREA VICTORIA",
+    "text": "PDB 1EMA deposited model count: 1. Polymer entity count: 1. Deposited polymer entity instance count: 1.",
+    "kind": "annotation",
+    "section": "contents",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/1EMA",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "fluorescent_protein",
+      "accession": "1EMA",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "1EMA",
+      "PDB:1EMA"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:1EMA:history",
+    "title": "GREEN FLUORESCENT PROTEIN FROM AEQUOREA VICTORIA",
+    "text": "PDB 1EMA initial release: 1996-11-08. Latest archive revision: 2026-03-18. Entry version: 2.0.",
+    "kind": "annotation",
+    "section": "history",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/1EMA",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "fluorescent_protein",
+      "accession": "1EMA",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "1EMA",
+      "PDB:1EMA"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:1EMA:citation",
+    "title": "GREEN FLUORESCENT PROTEIN FROM AEQUOREA VICTORIA",
+    "text": "PDB 1EMA primary citation PubMed identifier: 8703075; publication DOI: not reported; publication year: 1996.",
+    "kind": "annotation",
+    "section": "citation",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/1EMA",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "fluorescent_protein",
+      "accession": "1EMA",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "1EMA",
+      "PDB:1EMA"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:1GFL:summary",
+    "title": "STRUCTURE OF GREEN FLUORESCENT PROTEIN",
+    "text": "PDB entry 1GFL: STRUCTURE OF GREEN FLUORESCENT PROTEIN. Archive structure determination methodology: experimental.",
+    "kind": "annotation",
+    "section": "summary",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/1GFL",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "fluorescent_protein",
+      "accession": "1GFL",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "1GFL",
+      "PDB:1GFL"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:1GFL:method",
+    "title": "STRUCTURE OF GREEN FLUORESCENT PROTEIN",
+    "text": "PDB 1GFL experimental method: X-RAY DIFFRACTION. Reported resolution: 1.9 angstrom.",
+    "kind": "annotation",
+    "section": "method",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/1GFL",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "fluorescent_protein",
+      "accession": "1GFL",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "1GFL",
+      "PDB:1GFL"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:1GFL:contents",
+    "title": "STRUCTURE OF GREEN FLUORESCENT PROTEIN",
+    "text": "PDB 1GFL deposited model count: 1. Polymer entity count: 1. Deposited polymer entity instance count: 2.",
+    "kind": "annotation",
+    "section": "contents",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/1GFL",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "fluorescent_protein",
+      "accession": "1GFL",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "1GFL",
+      "PDB:1GFL"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:1GFL:history",
+    "title": "STRUCTURE OF GREEN FLUORESCENT PROTEIN",
+    "text": "PDB 1GFL initial release: 1997-01-11. Latest archive revision: 2024-10-23. Entry version: 1.4.",
+    "kind": "annotation",
+    "section": "history",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/1GFL",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "fluorescent_protein",
+      "accession": "1GFL",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "1GFL",
+      "PDB:1GFL"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:1GFL:citation",
+    "title": "STRUCTURE OF GREEN FLUORESCENT PROTEIN",
+    "text": "PDB 1GFL primary citation PubMed identifier: 9631087; publication DOI: 10.1038/nbt1096-1246; publication year: 1996.",
+    "kind": "annotation",
+    "section": "citation",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/1GFL",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "fluorescent_protein",
+      "accession": "1GFL",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "1GFL",
+      "PDB:1GFL"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:2Y0G:summary",
+    "title": "X-ray structure of Enhanced Green Fluorescent Protein (EGFP)",
+    "text": "PDB entry 2Y0G: X-ray structure of Enhanced Green Fluorescent Protein (EGFP). Archive structure determination methodology: experimental.",
+    "kind": "annotation",
+    "section": "summary",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/2Y0G",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "fluorescent_protein",
+      "accession": "2Y0G",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "2Y0G",
+      "PDB:2Y0G"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:2Y0G:method",
+    "title": "X-ray structure of Enhanced Green Fluorescent Protein (EGFP)",
+    "text": "PDB 2Y0G experimental method: X-RAY DIFFRACTION. Reported resolution: 1.5 angstrom.",
+    "kind": "annotation",
+    "section": "method",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/2Y0G",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "fluorescent_protein",
+      "accession": "2Y0G",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "2Y0G",
+      "PDB:2Y0G"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:2Y0G:contents",
+    "title": "X-ray structure of Enhanced Green Fluorescent Protein (EGFP)",
+    "text": "PDB 2Y0G deposited model count: 1. Polymer entity count: 1. Deposited polymer entity instance count: 1.",
+    "kind": "annotation",
+    "section": "contents",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/2Y0G",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "fluorescent_protein",
+      "accession": "2Y0G",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "2Y0G",
+      "PDB:2Y0G"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:2Y0G:history",
+    "title": "X-ray structure of Enhanced Green Fluorescent Protein (EGFP)",
+    "text": "PDB 2Y0G initial release: 2011-04-27. Latest archive revision: 2024-11-06. Entry version: 1.5.",
+    "kind": "annotation",
+    "section": "history",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/2Y0G",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "fluorescent_protein",
+      "accession": "2Y0G",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "2Y0G",
+      "PDB:2Y0G"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:2Y0G:citation",
+    "title": "X-ray structure of Enhanced Green Fluorescent Protein (EGFP)",
+    "text": "PDB 2Y0G primary citation PubMed identifier: 21335090; publication DOI: 10.1016/J.JSB.2011.02.004; publication year: 2011.",
+    "kind": "annotation",
+    "section": "citation",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/2Y0G",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "fluorescent_protein",
+      "accession": "2Y0G",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "2Y0G",
+      "PDB:2Y0G"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:2H5Q:summary",
+    "title": "Crystal structure of mCherry",
+    "text": "PDB entry 2H5Q: Crystal structure of mCherry. Archive structure determination methodology: experimental.",
+    "kind": "annotation",
+    "section": "summary",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/2H5Q",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "fluorescent_protein",
+      "accession": "2H5Q",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "2H5Q",
+      "PDB:2H5Q"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:2H5Q:method",
+    "title": "Crystal structure of mCherry",
+    "text": "PDB 2H5Q experimental method: X-RAY DIFFRACTION. Reported resolution: 1.36 angstrom.",
+    "kind": "annotation",
+    "section": "method",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/2H5Q",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "fluorescent_protein",
+      "accession": "2H5Q",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "2H5Q",
+      "PDB:2H5Q"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:2H5Q:contents",
+    "title": "Crystal structure of mCherry",
+    "text": "PDB 2H5Q deposited model count: 1. Polymer entity count: 1. Deposited polymer entity instance count: 1.",
+    "kind": "annotation",
+    "section": "contents",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/2H5Q",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "fluorescent_protein",
+      "accession": "2H5Q",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "2H5Q",
+      "PDB:2H5Q"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:2H5Q:history",
+    "title": "Crystal structure of mCherry",
+    "text": "PDB 2H5Q initial release: 2006-08-22. Latest archive revision: 2026-03-18. Entry version: 2.0.",
+    "kind": "annotation",
+    "section": "history",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/2H5Q",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "fluorescent_protein",
+      "accession": "2H5Q",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "2H5Q",
+      "PDB:2H5Q"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PDB:2H5Q:citation",
+    "title": "Crystal structure of mCherry",
+    "text": "PDB 2H5Q primary citation PubMed identifier: 16893165; publication DOI: 10.1021/bi060773l; publication year: 2006.",
+    "kind": "annotation",
+    "section": "citation",
+    "source_url": "https://data.rcsb.org/rest/v1/core/entry/2H5Q",
+    "doi": "",
+    "access": "not_applicable",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "fluorescent_protein",
+      "accession": "2H5Q",
+      "provider": "RCSB PDB",
+      "license": "CC0-1.0",
+      "rights_url": "https://www.wwpdb.org/about/usage-policies",
+      "normalization": "deterministic metadata rendering; not a direct quotation"
+    },
+    "entities": [
+      "2H5Q",
+      "PDB:2H5Q"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PMC2803126:body:11",
+    "title": "MolProbity: all-atom structure validation for macromolecular crystallography",
+    "text": "The ‘clashscore’ is the number of serious clashes per 1000 atoms. It is reported in the MolProbity summary (top of Fig. 4 ▶), with a red/yellow/green color coding for absolute quality. The structure’s percentile rank for clashscore value within the relevant resolution range is also given. In the detailed sortable ‘multi-chart’ (an extract is shown below the summary in Fig. 4 ▶), the worst clash ≥0.4 Å is listed for each residue and highlighted in pink.",
+    "kind": "literature",
+    "section": "All-atom contact analysis",
+    "source_url": "https://europepmc.org/articles/PMC2803126",
+    "doi": "10.1107/S0907444909042073",
+    "access": "full_text",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "archive_validation",
+      "license": "CC-BY (version not stated in XML)",
+      "license_url": "",
+      "source_format": "JATS XML",
+      "paragraph_sha256": "03a900812313a04268cd8d4d681c6419ca386e929d4a36a873e161798437588b",
+      "authors": [],
+      "rights_declaration": "© Chen et al. 2010This is an open-access article distributed under the terms of the Creative Commons Attribution Licence, which permits unrestricted use, distribution, and reproduction in any medium, provided the original authors and source are cited.",
+      "paragraph_index": 11,
+      "paragraph_index_base": 0,
+      "selection": "manually reviewed fixed paragraph selector"
+    },
+    "entities": [
+      "PMC2803126"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PMC2803126:body:23",
+    "title": "MolProbity: all-atom structure validation for macromolecular crystallography",
+    "text": "In response to user demand, the ‘MolProbity score’ provides a single number that represents the central Mol­Probity protein quality statistics. It is a log-weighted combination of the clashscore, percentage Ramachandran not favored and percentage bad side-chain rotamers, giving one number that reflects the crystallographic resolution at which those values would be expected. Therefore, a structure with a numerically lower MolProbity score than its actual crystallo­graphic resolution is, quality-wise, better than the average structure at that resolution. There is some distortion in the fit at very high or very low resolutions; for these ranges it is preferable to judge by the resolution-specific percentile score, which is also reported in the summary. Percentile scores are currently given for clashscore and for MolProbity score relative to the cohort of PDB structures within 0.25 Å of the file’s resolution.",
+    "kind": "literature",
+    "section": "The overall MolProbity score",
+    "source_url": "https://europepmc.org/articles/PMC2803126",
+    "doi": "10.1107/S0907444909042073",
+    "access": "full_text",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "archive_validation",
+      "license": "CC-BY (version not stated in XML)",
+      "license_url": "",
+      "source_format": "JATS XML",
+      "paragraph_sha256": "f79a94b51f680f1b1581ef18028b9ab7386e3f21b1977c093364ae879fa08c34",
+      "authors": [],
+      "rights_declaration": "© Chen et al. 2010This is an open-access article distributed under the terms of the Creative Commons Attribution Licence, which permits unrestricted use, distribution, and reproduction in any medium, provided the original authors and source are cited.",
+      "paragraph_index": 23,
+      "paragraph_index_base": 0,
+      "selection": "manually reviewed fixed paragraph selector"
+    },
+    "entities": [
+      "PMC2803126"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PMC2803126:body:36",
+    "title": "MolProbity: all-atom structure validation for macromolecular crystallography",
+    "text": "Strictly local measures are usually not resolution-dependent, but their globally defined versions often are. For some purposes, the desirable form of measure is a comparison (usually a percentile rank) with the cohort of PDB structures at similar resolution. MolProbity currently provides resolution-group percentiles for clashscore and for MolProbity score and will probably expand that to other criteria.",
+    "kind": "literature",
+    "section": "Global versus local, absolute versus comparative",
+    "source_url": "https://europepmc.org/articles/PMC2803126",
+    "doi": "10.1107/S0907444909042073",
+    "access": "full_text",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "archive_validation",
+      "license": "CC-BY (version not stated in XML)",
+      "license_url": "",
+      "source_format": "JATS XML",
+      "paragraph_sha256": "b029c70803fcf1e693e505b4b1eae6f4e4065942f906935dd7333e6dd71001b5",
+      "authors": [],
+      "rights_declaration": "© Chen et al. 2010This is an open-access article distributed under the terms of the Creative Commons Attribution Licence, which permits unrestricted use, distribution, and reproduction in any medium, provided the original authors and source are cited.",
+      "paragraph_index": 36,
+      "paragraph_index_base": 0,
+      "selection": "manually reviewed fixed paragraph selector"
+    },
+    "entities": [
+      "PMC2803126"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PMC9825554:body:25",
+    "title": "RCSB Protein Data Bank (RCSB.org): delivery of experimentally-determined PDB structures alongside one million computed structure models of proteins from artificial intelligence/machine learning",
+    "text": "The RCSB.org web portal provides added value to users going well beyond the content of the archive itself. In addition to serving 3D structural data, their supporting data files, and metadata, RCSB PDB integrates information from trusted data resources (Table 1) to provide insights and details about the chemistry, sequence, 3D structure determination method, structure, functions, and evolution of the molecule(s) being studied. These data, annotations, and classifications also provide contexts for applying this knowledge to address questions in biology, medicine, bioenergy, biotechnology, evolution and more. Integrating 3D structure data with external information ensures that the RCSB.org web portal operates as a ‘living data resource’. It is not uncommon for new biological or biochemical functions of a macromolecule to come to light, or new disease-causing mutations to be identified after 3D structure data are deposited to PDB or repositories for CSMs. New findings are integrated within RCSB.org on a weekly basis, thereby ensuring public access to current information. When multiple reliable data resources provide annotations/information about a specific biomolecular property, feature, or function, the RCSB PDB integrates all relevant data together with suitable provenance. Access to these data, enables users to identify and explore details that best meet their research interests/needs. For example, currently membrane protein annotations are integrated from four different data resources.",
+    "kind": "literature",
+    "section": "Data integration: combining external information with both PDB structures and CSMs",
+    "source_url": "https://europepmc.org/articles/PMC9825554",
+    "doi": "10.1093/nar/gkac1077",
+    "access": "full_text",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "archive_validation",
+      "license": "CC-BY",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_format": "JATS XML",
+      "paragraph_sha256": "a0e1ceeeca16196ec69c565a07303122a5340f48aa0ed2c83d93c880eedf2355",
+      "authors": [],
+      "rights_declaration": "© The Author(s) 2022. Published by Oxford University Press on behalf of Nucleic Acids Research.This is an Open Access article distributed under the terms of the Creative Commons Attribution License (https://creativecommons.org/licenses/by/4.0/), which permits unrestricted reuse, distribution, and reproduction in any medium, provided the original work is properly cited.",
+      "paragraph_index": 25,
+      "paragraph_index_base": 0,
+      "selection": "manually reviewed fixed paragraph selector"
+    },
+    "entities": [
+      "PMC9825554"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PMC9825554:body:36",
+    "title": "RCSB Protein Data Bank (RCSB.org): delivery of experimentally-determined PDB structures alongside one million computed structure models of proteins from artificial intelligence/machine learning",
+    "text": "To access the Structure Summary page for a PDB structure, enter the PDB structure identifier (or PDB ID for the entry) into the Top Bar search box. Each Structure Summary Page organizes information in the following categories: Overview, Literature, Macromolecules, Small Molecules, Experimental Data & Validation, etc. Tabs arrayed across the top of the page provide single-click access to 3D View (launches the Mol* molecular graphics viewer by default (110)), Annotations (structural and functional information integrated weekly from trusted external data resources), Experiment (structure provenance and related details), Sequence (1D views of each polymer sequence, with structure-related annotations), Genome (protein-to-gene-to-genome mapping for each polypeptide chain), Ligands (small-molecule validation) and Versions (entry versioning history). Since 2018, the wwPDB OneDep software system for structure deposition, validation, and biocuration (111–114) has supported versioning and replacement of atomic coordinates by the Depositor-of-Record to enable correction of errors, etc. (www.wwpdb.org/ftp/pdb-versioned-ftp-site (51)). Importantly, coordinate replacement does not trigger a change in the PDB ID, just the version number.",
+    "kind": "literature",
+    "section": "Structure summary page for analyzing, visualizing, and exploring a PDB structure",
+    "source_url": "https://europepmc.org/articles/PMC9825554",
+    "doi": "10.1093/nar/gkac1077",
+    "access": "full_text",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "archive_validation",
+      "license": "CC-BY",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_format": "JATS XML",
+      "paragraph_sha256": "8a3f1528a8a6edecb59146632a8a93f950f2e808a2d8ea21c9053424c28bcc5a",
+      "authors": [],
+      "rights_declaration": "© The Author(s) 2022. Published by Oxford University Press on behalf of Nucleic Acids Research.This is an Open Access article distributed under the terms of the Creative Commons Attribution License (https://creativecommons.org/licenses/by/4.0/), which permits unrestricted reuse, distribution, and reproduction in any medium, provided the original work is properly cited.",
+      "paragraph_index": 36,
+      "paragraph_index_base": 0,
+      "selection": "manually reviewed fixed paragraph selector"
+    },
+    "entities": [
+      "PMC9825554"
+    ],
+    "supports": [],
+    "revision": 1
+  },
+  {
+    "source_id": "PMC9825554:body:56",
+    "title": "RCSB Protein Data Bank (RCSB.org): delivery of experimentally-determined PDB structures alongside one million computed structure models of proteins from artificial intelligence/machine learning",
+    "text": "Search attributes have been added and/or augmented in the RCSB.org Advanced Search Query Builder to support search and retrieval of CSMs, while distinguishing them clearly from PDB structures within the query results. The Structure Determination Methodology attribute is used to specifically retrieve experimental structures or CSMs. New CSM-specific Structure Attributes include Source Database, Global Quality Score—pLDDT and Computed Structure Model ID(s). Source Database enables searching for CSMs sourced from AlphaFold DB or ModelArchive. Global Quality Score—pLDDT allows identification of CSMs based on their global pLDDT score value. In addition, CSMs can be retrieved using Computed Structure Model ID(s) issued by the source database (e.g. AF-P00091-F1, ma-bak-cepc-0001), Entry ID(s) provided by RCSB.org (e.g. AF_AFP00091F1, MA_MABAKCEPC0001), or Accession Code(s) from other reference sequence databases such as UniProt (43) (e.g. P00091)). The Advanced Search Query Builder enables combining different attributes and different types of searches using Boolean operators (AND/OR/NOT).",
+    "kind": "literature",
+    "section": "Advanced searching for PDB structures and CSMs",
+    "source_url": "https://europepmc.org/articles/PMC9825554",
+    "doi": "10.1093/nar/gkac1077",
+    "access": "full_text",
+    "campaign_id": "",
+    "artifact_ref": "",
+    "context": {
+      "family": "archive_validation",
+      "license": "CC-BY",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_format": "JATS XML",
+      "paragraph_sha256": "db909e503544190bcf5c98133a259fdbfde1c8a30b5953420352b292077e5f9c",
+      "authors": [],
+      "rights_declaration": "© The Author(s) 2022. Published by Oxford University Press on behalf of Nucleic Acids Research.This is an Open Access article distributed under the terms of the Creative Commons Attribution License (https://creativecommons.org/licenses/by/4.0/), which permits unrestricted reuse, distribution, and reproduction in any medium, provided the original work is properly cited.",
+      "paragraph_index": 56,
+      "paragraph_index_base": 0,
+      "selection": "manually reviewed fixed paragraph selector"
+    },
+    "entities": [
+      "PMC9825554"
+    ],
+    "supports": [],
+    "revision": 1
+  }
+]

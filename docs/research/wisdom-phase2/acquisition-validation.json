@@ -1,0 +1,38 @@
+{
+  "checked_at": "2026-12-04T19:47:33.025087+00:00",
+  "offline_freeze": {
+    "verified": true,
+    "passages": 36,
+    "questions": 36,
+    "dev": 12,
+    "test": 24
+  },
+  "fresh_rcsb_normalization": [
+    {
+      "accession": "1UBQ",
+      "status": "exact normalized match"
+    },
+    {
+      "accession": "1D3Z",
+      "status": "exact normalized match"
+    },
+    {
+      "accession": "1EMA",
+      "status": "exact normalized match"
+    },
+    {
+      "accession": "1GFL",
+      "status": "exact normalized match"
+    },
+    {
+      "accession": "2Y0G",
+      "status": "exact normalized match"
+    },
+    {
+      "accession": "2H5Q",
+      "status": "exact normalized match"
+    }
+  ],
+  "cached_jats_normalization": "All six selected paragraph records re-extracted exactly from mission acquisition XML; scratch XML left untracked and excluded from scoped commits after cleanup command was blocked",
+  "fresh_jats": "Not repeated during final verification; initial successful downloads and raw response hashes recorded in acquisition-attempts.json"
+}

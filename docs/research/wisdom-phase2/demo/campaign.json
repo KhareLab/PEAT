@@ -1,0 +1,935 @@
+{
+  "corpus_sha256": "1561fd7a3bdece07d20ce0e698653e55f50e8081ab715872da23f6b6b174afbb",
+  "query": "1UBQ experimental method",
+  "rankings": {
+    "lexical": [
+      {
+        "evidence_id": "ev-92e13127622f1549241e170921be8a7173c5cddbfc61a45ea7859d60a2874dc7",
+        "source_id": "PDB:1UBQ:method",
+        "kind": "annotation",
+        "section": "method",
+        "source_url": "https://data.rcsb.org/rest/v1/core/entry/1UBQ"
+      },
+      {
+        "evidence_id": "ev-93ba1d60ed7651e7dd2a711dd9546f076c0d6fc6c9e08f98f0a91bfe5b74eea9",
+        "source_id": "PDB:1UBQ:summary",
+        "kind": "annotation",
+        "section": "summary",
+        "source_url": "https://data.rcsb.org/rest/v1/core/entry/1UBQ"
+      },
+      {
+        "evidence_id": "ev-0ce48a33bb5e827a3f741f1d9011e3f5657ae5bb301f2958f3e1045602e5f745",
+        "source_id": "PDB:1UBQ:contents",
+        "kind": "annotation",
+        "section": "contents",
+        "source_url": "https://data.rcsb.org/rest/v1/core/entry/1UBQ"
+      }
+    ],
+    "lexical_graph": [
+      {
+        "evidence_id": "ev-92e13127622f1549241e170921be8a7173c5cddbfc61a45ea7859d60a2874dc7",
+        "source_id": "PDB:1UBQ:method",
+        "kind": "annotation",
+        "section": "method",
+        "source_url": "https://data.rcsb.org/rest/v1/core/entry/1UBQ"
+      },
+      {
+        "evidence_id": "ev-93ba1d60ed7651e7dd2a711dd9546f076c0d6fc6c9e08f98f0a91bfe5b74eea9",
+        "source_id": "PDB:1UBQ:summary",
+        "kind": "annotation",
+        "section": "summary",
+        "source_url": "https://data.rcsb.org/rest/v1/core/entry/1UBQ"
+      },
+      {
+        "evidence_id": "ev-0ce48a33bb5e827a3f741f1d9011e3f5657ae5bb301f2958f3e1045602e5f745",
+        "source_id": "PDB:1UBQ:contents",
+        "kind": "annotation",
+        "section": "contents",
+        "source_url": "https://data.rcsb.org/rest/v1/core/entry/1UBQ"
+      }
+    ]
+  },
+  "simulation": {
+    "without receipt": "inspect source",
+    "same passage after restart": "reuse receipt",
+    "different entry": "inspect source",
+    "changed passage digest": "inspect source",
+    "conflicting receipt": "refer to reviewer"
+  },
+  "job_history": [
+    "queued",
+    "claimed",
+    "succeeded"
+  ],
+  "answers": {
+    "archive passage": {
+      "status": "source_reported",
+      "claims": [
+        {
+          "field": "passage",
+          "value": "PDB 1UBQ experimental method: X-RAY DIFFRACTION. Reported resolution: 1.8 angstrom.",
+          "kind": "annotation",
+          "evidence_id": "ev-92e13127622f1549241e170921be8a7173c5cddbfc61a45ea7859d60a2874dc7",
+          "source_id": "PDB:1UBQ:method",
+          "source_url": "https://data.rcsb.org/rest/v1/core/entry/1UBQ",
+          "section": "method",
+          "content_hash": "774254c969ccf823f735eb95d3c0731464882579ead4e5800a707c63a83cb4eb",
+          "locator": {
+            "field": "text",
+            "start": 0,
+            "end": 83
+          },
+          "derived_from": []
+        }
+      ],
+      "review_edges": [],
+      "unanswered_records": 0
+    },
+    "article DOI": {
+      "status": "source_reported",
+      "claims": [
+        {
+          "field": "doi",
+          "value": "10.1107/S0907444909042073",
+          "kind": "literature",
+          "evidence_id": "ev-6afe244c7b45972ff2b2647466ea034fa0cc8401c2526c45974999de2161395e",
+          "source_id": "PMC2803126:body:11",
+          "source_url": "https://europepmc.org/articles/PMC2803126",
+          "section": "All-atom contact analysis",
+          "content_hash": "03a900812313a04268cd8d4d681c6419ca386e929d4a36a873e161798437588b",
+          "locator": {
+            "field": "doi"
+          },
+          "derived_from": []
+        }
+      ],
+      "review_edges": [],
+      "unanswered_records": 0
+    },
+    "absent archive DOI": {
+      "status": "insufficient_evidence",
+      "claims": [],
+      "review_edges": [],
+      "unanswered_records": 1
+    },
+    "disputed receipt": {
+      "status": "review_required",
+      "claims": [
+        {
+          "field": "passage",
+          "value": "Simulated Campaign A archive audit receipt. Verdict: checked.",
+          "kind": "synthetic",
+          "evidence_id": "ev-3f0dcd807e83ddcd40fa19bd7bbf36e3276a17a08c945f7c6513d4b46754780a",
+          "source_id": "sim:archive-review:checked",
+          "source_url": "",
+          "section": "",
+          "content_hash": "1e22ece6df54b504ba88aed67de7e43ecc44668d557d6c4230d1d7ed5bf7722a",
+          "locator": {
+            "field": "text",
+            "start": 0,
+            "end": 61
+          },
+          "derived_from": [
+            "ev-92e13127622f1549241e170921be8a7173c5cddbfc61a45ea7859d60a2874dc7"
+          ]
+        }
+      ],
+      "review_edges": [
+        {
+          "owner": "archive-demo",
+          "source_id": "ev-172671b65e7470c0d5c6c0f2b3f53732f0268a66d0f4db7d4ae7b6006003cdba",
+          "target_id": "ev-3f0dcd807e83ddcd40fa19bd7bbf36e3276a17a08c945f7c6513d4b46754780a",
+          "kind": "CONTRADICTS",
+          "evidence_id": "ev-172671b65e7470c0d5c6c0f2b3f53732f0268a66d0f4db7d4ae7b6006003cdba"
+        }
+      ],
+      "unanswered_records": 0
+    },
+    "superseded interpretation": {
+      "status": "review_required",
+      "claims": [
+        {
+          "field": "passage",
+          "value": "A matching archived passage and an unchallenged receipt may suffice to reuse a metadata check.",
+          "kind": "interpretation",
+          "evidence_id": "ev-e36ed3f78bbe9101cae0e08b9795ec11467b5aee72978f3842f0c694ca26a2d1",
+          "source_id": "sim:B:reuse-rule",
+          "source_url": "",
+          "section": "",
+          "content_hash": "c50edec9b40be1470561ed64c1881ce63e09081a3f0d19fbfb6e1bdba5eb05fe",
+          "locator": {
+            "field": "text",
+            "start": 0,
+            "end": 94
+          },
+          "derived_from": [
+            "ev-92e13127622f1549241e170921be8a7173c5cddbfc61a45ea7859d60a2874dc7",
+            "ev-3f0dcd807e83ddcd40fa19bd7bbf36e3276a17a08c945f7c6513d4b46754780a"
+          ]
+        }
+      ],
+      "review_edges": [
+        {
+          "owner": "archive-demo",
+          "source_id": "ev-172671b65e7470c0d5c6c0f2b3f53732f0268a66d0f4db7d4ae7b6006003cdba",
+          "target_id": "ev-3f0dcd807e83ddcd40fa19bd7bbf36e3276a17a08c945f7c6513d4b46754780a",
+          "kind": "CONTRADICTS",
+          "evidence_id": "ev-172671b65e7470c0d5c6c0f2b3f53732f0268a66d0f4db7d4ae7b6006003cdba"
+        },
+        {
+          "owner": "archive-demo",
+          "source_id": "ev-e410c885dea248e989a12721d88f5ff8d2e1a6fddd0b795dfb17bc53fc385d03",
+          "target_id": "ev-e36ed3f78bbe9101cae0e08b9795ec11467b5aee72978f3842f0c694ca26a2d1",
+          "kind": "SUPERSEDES",
+          "evidence_id": "ev-172671b65e7470c0d5c6c0f2b3f53732f0268a66d0f4db7d4ae7b6006003cdba"
+        }
+      ],
+      "unanswered_records": 0
+    }
+  },
+  "revision_edges": [
+    {
+      "owner": "archive-demo",
+      "source_id": "ev-e410c885dea248e989a12721d88f5ff8d2e1a6fddd0b795dfb17bc53fc385d03",
+      "target_id": "ev-172671b65e7470c0d5c6c0f2b3f53732f0268a66d0f4db7d4ae7b6006003cdba",
+      "kind": "DERIVED_FROM",
+      "evidence_id": "ev-172671b65e7470c0d5c6c0f2b3f53732f0268a66d0f4db7d4ae7b6006003cdba"
+    },
+    {
+      "owner": "archive-demo",
+      "source_id": "ev-e410c885dea248e989a12721d88f5ff8d2e1a6fddd0b795dfb17bc53fc385d03",
+      "target_id": "ev-e36ed3f78bbe9101cae0e08b9795ec11467b5aee72978f3842f0c694ca26a2d1",
+      "kind": "DERIVED_FROM",
+      "evidence_id": "ev-e36ed3f78bbe9101cae0e08b9795ec11467b5aee72978f3842f0c694ca26a2d1"
+    },
+    {
+      "owner": "archive-demo",
+      "source_id": "ev-e410c885dea248e989a12721d88f5ff8d2e1a6fddd0b795dfb17bc53fc385d03",
+      "target_id": "ev-e36ed3f78bbe9101cae0e08b9795ec11467b5aee72978f3842f0c694ca26a2d1",
+      "kind": "SUPERSEDES",
+      "evidence_id": "ev-172671b65e7470c0d5c6c0f2b3f53732f0268a66d0f4db7d4ae7b6006003cdba"
+    }
+  ],
+  "second_owner_status": 404,
+  "service_status": {
+    "schema_version": 2,
+    "owner": "archive-demo",
+    "evidence": 40,
+    "relationships": 32,
+    "events": 66
+  },
+  "catalogue": [
+    {
+      "evidence_id": "ev-93ba1d60ed7651e7dd2a711dd9546f076c0d6fc6c9e08f98f0a91bfe5b74eea9",
+      "source_id": "PDB:1UBQ:summary",
+      "kind": "annotation",
+      "section": "summary",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/1UBQ",
+      "title": "STRUCTURE OF UBIQUITIN REFINED AT 1.8 ANGSTROMS RESOLUTION",
+      "revision": 1,
+      "entities": [
+        "1UBQ",
+        "PDB:1UBQ"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "d5d2342abccb582f6c87b930e1bae1eda582afa1fe2f305f4ed3aba6e269018a",
+      "campaign": "",
+      "excerpt": "PDB entry 1UBQ: STRUCTURE OF UBIQUITIN REFINED AT 1.8 ANGSTROMS RESOLUTION. Archive structure determination methodology: experimental."
+    },
+    {
+      "evidence_id": "ev-92e13127622f1549241e170921be8a7173c5cddbfc61a45ea7859d60a2874dc7",
+      "source_id": "PDB:1UBQ:method",
+      "kind": "annotation",
+      "section": "method",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/1UBQ",
+      "title": "STRUCTURE OF UBIQUITIN REFINED AT 1.8 ANGSTROMS RESOLUTION",
+      "revision": 1,
+      "entities": [
+        "1UBQ",
+        "PDB:1UBQ"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "774254c969ccf823f735eb95d3c0731464882579ead4e5800a707c63a83cb4eb",
+      "campaign": "",
+      "excerpt": "PDB 1UBQ experimental method: X-RAY DIFFRACTION. Reported resolution: 1.8 angstrom."
+    },
+    {
+      "evidence_id": "ev-0ce48a33bb5e827a3f741f1d9011e3f5657ae5bb301f2958f3e1045602e5f745",
+      "source_id": "PDB:1UBQ:contents",
+      "kind": "annotation",
+      "section": "contents",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/1UBQ",
+      "title": "STRUCTURE OF UBIQUITIN REFINED AT 1.8 ANGSTROMS RESOLUTION",
+      "revision": 1,
+      "entities": [
+        "1UBQ",
+        "PDB:1UBQ"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "35485d6ee770bc83d42111d5b276ec75d92f7ebc7c84f276dd9b8c60c51314e3",
+      "campaign": "",
+      "excerpt": "PDB 1UBQ deposited model count: 1. Polymer entity count: 1. Deposited polymer entity instance count: 1."
+    },
+    {
+      "evidence_id": "ev-bb9399456867eaced5865adc235bdf75d128205adf1506d72627e9b91ae9d3d9",
+      "source_id": "PDB:1UBQ:history",
+      "kind": "annotation",
+      "section": "history",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/1UBQ",
+      "title": "STRUCTURE OF UBIQUITIN REFINED AT 1.8 ANGSTROMS RESOLUTION",
+      "revision": 1,
+      "entities": [
+        "1UBQ",
+        "PDB:1UBQ"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "47097f6560d61a67990f3931c9570bd46c534845156b79e28543618668adcbe8",
+      "campaign": "",
+      "excerpt": "PDB 1UBQ initial release: 1987-04-16. Latest archive revision: 2024-02-14. Entry version: 1.3."
+    },
+    {
+      "evidence_id": "ev-a5b43c35cc8deea20d901f1ae26daf4cccf4dd0a36f98366419ecc60587c6290",
+      "source_id": "PDB:1UBQ:citation",
+      "kind": "annotation",
+      "section": "citation",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/1UBQ",
+      "title": "STRUCTURE OF UBIQUITIN REFINED AT 1.8 ANGSTROMS RESOLUTION",
+      "revision": 1,
+      "entities": [
+        "1UBQ",
+        "PDB:1UBQ"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "2aece73eb0fa3fcf0271f0eb296ab4a6f6570d2ae4dd1a1086b26fc739981a98",
+      "campaign": "",
+      "excerpt": "PDB 1UBQ primary citation PubMed identifier: 3041007; publication DOI: 10.1016/0022-2836(87)90679-6; publication year: 1987."
+    },
+    {
+      "evidence_id": "ev-54001ee73b3932f3e31084c9d7931d35d2ac2b986b14769a2899f068e1157704",
+      "source_id": "PDB:1D3Z:summary",
+      "kind": "annotation",
+      "section": "summary",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/1D3Z",
+      "title": "UBIQUITIN NMR STRUCTURE",
+      "revision": 1,
+      "entities": [
+        "1D3Z",
+        "PDB:1D3Z"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "ba200fa33b8dbc46af6329f51df790bf8f3443c7823f42b86821759a05804a8e",
+      "campaign": "",
+      "excerpt": "PDB entry 1D3Z: UBIQUITIN NMR STRUCTURE. Archive structure determination methodology: experimental."
+    },
+    {
+      "evidence_id": "ev-711ff808ffa24f8f119e12c8cbc571946652ed47709b571416a39fde3fead357",
+      "source_id": "PDB:1D3Z:method",
+      "kind": "annotation",
+      "section": "method",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/1D3Z",
+      "title": "UBIQUITIN NMR STRUCTURE",
+      "revision": 1,
+      "entities": [
+        "1D3Z",
+        "PDB:1D3Z"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "5f9a259263e0791381d5580c84cee96dd4aeb76135e05226e7464c9f8433a04e",
+      "campaign": "",
+      "excerpt": "PDB 1D3Z experimental method: SOLUTION NMR. Reported resolution: not reported in resolution_combined."
+    },
+    {
+      "evidence_id": "ev-7c650036cef3efea7b268bedf608b374f5ea2b3e81822b2b954ff594fee33d0f",
+      "source_id": "PDB:1D3Z:contents",
+      "kind": "annotation",
+      "section": "contents",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/1D3Z",
+      "title": "UBIQUITIN NMR STRUCTURE",
+      "revision": 1,
+      "entities": [
+        "1D3Z",
+        "PDB:1D3Z"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "84f4379c7900a25646cbbca9afb646eca0d5a0fb087801f1c43b07db051c3b33",
+      "campaign": "",
+      "excerpt": "PDB 1D3Z deposited model count: 10. Polymer entity count: 1. Deposited polymer entity instance count: 1."
+    },
+    {
+      "evidence_id": "ev-23b99e259ef062e1ee35563cf56f199851f04233e9bad6111f155996f4b59e7e",
+      "source_id": "PDB:1D3Z:history",
+      "kind": "annotation",
+      "section": "history",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/1D3Z",
+      "title": "UBIQUITIN NMR STRUCTURE",
+      "revision": 1,
+      "entities": [
+        "1D3Z",
+        "PDB:1D3Z"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "a04f9e7fe0dc2562aa0bc535ed5b62b6cf1b112646f8e77ee62de195c46b61a9",
+      "campaign": "",
+      "excerpt": "PDB 1D3Z initial release: 1999-10-14. Latest archive revision: 2024-05-22. Entry version: 1.4."
+    },
+    {
+      "evidence_id": "ev-f15419f200cf57decb35192566cbefb946d769040a8f62e45236e5ab0cb632a0",
+      "source_id": "PDB:1D3Z:citation",
+      "kind": "annotation",
+      "section": "citation",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/1D3Z",
+      "title": "UBIQUITIN NMR STRUCTURE",
+      "revision": 1,
+      "entities": [
+        "1D3Z",
+        "PDB:1D3Z"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "2dcb6aa812e9bb976c8ab8d0030ec12cebb8774dfabc8f33c093f675344599a7",
+      "campaign": "",
+      "excerpt": "PDB 1D3Z primary citation PubMed identifier: -1; publication DOI: 10.1021/ja9812610; publication year: 1998."
+    },
+    {
+      "evidence_id": "ev-a9341b4cb1b20224e98f48c098f92b9423567283065148cbb976fd7d78b2597c",
+      "source_id": "PDB:1EMA:summary",
+      "kind": "annotation",
+      "section": "summary",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/1EMA",
+      "title": "GREEN FLUORESCENT PROTEIN FROM AEQUOREA VICTORIA",
+      "revision": 1,
+      "entities": [
+        "1EMA",
+        "PDB:1EMA"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "596aeda034572b292a08290d27083aad03ec509f386b6772fbe30cce1741d01c",
+      "campaign": "",
+      "excerpt": "PDB entry 1EMA: GREEN FLUORESCENT PROTEIN FROM AEQUOREA VICTORIA. Archive structure determination methodology: experimental."
+    },
+    {
+      "evidence_id": "ev-001b60da0fc05478861da065804df75089958327211a11cee33882d0c2487519",
+      "source_id": "PDB:1EMA:method",
+      "kind": "annotation",
+      "section": "method",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/1EMA",
+      "title": "GREEN FLUORESCENT PROTEIN FROM AEQUOREA VICTORIA",
+      "revision": 1,
+      "entities": [
+        "1EMA",
+        "PDB:1EMA"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "739790222e963c4793c9f63488ac9c374aaf8cbd5a620425587990e0f5d9ad1e",
+      "campaign": "",
+      "excerpt": "PDB 1EMA experimental method: X-RAY DIFFRACTION. Reported resolution: 1.9 angstrom."
+    },
+    {
+      "evidence_id": "ev-860d8e58769f6204b67c5137e63641b5efcb2703d537e869f9ef20d6a94e7d1a",
+      "source_id": "PDB:1EMA:contents",
+      "kind": "annotation",
+      "section": "contents",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/1EMA",
+      "title": "GREEN FLUORESCENT PROTEIN FROM AEQUOREA VICTORIA",
+      "revision": 1,
+      "entities": [
+        "1EMA",
+        "PDB:1EMA"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "561625661ffb75414b640d500f96e67ce3c1f6e2558a87bb399a83f097cbe6ae",
+      "campaign": "",
+      "excerpt": "PDB 1EMA deposited model count: 1. Polymer entity count: 1. Deposited polymer entity instance count: 1."
+    },
+    {
+      "evidence_id": "ev-0c5f20744888d5935087410f62a3d6699001c7542f98c90dd1dddffc513451c1",
+      "source_id": "PDB:1EMA:history",
+      "kind": "annotation",
+      "section": "history",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/1EMA",
+      "title": "GREEN FLUORESCENT PROTEIN FROM AEQUOREA VICTORIA",
+      "revision": 1,
+      "entities": [
+        "1EMA",
+        "PDB:1EMA"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "205266ce7b21897fd02fa6a1bb398f93c58f3cc06b54b451af90c1f7e530a834",
+      "campaign": "",
+      "excerpt": "PDB 1EMA initial release: 1996-11-08. Latest archive revision: 2026-03-18. Entry version: 2.0."
+    },
+    {
+      "evidence_id": "ev-e2fdb97eae8c967865964a2b5b9315f04c8530613db0947a95fee8cfc170fd70",
+      "source_id": "PDB:1EMA:citation",
+      "kind": "annotation",
+      "section": "citation",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/1EMA",
+      "title": "GREEN FLUORESCENT PROTEIN FROM AEQUOREA VICTORIA",
+      "revision": 1,
+      "entities": [
+        "1EMA",
+        "PDB:1EMA"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "f6793c2e4220693159a201a21ce4f8767a79d0f8a4cef36941c19d9440bb1b71",
+      "campaign": "",
+      "excerpt": "PDB 1EMA primary citation PubMed identifier: 8703075; publication DOI: not reported; publication year: 1996."
+    },
+    {
+      "evidence_id": "ev-cb049bf4eabefb9c517fffd66fcbf3e5d41dcd8e545d637cc5e19393b570bead",
+      "source_id": "PDB:1GFL:summary",
+      "kind": "annotation",
+      "section": "summary",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/1GFL",
+      "title": "STRUCTURE OF GREEN FLUORESCENT PROTEIN",
+      "revision": 1,
+      "entities": [
+        "1GFL",
+        "PDB:1GFL"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "e849556ff92191b020c3dcef292b79fdf1c8adc76f01cfa677b18673e3e887b8",
+      "campaign": "",
+      "excerpt": "PDB entry 1GFL: STRUCTURE OF GREEN FLUORESCENT PROTEIN. Archive structure determination methodology: experimental."
+    },
+    {
+      "evidence_id": "ev-fa7dca6e034de3a38455ba61b72e0301542a2c4dc0c82c43e8ada1224f59f360",
+      "source_id": "PDB:1GFL:method",
+      "kind": "annotation",
+      "section": "method",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/1GFL",
+      "title": "STRUCTURE OF GREEN FLUORESCENT PROTEIN",
+      "revision": 1,
+      "entities": [
+        "1GFL",
+        "PDB:1GFL"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "9941fdd5e1a778a0c6d6ad982042c8ca1df82e1831aa6b88ea3d6b9a9aeb41e4",
+      "campaign": "",
+      "excerpt": "PDB 1GFL experimental method: X-RAY DIFFRACTION. Reported resolution: 1.9 angstrom."
+    },
+    {
+      "evidence_id": "ev-fcaa36cad09b5a9cf12885f909a603b9de9781f8f46fb710cd136282a99e3955",
+      "source_id": "PDB:1GFL:contents",
+      "kind": "annotation",
+      "section": "contents",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/1GFL",
+      "title": "STRUCTURE OF GREEN FLUORESCENT PROTEIN",
+      "revision": 1,
+      "entities": [
+        "1GFL",
+        "PDB:1GFL"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "4859997339fbb7cd9f8753005c577389c811aed36f6c6d07a2cbf84499cc5778",
+      "campaign": "",
+      "excerpt": "PDB 1GFL deposited model count: 1. Polymer entity count: 1. Deposited polymer entity instance count: 2."
+    },
+    {
+      "evidence_id": "ev-3c56cef41b034227fb3944e215b563c41778252017d8bb1422b68a72ff435b67",
+      "source_id": "PDB:1GFL:history",
+      "kind": "annotation",
+      "section": "history",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/1GFL",
+      "title": "STRUCTURE OF GREEN FLUORESCENT PROTEIN",
+      "revision": 1,
+      "entities": [
+        "1GFL",
+        "PDB:1GFL"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "9adcc4d979f0073cf406d6e2d86beeb831dc094e9e57be52d94418369f3387f9",
+      "campaign": "",
+      "excerpt": "PDB 1GFL initial release: 1997-01-11. Latest archive revision: 2024-10-23. Entry version: 1.4."
+    },
+    {
+      "evidence_id": "ev-bee29a7d2b10e635c4c0270ddec60481105a743428f6d599e49eca5eb18e4042",
+      "source_id": "PDB:1GFL:citation",
+      "kind": "annotation",
+      "section": "citation",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/1GFL",
+      "title": "STRUCTURE OF GREEN FLUORESCENT PROTEIN",
+      "revision": 1,
+      "entities": [
+        "1GFL",
+        "PDB:1GFL"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "37974022c5590429d073790933e5e613e182059895d020a2d187969663a496d3",
+      "campaign": "",
+      "excerpt": "PDB 1GFL primary citation PubMed identifier: 9631087; publication DOI: 10.1038/nbt1096-1246; publication year: 1996."
+    },
+    {
+      "evidence_id": "ev-bedc8281dbd0a7ee557f69f8a42d67c4649f387b5daf30d1195ec59982f81bd4",
+      "source_id": "PDB:2Y0G:summary",
+      "kind": "annotation",
+      "section": "summary",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/2Y0G",
+      "title": "X-ray structure of Enhanced Green Fluorescent Protein (EGFP)",
+      "revision": 1,
+      "entities": [
+        "2Y0G",
+        "PDB:2Y0G"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "ec163376189c1a37d71d6230b434c019bd8a4624d5a55edf635da85b17ca1c6e",
+      "campaign": "",
+      "excerpt": "PDB entry 2Y0G: X-ray structure of Enhanced Green Fluorescent Protein (EGFP). Archive structure determination methodology: experimental."
+    },
+    {
+      "evidence_id": "ev-1244fcea1b0257a25c6d4ef372a6f9f07c1b9a7883abab913b933d05f8dadb46",
+      "source_id": "PDB:2Y0G:method",
+      "kind": "annotation",
+      "section": "method",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/2Y0G",
+      "title": "X-ray structure of Enhanced Green Fluorescent Protein (EGFP)",
+      "revision": 1,
+      "entities": [
+        "2Y0G",
+        "PDB:2Y0G"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "8513372f7d91dca70106a44990cff602f63d32142e0f82260de48f63d5ad500d",
+      "campaign": "",
+      "excerpt": "PDB 2Y0G experimental method: X-RAY DIFFRACTION. Reported resolution: 1.5 angstrom."
+    },
+    {
+      "evidence_id": "ev-5ecb7e9dcb3d8104dbd281af71c7a458122a5765f4408c3bbef6ce4ac1a87d42",
+      "source_id": "PDB:2Y0G:contents",
+      "kind": "annotation",
+      "section": "contents",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/2Y0G",
+      "title": "X-ray structure of Enhanced Green Fluorescent Protein (EGFP)",
+      "revision": 1,
+      "entities": [
+        "2Y0G",
+        "PDB:2Y0G"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "527def70476f6dc388a6df10f18237c14d3ef2d54e4a11f91cdd0d3890c2590b",
+      "campaign": "",
+      "excerpt": "PDB 2Y0G deposited model count: 1. Polymer entity count: 1. Deposited polymer entity instance count: 1."
+    },
+    {
+      "evidence_id": "ev-fd160961a26a20154f083b6b331552ded50ec72e871da9ae67669838bdc94b93",
+      "source_id": "PDB:2Y0G:history",
+      "kind": "annotation",
+      "section": "history",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/2Y0G",
+      "title": "X-ray structure of Enhanced Green Fluorescent Protein (EGFP)",
+      "revision": 1,
+      "entities": [
+        "2Y0G",
+        "PDB:2Y0G"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "3f4d3024c6ca331a0fecaf6aed910b26ed58a3f36353e8163a220a5d0bb9d36d",
+      "campaign": "",
+      "excerpt": "PDB 2Y0G initial release: 2011-04-27. Latest archive revision: 2024-11-06. Entry version: 1.5."
+    },
+    {
+      "evidence_id": "ev-6ab786f4865a5ee156b6cd4a568b6408dafb32f839d58a26e7916eec236620d7",
+      "source_id": "PDB:2Y0G:citation",
+      "kind": "annotation",
+      "section": "citation",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/2Y0G",
+      "title": "X-ray structure of Enhanced Green Fluorescent Protein (EGFP)",
+      "revision": 1,
+      "entities": [
+        "2Y0G",
+        "PDB:2Y0G"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "176d82dab7160528ede4b85589039e276c0e0f880ad952ee4a42cf9c25ff09bd",
+      "campaign": "",
+      "excerpt": "PDB 2Y0G primary citation PubMed identifier: 21335090; publication DOI: 10.1016/J.JSB.2011.02.004; publication year: 2011."
+    },
+    {
+      "evidence_id": "ev-459e3ce4c54ba5f43a07b382054c15559f29ee8a0c361fbb3be2a613a13839e6",
+      "source_id": "PDB:2H5Q:summary",
+      "kind": "annotation",
+      "section": "summary",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/2H5Q",
+      "title": "Crystal structure of mCherry",
+      "revision": 1,
+      "entities": [
+        "2H5Q",
+        "PDB:2H5Q"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "7504d5d3f19f083d9c122d2991914103a4154467efd756dfd43d9329dd1c6064",
+      "campaign": "",
+      "excerpt": "PDB entry 2H5Q: Crystal structure of mCherry. Archive structure determination methodology: experimental."
+    },
+    {
+      "evidence_id": "ev-cfc75e53b878555add14d886683ed47b48ed7fae736dc7ce3e50d5d40b4435b1",
+      "source_id": "PDB:2H5Q:method",
+      "kind": "annotation",
+      "section": "method",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/2H5Q",
+      "title": "Crystal structure of mCherry",
+      "revision": 1,
+      "entities": [
+        "2H5Q",
+        "PDB:2H5Q"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "8657f1bc66a70761f5bb2fdc3a4286f7943be7c7ddf66f73c90a9fa2d8d41843",
+      "campaign": "",
+      "excerpt": "PDB 2H5Q experimental method: X-RAY DIFFRACTION. Reported resolution: 1.36 angstrom."
+    },
+    {
+      "evidence_id": "ev-541d60ce1ff61f7dfac2907d944396cd3497d9b660a245b2343ea1ae1ea2c88e",
+      "source_id": "PDB:2H5Q:contents",
+      "kind": "annotation",
+      "section": "contents",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/2H5Q",
+      "title": "Crystal structure of mCherry",
+      "revision": 1,
+      "entities": [
+        "2H5Q",
+        "PDB:2H5Q"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "02e27147bd28ebae223ca6048a977d1103fe3316ef924477a88e7a6f25fce4a4",
+      "campaign": "",
+      "excerpt": "PDB 2H5Q deposited model count: 1. Polymer entity count: 1. Deposited polymer entity instance count: 1."
+    },
+    {
+      "evidence_id": "ev-09df54c12bfa09883822dbf712070b09c452f85459c3b16725a6ed3399a72ab7",
+      "source_id": "PDB:2H5Q:history",
+      "kind": "annotation",
+      "section": "history",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/2H5Q",
+      "title": "Crystal structure of mCherry",
+      "revision": 1,
+      "entities": [
+        "2H5Q",
+        "PDB:2H5Q"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "68f2b1295e3cc6ddfa21e616bac688617dd67b4689f8baebb905a79a0c79fc0d",
+      "campaign": "",
+      "excerpt": "PDB 2H5Q initial release: 2006-08-22. Latest archive revision: 2026-03-18. Entry version: 2.0."
+    },
+    {
+      "evidence_id": "ev-4ff44725e9b8c1f513c889ff80c2179c84fd1fa9fe90770a71ac44ee6f3865bf",
+      "source_id": "PDB:2H5Q:citation",
+      "kind": "annotation",
+      "section": "citation",
+      "source_url": "https://data.rcsb.org/rest/v1/core/entry/2H5Q",
+      "title": "Crystal structure of mCherry",
+      "revision": 1,
+      "entities": [
+        "2H5Q",
+        "PDB:2H5Q"
+      ],
+      "supports": [],
+      "doi": "",
+      "digest": "5d37d2fd5c99a908c68fff3d37ac394c06bc7f99bfd7fd2bed4243cd43920d05",
+      "campaign": "",
+      "excerpt": "PDB 2H5Q primary citation PubMed identifier: 16893165; publication DOI: 10.1021/bi060773l; publication year: 2006."
+    },
+    {
+      "evidence_id": "ev-6afe244c7b45972ff2b2647466ea034fa0cc8401c2526c45974999de2161395e",
+      "source_id": "PMC2803126:body:11",
+      "kind": "literature",
+      "section": "All-atom contact analysis",
+      "source_url": "https://europepmc.org/articles/PMC2803126",
+      "title": "MolProbity: all-atom structure validation for macromolecular crystallography",
+      "revision": 1,
+      "entities": [
+        "PMC2803126"
+      ],
+      "supports": [],
+      "doi": "10.1107/S0907444909042073",
+      "digest": "03a900812313a04268cd8d4d681c6419ca386e929d4a36a873e161798437588b",
+      "campaign": "",
+      "excerpt": ""
+    },
+    {
+      "evidence_id": "ev-3ba04ba732931940a0179753c53a0db028635d3bed5b7f720c8d7acc86abeb5c",
+      "source_id": "PMC2803126:body:23",
+      "kind": "literature",
+      "section": "The overall MolProbity score",
+      "source_url": "https://europepmc.org/articles/PMC2803126",
+      "title": "MolProbity: all-atom structure validation for macromolecular crystallography",
+      "revision": 1,
+      "entities": [
+        "PMC2803126"
+      ],
+      "supports": [],
+      "doi": "10.1107/S0907444909042073",
+      "digest": "f79a94b51f680f1b1581ef18028b9ab7386e3f21b1977c093364ae879fa08c34",
+      "campaign": "",
+      "excerpt": ""
+    },
+    {
+      "evidence_id": "ev-c5b3aaed4bcb25b4b186dfa157f75ba214ee449c1e7565ad954eff30ea8c9936",
+      "source_id": "PMC2803126:body:36",
+      "kind": "literature",
+      "section": "Global versus local, absolute versus comparative",
+      "source_url": "https://europepmc.org/articles/PMC2803126",
+      "title": "MolProbity: all-atom structure validation for macromolecular crystallography",
+      "revision": 1,
+      "entities": [
+        "PMC2803126"
+      ],
+      "supports": [],
+      "doi": "10.1107/S0907444909042073",
+      "digest": "b029c70803fcf1e693e505b4b1eae6f4e4065942f906935dd7333e6dd71001b5",
+      "campaign": "",
+      "excerpt": ""
+    },
+    {
+      "evidence_id": "ev-d5136e93e47e3f59962cadf92a5907c6668f1a78d547d9ebc6d2f200dfc1ba5e",
+      "source_id": "PMC9825554:body:25",
+      "kind": "literature",
+      "section": "Data integration: combining external information with both PDB structures and CSMs",
+      "source_url": "https://europepmc.org/articles/PMC9825554",
+      "title": "RCSB Protein Data Bank (RCSB.org): delivery of experimentally-determined PDB structures alongside one million computed structure models of proteins from artificial intelligence/machine learning",
+      "revision": 1,
+      "entities": [
+        "PMC9825554"
+      ],
+      "supports": [],
+      "doi": "10.1093/nar/gkac1077",
+      "digest": "a0e1ceeeca16196ec69c565a07303122a5340f48aa0ed2c83d93c880eedf2355",
+      "campaign": "",
+      "excerpt": ""
+    },
+    {
+      "evidence_id": "ev-2aa7518bac313ebcedf2301e174f1a6fdaf94e7712f1465b176fa0d5c8e25d92",
+      "source_id": "PMC9825554:body:36",
+      "kind": "literature",
+      "section": "Structure summary page for analyzing, visualizing, and exploring a PDB structure",
+      "source_url": "https://europepmc.org/articles/PMC9825554",
+      "title": "RCSB Protein Data Bank (RCSB.org): delivery of experimentally-determined PDB structures alongside one million computed structure models of proteins from artificial intelligence/machine learning",
+      "revision": 1,
+      "entities": [
+        "PMC9825554"
+      ],
+      "supports": [],
+      "doi": "10.1093/nar/gkac1077",
+      "digest": "8a3f1528a8a6edecb59146632a8a93f950f2e808a2d8ea21c9053424c28bcc5a",
+      "campaign": "",
+      "excerpt": ""
+    },
+    {
+      "evidence_id": "ev-52fcc8a13dd4bb304c6b19504ea99dbb533679703ab74ddb256d8b9ff950d9b3",
+      "source_id": "PMC9825554:body:56",
+      "kind": "literature",
+      "section": "Advanced searching for PDB structures and CSMs",
+      "source_url": "https://europepmc.org/articles/PMC9825554",
+      "title": "RCSB Protein Data Bank (RCSB.org): delivery of experimentally-determined PDB structures alongside one million computed structure models of proteins from artificial intelligence/machine learning",
+      "revision": 1,
+      "entities": [
+        "PMC9825554"
+      ],
+      "supports": [],
+      "doi": "10.1093/nar/gkac1077",
+      "digest": "db909e503544190bcf5c98133a259fdbfde1c8a30b5953420352b292077e5f9c",
+      "campaign": "",
+      "excerpt": ""
+    },
+    {
+      "evidence_id": "ev-3f0dcd807e83ddcd40fa19bd7bbf36e3276a17a08c945f7c6513d4b46754780a",
+      "source_id": "sim:archive-review:checked",
+      "kind": "synthetic",
+      "section": "",
+      "source_url": "",
+      "title": "Simulated archive audit checked",
+      "revision": 1,
+      "entities": [],
+      "supports": [
+        "ev-92e13127622f1549241e170921be8a7173c5cddbfc61a45ea7859d60a2874dc7"
+      ],
+      "doi": "",
+      "digest": "1e22ece6df54b504ba88aed67de7e43ecc44668d557d6c4230d1d7ed5bf7722a",
+      "campaign": "A",
+      "excerpt": "Simulated Campaign A archive audit receipt. Verdict: checked."
+    },
+    {
+      "evidence_id": "ev-e36ed3f78bbe9101cae0e08b9795ec11467b5aee72978f3842f0c694ca26a2d1",
+      "source_id": "sim:B:reuse-rule",
+      "kind": "interpretation",
+      "section": "",
+      "source_url": "",
+      "title": "Candidate receipt reuse rule",
+      "revision": 1,
+      "entities": [],
+      "supports": [
+        "ev-92e13127622f1549241e170921be8a7173c5cddbfc61a45ea7859d60a2874dc7",
+        "ev-3f0dcd807e83ddcd40fa19bd7bbf36e3276a17a08c945f7c6513d4b46754780a"
+      ],
+      "doi": "",
+      "digest": "c50edec9b40be1470561ed64c1881ce63e09081a3f0d19fbfb6e1bdba5eb05fe",
+      "campaign": "B",
+      "excerpt": "A matching archived passage and an unchallenged receipt may suffice to reuse a metadata check."
+    },
+    {
+      "evidence_id": "ev-172671b65e7470c0d5c6c0f2b3f53732f0268a66d0f4db7d4ae7b6006003cdba",
+      "source_id": "sim:archive-review:flagged",
+      "kind": "synthetic",
+      "section": "",
+      "source_url": "",
+      "title": "Simulated archive audit flagged",
+      "revision": 1,
+      "entities": [],
+      "supports": [
+        "ev-92e13127622f1549241e170921be8a7173c5cddbfc61a45ea7859d60a2874dc7"
+      ],
+      "doi": "",
+      "digest": "d68d8ebf9509be8f74c6af9b9f8eece662546bd71f60cd58a5a5477c4f3705f0",
+      "campaign": "A",
+      "excerpt": "Simulated Campaign A archive audit receipt. Verdict: flagged."
+    },
+    {
+      "evidence_id": "ev-e410c885dea248e989a12721d88f5ff8d2e1a6fddd0b795dfb17bc53fc385d03",
+      "source_id": "sim:B:reuse-rule",
+      "kind": "interpretation",
+      "section": "",
+      "source_url": "",
+      "title": "Candidate receipt reuse rule",
+      "revision": 2,
+      "entities": [],
+      "supports": [
+        "ev-e36ed3f78bbe9101cae0e08b9795ec11467b5aee72978f3842f0c694ca26a2d1",
+        "ev-172671b65e7470c0d5c6c0f2b3f53732f0268a66d0f4db7d4ae7b6006003cdba"
+      ],
+      "doi": "",
+      "digest": "04ecd6989ac904147f3e36cd39c4c9973a9b2f3df0e14808e9852d5a113ac6b0",
+      "campaign": "B",
+      "excerpt": "Suspend reuse for this passage pending review of the flag."
+    }
+  ]
+}

@@ -1,0 +1,407 @@
+{
+  "status": "prepared; all decisions pending independent review",
+  "frozen_questions_sha256": "ba03836913946ac5c8c17cbd029ad2ba0c54b9d5f6d4e21aa64462069eaa3027",
+  "reviewer": null,
+  "reviewed_at": null,
+  "queries": [
+    {
+      "id": "Q01",
+      "query": "What experimental method and resolution are recorded for 1UBQ?",
+      "original_relevant": [
+        "PDB:1UBQ:method"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q02",
+      "query": "Which deposited entry is described as green fluorescent protein from Aequorea victoria?",
+      "original_relevant": [
+        "PDB:1EMA:summary"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q03",
+      "query": "How many deposited models are in 1D3Z?",
+      "original_relevant": [
+        "PDB:1D3Z:contents"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q04",
+      "query": "What is the crystallographic resolution for mCherry entry 2H5Q?",
+      "original_relevant": [
+        "PDB:2H5Q:method"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q05",
+      "query": "What does the MolProbity clashscore count, and what is its denominator?",
+      "original_relevant": [
+        "PMC2803126:body:11"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q06",
+      "query": "When a depositor corrects coordinates, does the PDB identifier change or only the version number?",
+      "original_relevant": [
+        "PMC9825554:body:36"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q07",
+      "query": "Which search attribute distinguishes experimental structures from computed models?",
+      "original_relevant": [
+        "PMC9825554:body:56"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q08",
+      "query": "When was 1GFL initially released and last revised in the captured archive?",
+      "original_relevant": [
+        "PDB:1GFL:history"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q09",
+      "query": "How many polymer entities and deposited models are listed for 2Y0G?",
+      "original_relevant": [
+        "PDB:2Y0G:contents"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q10",
+      "query": "Which DOI identifies the primary publication for 2H5Q?",
+      "original_relevant": [
+        "PDB:2H5Q:citation"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q11",
+      "query": "Which criteria are combined in the MolProbity score?",
+      "original_relevant": [
+        "PMC2803126:body:23"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q12",
+      "query": "How does RCSB integrate multiple trusted external annotations while preserving provenance?",
+      "original_relevant": [
+        "PMC9825554:body:25"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q13",
+      "query": "For pdb:1d3z, was a single crystal diffraction experiment or solution nuclear magnetic resonance used?",
+      "original_relevant": [
+        "PDB:1D3Z:method"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q14",
+      "query": "How does the method reported for the two ubiquitin entries 1UBQ and 1D3Z differ?",
+      "original_relevant": [
+        "PDB:1UBQ:method",
+        "PDB:1D3Z:method"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q15",
+      "query": "Compare the deposited model counts of 1D3Z and 1UBQ.",
+      "original_relevant": [
+        "PDB:1D3Z:contents",
+        "PDB:1UBQ:contents"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q16",
+      "query": "Does the 1D3Z archive record give a crystallographic resolution value?",
+      "original_relevant": [
+        "PDB:1D3Z:method"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q17",
+      "query": "Which entry title identifies enhanced green fluorescent protein?",
+      "original_relevant": [
+        "PDB:2Y0G:summary"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q18",
+      "query": "For 1ema, give the resolution in angstroms.",
+      "original_relevant": [
+        "PDB:1EMA:method"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q19",
+      "query": "Is the archive resolution of 2Y0G numerically lower than that of 1EMA?",
+      "original_relevant": [
+        "PDB:2Y0G:method",
+        "PDB:1EMA:method"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q20",
+      "query": "What archive revision and version were current for 1UBQ when this snapshot was captured?",
+      "original_relevant": [
+        "PDB:1UBQ:history"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q21",
+      "query": "What publication year and PMID accompany the 1UBQ primary citation?",
+      "original_relevant": [
+        "PDB:1UBQ:citation"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q22",
+      "query": "Which source describes the use of percentiles against structures with similar resolution?",
+      "original_relevant": [
+        "PMC2803126:body:36",
+        "PMC2803126:body:23",
+        "PMC2803126:body:11"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q23",
+      "query": "Why can a structure-quality score be a rough comparison tool without being a direct measurement of protein activity?",
+      "original_relevant": [
+        "PMC2803126:body:23"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q24",
+      "query": "Which archival field would separate an experimentally determined model from a computed structural prediction?",
+      "original_relevant": [
+        "PMC9825554:body:56"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q25",
+      "query": "Can a search combine archive attributes using conjunction, disjunction, and negation?",
+      "original_relevant": [
+        "PMC9825554:body:56"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q26",
+      "query": "Where would a researcher look up earlier entry versions rather than assume the accession is a version identifier?",
+      "original_relevant": [
+        "PMC9825554:body:36"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q27",
+      "query": "Does RCSB refresh external biological annotations only when a structure is first deposited?",
+      "original_relevant": [
+        "PMC9825554:body:25",
+        "PMC9825554:body:36"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q28",
+      "query": "Identify the ubiquitin NMR entry and retrieve its ensemble size.",
+      "original_relevant": [
+        "PDB:1D3Z:summary",
+        "PDB:1D3Z:method",
+        "PDB:1D3Z:contents"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q29",
+      "query": "For the enhanced green fluorescent protein deposit, connect its identity to its primary publication DOI.",
+      "original_relevant": [
+        "PDB:2Y0G:summary",
+        "PDB:2Y0G:citation"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q30",
+      "query": "For the mCherry structure, connect its title to the date it first became public.",
+      "original_relevant": [
+        "PDB:2H5Q:summary",
+        "PDB:2H5Q:history"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q31",
+      "query": "Do 1GFL and 1EMA have the same reported X-ray resolution?",
+      "original_relevant": [
+        "PDB:1GFL:method",
+        "PDB:1EMA:method"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q32",
+      "query": "Which original publication DOI is associated with the 1GFL archive entry?",
+      "original_relevant": [
+        "PDB:1GFL:citation"
+      ],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q33",
+      "query": "What wet-laboratory catalytic activity was measured for 1UBQ in this corpus?",
+      "original_relevant": [],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q34",
+      "query": "What is the pLDDT value of the experimental 1EMA entry in this snapshot?",
+      "original_relevant": [],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q35",
+      "query": "Which evidence establishes the best fluorescent protein for a new imaging experiment?",
+      "original_relevant": [],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    },
+    {
+      "id": "Q36",
+      "query": "What does the archive say about PDB entry 9ZZZ?",
+      "original_relevant": [],
+      "decision": "pending",
+      "adjudicated_relevant": null,
+      "rationale": null,
+      "source_checked": false
+    }
+  ]
+}

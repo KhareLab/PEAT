@@ -1,0 +1,58 @@
+{
+  "scope": "Diagnostic requests before frozen acquisition; outcomes grouped by attempted source/endpoint form, not a timing benchmark. XML timeouts are recorded honestly; no abstract fallback.",
+  "requests": [
+    {
+      "source": "PMC2803126",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2803126/fullTextXML",
+      "status": "timeout",
+      "result": "not ingested from this endpoint form"
+    },
+    {
+      "source": "PMC9825554",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9825554/fullTextXML",
+      "status": "timeout",
+      "result": "not ingested from this endpoint form"
+    },
+    {
+      "source": "PMC5947764",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5947764/fullTextXML",
+      "status": "timeout",
+      "result": "not ingested from this endpoint form"
+    },
+    {
+      "source": "PMC9986796",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9986796/fullTextXML",
+      "status": "timeout",
+      "result": "not ingested from this endpoint form"
+    },
+    {
+      "source": "PMC5734394",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5734394/fullTextXML",
+      "status": "timeout",
+      "result": "not ingested from this endpoint form"
+    },
+    {
+      "source": "PMC5947764",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5947764/fullTextXML?format=xml",
+      "status": "timeout",
+      "result": "excluded; no usable JATS XML cached"
+    },
+    {
+      "source": "PMC9986796",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9986796/fullTextXML?format=xml",
+      "status": "timeout",
+      "result": "excluded; no usable JATS XML cached"
+    },
+    {
+      "source": "PMC5734394",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5734394/fullTextXML?format=xml",
+      "status": "timeout",
+      "result": "excluded; no usable JATS XML cached"
+    }
+  ],
+  "notes": [
+    "PMC2803126 and PMC9825554 succeeded with ?format=xml and their cache was reused by the final acquisition manifest.",
+    "A diagnostic BioC XML request for PMC9986796 succeeded but was not used because the frozen extractor/rights review uses JATS XML. A separate un-cached JATS request briefly succeeded; subsequent selected cache requests timed out, so no record from that article was included.",
+    "PMC9986796 PMC HTML returned a recaptcha challenge page, not an article; it was not ingested. NCBI oa.fcgi request returned 404; no rights inference was made from that status."
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "created_at": "2026-12-04T19:53:25.357670+00:00",
+  "environment": {
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "logical_cpus": 12,
+    "scratch_disk_free_bytes": 157726642176,
+    "scratch_filesystem": "C:\\"
+  },
+  "method": "Fresh DB per size and path; one local serial writer; generated benign synthetic records; no network or embeddings; 50 warm query samples each; full per-record transactions, checkpoint before file size; queue batches100.",
+  "limits": "One run per size, warm filesystem/cache, shared workstation load; not concurrency, scientific retrieval, memory, cold-start, durability-under-power-loss, or production capacity validation. Batch deadline is cooperative.",
+  "source_sha256": {
+    "scripts/wisdom_storage_profile.py": "dfc658fce9cd441f059049f70030a8866253abc2e148bb8e9d0fc484b72df5a5",
+    "backend/designagent/wisdom/engine.py": "5ae954c0f74a733cae34b73acafc9b7e70862a17fa3df1257ffb80c161386732",
+    "backend/designagent/wisdom/jobs.py": "55a70d0a389d5e75b1c2fa047698f455b7c1c5d9977d7029574cedf28633a9fa"
+  },
+  "complete": true,
+  "measurements": [
+    {
+      "records": 100,
+      "fixture_text_bytes": 489,
+      "direct": {
+        "ingest_seconds": 0.129305399954319,
+        "records_per_second": 773.3629070041003,
+        "counts": {
+          "schema_version": 2,
+          "owner": "profile-owner",
+          "evidence": 100,
+          "relationships": 0,
+          "events": 100
+        },
+        "exact_token_fts": {
+          "samples": 50,
+          "median_ms": 0.0596499303355813,
+          "p95_ms": 0.2685999497771263,
+          "max_ms": 0.5344001110643148
+        },
+        "common_terms_fts": {
+          "samples": 50,
+          "median_ms": 0.31605002004653215,
+          "p95_ms": 0.5495999939739704,
+          "max_ms": 0.8474001660943031
+        },
+        "storage": {
+          "database_bytes": 368640,
+          "pages": 90,
+          "page_size": 4096,
+          "page_bytes_by_group": {
+            "evidence_events_other": 229376,
+            "fts": 139264
+          },
+          "wal_bytes_after_checkpoint": 0
+        }
+      },
+      "queue": {
+        "enqueue_seconds": 0.10393959982320666,
+        "worker_seconds": 1.492866100044921,
+        "combined_records_per_second": 62.625026957417866,
+        "batch_size": 100,
+        "processed": 100,
+        "counts": {
+          "schema_version": 2,
+          "owner": "profile-owner",
+          "evidence": 100,
+          "relationships": 0,
+          "events": 100
+        },
+        "exact_token_fts": {
+          "samples": 50,
+          "median_ms": 0.049999915063381195,
+          "p95_ms": 0.08929986506700516,
+          "max_ms": 0.3245999105274677
+        },
+        "common_terms_fts": {
+          "samples": 50,
+          "median_ms": 0.3128999378532171,
+          "p95_ms": 0.5636999849230051,
+          "max_ms": 0.6868999917060137
+        },
+        "storage": {
+          "database_bytes": 557056,
+          "pages": 136,
+          "page_size": 4096,
+          "page_bytes_by_group": {
+            "evidence_events_other": 212992,
+            "fts": 139264,
+            "jobs_audit": 204800
+          },
+          "wal_bytes_after_checkpoint": 0
+        }
+      }
+    },
+    {
+      "records": 1000,
+      "fixture_text_bytes": 489,
+      "direct": {
+        "ingest_seconds": 1.0608804000075907,
+        "records_per_second": 942.613323794883,
+        "counts": {
+          "schema_version": 2,
+          "owner": "profile-owner",
+          "evidence": 1000,
+          "relationships": 0,
+          "events": 1000
+        },
+        "exact_token_fts": {
+          "samples": 50,
+          "median_ms": 0.07105001714080572,
+          "p95_ms": 0.2077000681310892,
+          "max_ms": 0.426099868491292
+        },
+        "common_terms_fts": {
+          "samples": 50,
+          "median_ms": 1.9862500485032797,
+          "p95_ms": 2.6781000196933746,
+          "max_ms": 2.840799978002906
+        },
+        "storage": {
+          "database_bytes": 2838528,
+          "pages": 693,
+          "page_size": 4096,
+          "page_bytes_by_group": {
+            "evidence_events_other": 1875968,
+            "fts": 962560
+          },
+          "wal_bytes_after_checkpoint": 0
+        }
+      },
+      "queue": {
+        "enqueue_seconds": 1.070907399756834,
+        "worker_seconds": 17.147424499504268,
+        "combined_records_per_second": 54.889767379886074,
+        "batch_size": 100,
+        "processed": 1000,
+        "counts": {
+          "schema_version": 2,
+          "owner": "profile-owner",
+          "evidence": 1000,
+          "relationships": 0,
+          "events": 1000
+        },
+        "exact_token_fts": {
+          "samples": 50,
+          "median_ms": 0.07334991823881865,
+          "p95_ms": 0.12710015289485455,
+          "max_ms": 0.38029998540878296
+        },
+        "common_terms_fts": {
+          "samples": 50,
+          "median_ms": 2.7252500876784325,
+          "p95_ms": 4.069900140166283,
+          "max_ms": 4.757400136440992
+        },
+        "storage": {
+          "database_bytes": 4587520,
+          "pages": 1120,
+          "page_size": 4096,
+          "page_bytes_by_group": {
+            "evidence_events_other": 1732608,
+            "fts": 962560,
+            "jobs_audit": 1892352
+          },
+          "wal_bytes_after_checkpoint": 0
+        }
+      }
+    },
+    {
+      "records": 5000,
+      "fixture_text_bytes": 489,
+      "direct": {
+        "ingest_seconds": 6.223839899990708,
+        "records_per_second": 803.3625672163362,
+        "counts": {
+          "schema_version": 2,
+          "owner": "profile-owner",
+          "evidence": 5000,
+          "relationships": 0,
+          "events": 5000
+        },
+        "exact_token_fts": {
+          "samples": 50,
+          "median_ms": 0.3522500628605485,
+          "p95_ms": 0.47859991900622845,
+          "max_ms": 0.5544000305235386
+        },
+        "common_terms_fts": {
+          "samples": 50,
+          "median_ms": 37.505149957723916,
+          "p95_ms": 48.916899831965566,
+          "max_ms": 54.44280011579394
+        },
+        "storage": {
+          "database_bytes": 13713408,
+          "pages": 3348,
+          "page_size": 4096,
+          "page_bytes_by_group": {
+            "evidence_events_other": 9195520,
+            "fts": 4517888
+          },
+          "wal_bytes_after_checkpoint": 0
+        }
+      },
+      "queue": {
+        "enqueue_seconds": 10.735578601248562,
+        "worker_seconds": 147.9780223998241,
+        "combined_records_per_second": 31.503286224135305,
+        "batch_size": 100,
+        "processed": 5000,
+        "counts": {
+          "schema_version": 2,
+          "owner": "profile-owner",
+          "evidence": 5000,
+          "relationships": 0,
+          "events": 5000
+        },
+        "exact_token_fts": {
+          "samples": 50,
+          "median_ms": 0.179799972102046,
+          "p95_ms": 0.5753999575972557,
+          "max_ms": 0.7823000196367502
+        },
+        "common_terms_fts": {
+          "samples": 50,
+          "median_ms": 29.35199998319149,
+          "p95_ms": 40.78330006450415,
+          "max_ms": 41.734299855306745
+        },
+        "storage": {
+          "database_bytes": 22360064,
+          "pages": 5459,
+          "page_size": 4096,
+          "page_bytes_by_group": {
+            "evidence_events_other": 8470528,
+            "fts": 4517888,
+            "jobs_audit": 9371648
+          },
+          "wal_bytes_after_checkpoint": 0
+        }
+      }
+    }
+  ]
+}

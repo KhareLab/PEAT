@@ -198,6 +198,106 @@ def test_a_session_id_cannot_be_claimed_by_naming_it(app_client, stub_tools):
     assert response.status_code == 404
 
 
+def test_wisdom_commands_use_the_signed_in_owner_and_selected_session(app_client, tmp_path):
+    from designagent.wisdom.engine import Engine
+
+    runtime = app_client.runtime
+    path = tmp_path / "research.sqlite"
+    runtime.deps.base_settings.wisdom_db = path
+    client = app_client.as_user("alice")
+    first = client.post("/api/sessions").json()["session_id"]
+    second = client.post("/api/sessions").json()["session_id"]
+    receipt = runtime.artifacts.add(
+        "table", "Archiveaudit", content="excluded private artifact contents", session_id=first
+    )
+
+    def chat(session, message):
+        response = client.post("/api/chat", json={"session_id": session, "message": message})
+        assert response.status_code == 200
+        assert _frames(response)[-1]["type"] == "done"
+        return response.text
+
+    command = "/index-artifact " + receipt["id"]
+    assert "unavailable in this session" in chat(second, command)
+    result = chat(first, command)
+    assert "Saved the artifact catalogue receipt" in result
+    assert "No campaign yet" in result
+    runtime.history.start_campaign(first, "Archive check")
+    assert "Linked to this session" in chat(first, command)
+    assert "Linked to this session" in chat(first, command)
+    assert "Archiveaudit" in chat(second, "/evidence Archiveaudit")
+    with Engine(path, client.accounts["alice"].id) as engine:
+        row, = engine.query("Archiveaudit")
+        assert row["artifact_ref"] == receipt["url"]
+        assert "excluded private" not in repr(row)
+        assert str(runtime.settings.data_dir) not in repr(row)
+    client.as_user("bob")
+    other = client.post("/api/sessions").json()["session_id"]
+    runtime.history.start_campaign(other, "Separate archive")
+    assert "No matching research evidence" in chat(other, "/evidence Archiveaudit")
+    assert "unavailable in this session" in chat(other, command)
+    denied = client.post("/api/chat", json={"session_id": first, "message": command})
+    assert denied.status_code == 404
+    assert runtime.history.graph.query(
+        "MATCH (r:EvidenceReceipt)-[:CATALOGUED_IN]->(c:Campaign) RETURN r.id, c.id"
+    ) == [{"r.id": row["evidence_id"], "c.id": first}]
+
+
+def test_wisdom_chat_resolves_supports_as_exact_owner_scoped_citations(app_client, tmp_path):
+    from designagent.wisdom.engine import Engine, Evidence
+
+    path = tmp_path / "citations.sqlite"
+    app_client.runtime.deps.base_settings.wisdom_db = path
+    with Engine(path, app_client.accounts["alice"].id) as engine:
+        supports = [
+            engine.ingest_evidence(
+                Evidence(
+                    kind="literature",
+                    source_id=f"catalogue-{i}",
+                    title="Archive review",
+                    text=f"Archive observation {i}",
+                    doi=f"10.0000/example.{i}",
+                )
+            )["evidence_id"]
+            for i in range(4)
+        ]
+        engine.ingest_evidence(
+            Evidence(
+                kind="interpretation",
+                source_id="summary",
+                title="Comparison",
+                text="Followup needed",
+                supports=tuple(supports),
+            )
+        )
+
+    def lookup(user, query):
+        client = app_client.as_user(user)
+        session = client.post("/api/sessions").json()["session_id"]
+        response = client.post(
+            "/api/chat", json={"session_id": session, "message": "/evidence " + query}
+        )
+        assert response.status_code == 200 and _frames(response)[-1]["type"] == "done"
+        return response.text
+
+    result = lookup("alice", "Followup")
+    assert "Derived interpretation" in result and "Derived from " + supports[0] in result
+    assert supports[2] in result and supports[3] not in result and "(+1 more)" in result
+    source = lookup("alice", supports[0] + ".")
+    assert "Archive observation 0" in source and "DOI 10.0000/example.0" in source
+    assert "Archive observation 1" not in source and "Derived interpretation" not in source
+
+    # An inaccessible ID must not accidentally match a record that quotes it.
+    with Engine(path, app_client.accounts["bob"].id) as engine:
+        engine.ingest_evidence(
+            Evidence(kind="human", source_id="note", title="Decoy", text=supports[0])
+        )
+    for citation in (supports[0], "ev-" + "0" * 64):
+        denied = lookup("bob", citation)
+        assert "No matching research evidence" in denied
+        assert "Decoy" not in denied and "Archive observation" not in denied
+
+
 def test_the_operators_settings_are_an_admins(app_client):
     alice = app_client.as_user("alice")
     assert alice.get("/api/settings").status_code == 403
@@ -331,6 +431,8 @@ def test_no_user_secret_is_persisted_by_a_turn(app_client, stub_tools, recorded_
     tasks = json.dumps(app_client.runtime.manager.snapshot(), default=str)
     assert ALICE_KEY not in tasks
     data_dir = app_client.runtime.settings.data_dir
+    # Flush the graph and release Kuzu's exclusive file handle before reading its bytes.
+    app_client.runtime.history.graph.close()
     for path in data_dir.rglob("*"):
         if path.is_file() and path.name != "auth.sqlite":
             assert ALICE_KEY.encode() not in path.read_bytes(), path

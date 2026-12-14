@@ -53,6 +53,24 @@ def test_chat_streams_sse_frames(client, stub_tools):
     assert any(f.get("text") for f in frames if f["type"] == "message")
 
 
+def test_chat_streams_only_the_answer_and_never_the_classifier(client, monkeypatch):
+    """Exercise LangGraph's actual message callbacks with two offline model calls."""
+    from langchain_core.language_models.fake_chat_models import FakeListChatModel
+    from pydantic import SecretStr
+
+    replies = iter(['{"intent":"chat","goal":"internal-only"}', "Hello there."])
+
+    def fake_chat(**options):
+        return FakeListChatModel(responses=[next(replies)], tags=options.get("tags"))
+
+    monkeypatch.setattr("langchain_anthropic.ChatAnthropic", fake_chat)
+    monkeypatch.setattr(client.runtime.settings, "anthropic_api_key", SecretStr("offline"))
+    frames = _frames(client.post("/api/chat", json={"message": "Hello"}))
+    assert frames[-1]["type"] == "done"
+    assert "".join(f["text"] for f in frames if f["type"] == "token") == "Hello there."
+    assert [f["text"] for f in frames if f["type"] == "message"] == ["Hello there."]
+
+
 def test_chat_streams_status_and_task_and_state_frames(client, stub_tools):
     response = client.post(
         "/api/chat",

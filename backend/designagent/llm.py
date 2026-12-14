@@ -19,6 +19,8 @@ import re
 from collections.abc import Callable, Sequence
 from typing import Any
 
+from langgraph.constants import TAG_NOSTREAM as NOSTREAM_TAG
+
 from .config import Settings, get_settings
 
 log = logging.getLogger(__name__)
@@ -27,18 +29,13 @@ log = logging.getLogger(__name__)
 # worth a caveat in the reply; the rest mean something is misconfigured.
 NO_KEY = "no-key"
 
-# LangGraph's own marker for "do not surface this message on the messages stream"
-# (langgraph/pregel/_messages.py). The only way to tell an internal call from a
-# user-facing one once it reaches app.py.
-NOSTREAM_TAG = "langsmith:nostream"
-
 Fallback = Callable[[str], None]
 
 
 def build_llm(settings: Settings | None = None, *, stream: bool = False, **kwargs: Any):
     """Return a ChatAnthropic, or None when no key is configured.
 
-    `stream=False` tags the call `langsmith:nostream`, which is what keeps it out
+    `stream=False` applies LangGraph's `TAG_NOSTREAM`, which keeps the call out
     of the chat. LangGraph's "messages" stream mode emits a whole message on
     `on_llm_end` whether or not the model streamed, and `app.py` forwards those as
     `token` frames that the browser appends to the assistant's bubble — so without

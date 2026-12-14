@@ -124,12 +124,21 @@ flowchart LR
   Turn --> Command[Coordinator handles explicit command]
   Command --> Async[Deps dispatches using asyncio.to_thread]
   Async --> Catalog[Check selected artifact belongs to this session]
-  Catalog --> Record[Store only catalogue receipt]
+  Catalog --> Record[Commit SQLite catalogue receipt]
+  Record --> Writer[Existing PEAT GraphStore]
+  Writer --> Receipt[EvidenceReceipt with opaque SQLite ID]
+  Receipt -->|CATALOGUED_IN| Campaign[Existing session campaign]
   Async --> Search[Query within signed-in user scope]
   Search --> SSE[Bounded source excerpts in chat]
 ```
 
-Set `DESIGNAGENT_WISDOM_DB` to a dedicated writable research path in an auth-enabled development instance. Search with `/evidence archive audit`. Index a chosen artifact via `/index-artifact <id>` from its owning session. When disabled, ordinary routing continues. An active confirmation/protocol turn retains precedence. Backend storage failures produce a short availability message. Neither user credentials nor artifact bodies are copied. The bridge opens the local Wisdom store in a worker thread. It does not connect PEAT to a remote service or insert anything into the Kuzu, scores or Parquet stores. Serving research excerpts places them in that authenticated chat session's history. Treat the chat history and research database as protected data.
+Set `DESIGNAGENT_WISDOM_DB` to a dedicated writable research path in an auth-enabled development instance. Search with `/evidence archive audit`. Index a chosen artifact via `/index-artifact <id>` from its owning session. When disabled, ordinary routing continues. An active confirmation/protocol turn retains precedence.
+
+Chat labels derived interpretations and shows up to three supporting IDs with a count of any remaining references. Use `/evidence <full evidence ID>` to inspect one cited record, including its DOI when supplied. An exact ID resolves only within the signed-in owner's workspace. Missing and inaccessible IDs produce the same empty result without falling back to keyword search. Review the source before accepting a claim.
+
+PEAT checks the signed-in user's session ownership before the turn and verifies the selected artifact belongs to that session. SQLite stores an annotation containing the catalogue ID, title, URL, session and creation metadata. The original file stays in PEAT's artifact store. The existing locked Kuzu connection links the annotation's opaque evidence ID to the session's existing campaign. The ID binds the owner and immutable receipt payload. Kuzu receives no artifact title, body, path, credentials or username through this link. A campaign association records catalogue context only. It establishes neither a particular task as the artifact's producer nor the validity of a claim.
+
+SQLite and Kuzu commit separately. A missing campaign leaves a searchable receipt and creates no placeholder nodes. A graph failure leaves the link unconfirmed. Repeat the same indexing command after the campaign exists or the graph recovers. An unchanged receipt reuses its ID and merges one edge, even after a lost acknowledgement. The first indexing call creates the optional graph tables through PEAT. The standalone API and worker never open Kuzu. Resolve any receipt ID through the authenticated owner's SQLite scope. Treat both stores and chat history as protected data.
 
 ### 10. Proposed deployment topology
 

@@ -95,7 +95,7 @@ class Deps:
         try:
             return await asyncio.to_thread(
                 evidence_command, path, turn.user_id, session_id, self.artifacts,
-                verb.casefold(), argument.strip(),
+                verb.casefold(), argument.strip(), graph=self.history.graph,
             )
         except (OSError, sqlite3.Error, ValueError):
             log.warning("Wisdom research store unavailable or request invalid")

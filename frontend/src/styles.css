@@ -398,6 +398,12 @@ body {
 }
 .markdown pre { background: var(--surface-2); padding: 12px; border-radius: var(--radius); overflow-x: auto; }
 .markdown pre code { background: none; padding: 0; }
+/* Evidence uses untyped code blocks to keep excerpts inert. Preserve line breaks
+   and copyable IDs while allowing long passages to fit a narrow chat pane. */
+.msg-assistant .markdown pre > code:not([class]) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .markdown table { border-collapse: collapse; width: 100%; font-size: 13px; }
 .markdown th, .markdown td { border: 1px solid var(--border); padding: 5px 8px; text-align: left; }
 .markdown th { background: var(--surface-2); }

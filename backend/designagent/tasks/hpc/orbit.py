@@ -71,9 +71,19 @@ def choose_endpoint(hint: str, topology: dict | None) -> EndpointChoice:
         if candidates:
             return EndpointChoice(name=candidates[0])
         return EndpointChoice(waiting=True)
-    for name in candidates:
-        if hint in name:
-            return EndpointChoice(name=name)
+    if hint in candidates:
+        return EndpointChoice(name=hint)
+    matches = [name for name in candidates if hint in name]
+    if len(matches) == 1:
+        return EndpointChoice(name=matches[0])
+    if matches:
+        return EndpointChoice(
+            notice=(
+                f"Configured HPC endpoint {hint!r} is ambiguous. "
+                f"Choose an exact endpoint name from: {', '.join(sorted(matches))}. "
+                "No endpoint was selected."
+            )
+        )
     if not candidates:
         return EndpointChoice(waiting=True)
     return EndpointChoice(

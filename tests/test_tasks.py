@@ -331,6 +331,25 @@ def test_orbit_never_uses_an_unmatched_endpoint(hint, expected):
     assert OrbitInterface(endpoint=hint)._pick_endpoint(topology) == expected
 
 
+def test_orbit_exact_endpoint_wins_over_an_earlier_partial_match():
+    topology = {
+        name: {"role": "endpoint", "plugins": {"psij": {}}}
+        for name in ("cluster-backup", "cluster")
+    }
+    assert OrbitInterface(endpoint="cluster")._pick_endpoint(topology) == "cluster"
+
+
+def test_orbit_ambiguous_endpoint_hint_does_not_bind_a_cluster():
+    topology = {
+        name: {"role": "endpoint", "plugins": {"psij": {}}}
+        for name in ("cluster-a", "cluster-b")
+    }
+    choice = choose_endpoint("cluster", topology)
+    assert not choice.name and not choice.waiting
+    assert "ambiguous" in choice.notice
+    assert "cluster-a" in choice.notice and "cluster-b" in choice.notice
+
+
 def test_endpoint_mismatch_names_alternatives_and_does_not_substitute():
     topology = {
         "broker": {"role": "broker", "plugins": {"psij": {}}},

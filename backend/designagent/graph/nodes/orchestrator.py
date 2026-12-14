@@ -9,16 +9,18 @@ from __future__ import annotations
 
 import logging
 import uuid
-from typing import Any
+from typing import Any, Literal
 
 from langgraph.types import Command
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
-from ...llm import complete_json
+from ...llm import complete_json, schema_detail
 from ...tasks.base import TaskSpec
 from ...tasks.jobspec import batch_timeout, job_params
-from ...tasks.registry import describe
+from ...tasks.registry import CATALOG, describe
 from ...tools.esmfold import ESMATLAS_MAX_LEN, fold_job_spec
 from ...tools.proteinmpnn import mpnn_job_spec, variants_from_mpnn_fasta
+from ..approval import request_approval
 from ..deps import Deps, llm_caveat, status
 from ..state import DesignState
 
@@ -41,6 +43,92 @@ GOAL_KEYWORDS = {
     "sequence_identity": ("conservative", "minimal change", "few mutations"),
     "net_charge": ("charge", "electrostatic", "ph "),
 }
+
+class PlannedMetric(BaseModel):
+    model_config = ConfigDict(strict=True)
+
+    name: str
+    direction: Literal["max", "min"] | None = None
+    target: float | None = Field(default=None, allow_inf_nan=False)
+    description: str | None = None
+
+    @model_validator(mode="after")
+    def supported_metric(self) -> PlannedMetric:
+        if self.name not in METRICS:
+            raise ValueError("unsupported metric")
+        if self.direction is not None and self.direction != METRICS[self.name][0]:
+            raise ValueError("metric direction disagrees with its scientific definition")
+        return self
+
+
+class PlannedTask(BaseModel):
+    model_config = ConfigDict(strict=True)
+
+    task: str
+    why: str | None = None
+
+    @field_validator("task")
+    @classmethod
+    def selectable_task(cls, value: str) -> str:
+        task = CATALOG.get(value)
+        if task is None or not task.planner_selectable:
+            raise ValueError("task is not available to the planner")
+        return value
+
+
+class RoundPlan(BaseModel):
+    model_config = ConfigDict(strict=True)
+
+    key_metric: PlannedMetric | None = None
+    tasks: list[PlannedTask] | None = None
+    n_variants: int = Field(default=6, ge=2, le=12)
+    notes: str | None = None
+
+
+def coerce_plan(raw: dict) -> tuple[dict, str]:
+    """Keep the plan fields that validate and name the ones that do not.
+
+    A single bad field used to discard the whole object, so a supported metric
+    or an in-range candidate count never reached the round. Invalid tasks are
+    dropped rather than run. The caveat is the recovery path: the round still
+    proceeds, on rules for whatever was rejected.
+    """
+    try:
+        return RoundPlan.model_validate(raw).model_dump(exclude_none=True), ""
+    except ValidationError as exc:
+        summary = schema_detail(exc)
+
+    kept: dict[str, Any] = {}
+    metric = raw.get("key_metric")
+    if isinstance(metric, dict):
+        try:
+            kept["key_metric"] = PlannedMetric.model_validate(metric).model_dump(
+                exclude_none=True
+            )
+        except ValidationError:
+            pass
+    good: list[dict] = []
+    tasks = raw.get("tasks")
+    if isinstance(tasks, list):
+        for item in tasks:
+            try:
+                good.append(PlannedTask.model_validate(item).model_dump(exclude_none=True))
+            except ValidationError:
+                continue
+    if good:
+        kept["tasks"] = good
+    try:
+        kept["n_variants"] = RoundPlan.model_validate(
+            {"n_variants": raw.get("n_variants", 6)}
+        ).n_variants
+    except ValidationError:
+        kept["n_variants"] = 6
+    note = (
+        "the model's reply did not match the expected schema "
+        f"({summary}); the round continues with the fields that validated"
+    )
+    return kept, note
+
 
 PLAN_SYSTEM = """You plan one round of protein redesign.
 
@@ -112,13 +200,19 @@ def make_orchestrator(deps: Deps):
         plan: dict[str, Any] | None = None
         caveats: list[str] = []
         if deps.settings.llm_available:
-            plan = await complete_json(
+            raw_plan = await complete_json(
                 PLAN_SYSTEM + "\n\nCatalog:\n" + describe({"local", "query", "hpc"}),
                 _plan_context(state, round_no, parent_sequence),
                 settings=deps.settings,
                 on_fallback=llm_caveat(deps, caveats),
                 max_tokens=900,
             )
+            # Validated here, not inside complete_json, so one bad field can be
+            # dropped without losing the rest of the plan.
+            if raw_plan:
+                plan, problem = coerce_plan(raw_plan)
+                if problem:
+                    llm_caveat(deps, caveats)(problem)
 
         key_metric = state.get("key_metric") or {}
         if plan and isinstance(plan.get("key_metric"), dict):
@@ -128,14 +222,21 @@ def make_orchestrator(deps: Deps):
                 key_metric = {
                     "name": name,
                     "direction": proposed.get("direction") or METRICS[name][0],
-                    "target": _number(proposed.get("target")),
+                    "target": proposed.get("target"),
                     "description": proposed.get("description") or METRICS[name][1],
                 }
         if not key_metric.get("name"):
             key_metric = choose_metric_rules(goal, state)
 
-        n_variants = _int(plan.get("n_variants") if plan else None, default=6, lo=2, hi=12)
+        n_variants = plan["n_variants"] if plan else 6
         requested = state.get("requested_mutations") or []
+        # One caveat for this round, not a banner on every later chat turn.
+        # The badge already holds the same text for the session.
+        if not deps.tasks.hpc_available:
+            notice = deps.tasks.remote_block_reason()
+            already = notice in caveats or notice in (state.get("warnings") or [])
+            if notice and not already:
+                caveats.insert(0, notice)
 
         # --- build the worklist ---
         work: list[dict[str, Any]] = []
@@ -192,6 +293,26 @@ def make_orchestrator(deps: Deps):
                     kind="job" if item["interface"] == "hpc" else "function",
                 )
             )
+
+        if _round_needs_remote(deps, work, parent_sequence):
+            # The plan is known and nothing has been submitted. Consent is for
+            # this remote scope only; a later question can still read the session.
+            preview = (
+                f"Planned metric: {key_metric.get('name') or 'the rule-based metric'}. "
+                f"Candidates this round: {n_variants}. "
+                "Ask about this session if you want to inspect it first; "
+                "remote jobs stay unsubmitted until you reply `approve hpc`."
+            )
+            waiting = request_approval(deps, state, "orchestrator", preview=preview)
+            if waiting is not None:
+                if caveats:
+                    text = waiting.update["messages"][0]["content"]
+                    text += "\n\n**Caveats from this run:**\n" + "\n".join(
+                        f"- {warning}" for warning in dict.fromkeys(caveats)
+                    )
+                    waiting.update["messages"] = [{"role": "assistant", "content": text}]
+                    waiting.update["warnings"] = list(dict.fromkeys(caveats))
+                return waiting
 
         status(f"Generating candidates ({n_variants} requested)…", node="orchestrator")
         records = await deps.tasks.run_many(
@@ -513,6 +634,22 @@ async def _heuristic_fallback(
     return {"item": {**item, "status": "done"}, "variants": variants}
 
 
+def _round_needs_remote(deps: Deps, work: list[dict], parent_sequence: str) -> bool:
+    """Whether this round would submit anything off the machine.
+
+    Local generation and a local fold do not need consent. ProteinMPNN, an HPC
+    fold backend, and a sequence too long for the public fold API do.
+    """
+    if any(item.get("interface") == "hpc" for item in work):
+        return True
+    if not deps.tasks.hpc_available:
+        return False
+    configured = deps.settings.fold_backend
+    if configured == "hpc":
+        return True
+    return configured == "esmatlas" and len(parent_sequence) > ESMATLAS_MAX_LEN
+
+
 def _fold_backend(deps: Deps, variants: list[dict]) -> str:
     """Pick a folding backend that can actually handle these sequences."""
     configured = deps.settings.fold_backend
@@ -602,17 +739,3 @@ def _plan_context(state: DesignState, round_no: int, sequence: str) -> str:
         },
         default=str,
     )
-
-
-def _number(value: Any) -> float | None:
-    try:
-        return float(value)
-    except (TypeError, ValueError):
-        return None
-
-
-def _int(value: Any, *, default: int, lo: int, hi: int) -> int:
-    try:
-        return max(lo, min(hi, int(value)))
-    except (TypeError, ValueError):
-        return default
